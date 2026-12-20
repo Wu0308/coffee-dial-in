@@ -2819,7 +2819,7 @@
               <option value="其他">其他</option>
             </select>
 
-            <div class="flex items-center gap-2 ml-auto">
+            <div class="flex flex-wrap items-center gap-2 ml-auto">
               <label for="vault-sort-select" class="sr-only">排序方式</label>
               <div class="relative inline-flex items-center">
                 <select id="vault-sort-select" name="vaultSort" aria-label="排序方式" onchange="renderBeansList()" class="appearance-none min-h-[40px] sm:min-h-[34px] bg-[#FAF8F5] border border-[#E5DDD4] rounded-full pl-3 pr-7 py-1.5 text-base sm:text-xs text-[#5C4A3E] font-medium focus:outline-none focus:border-[#654D3F] cursor-pointer">
@@ -2831,6 +2831,13 @@
               <button type="button" id="toggle-bean-creator-btn" onclick="toggleBeanCreatorDrawer()" class="min-h-[40px] sm:min-h-[34px] px-3.5 py-1.5 rounded-full bg-[#523A2D] hover:bg-[#3F2C22] text-white text-xs font-semibold transition shadow-sm cursor-pointer whitespace-nowrap">
                 ＋ 新增豆款
               </button>
+              <button type="button" id="export-beans-btn" onclick="exportBeansBackup()" class="min-h-[40px] sm:min-h-[34px] px-3 py-1.5 rounded-full bg-[#FAF8F5] hover:bg-[#F0EAE2] border border-[#E5DDD4] text-[#5C4A3E] text-xs font-medium transition cursor-pointer whitespace-nowrap">
+                匯出備份
+              </button>
+              <button type="button" id="import-beans-btn" onclick="triggerImportBeansBackup()" class="min-h-[40px] sm:min-h-[34px] px-3 py-1.5 rounded-full bg-[#FAF8F5] hover:bg-[#F0EAE2] border border-[#E5DDD4] text-[#5C4A3E] text-xs font-medium transition cursor-pointer whitespace-nowrap">
+                匯入備份
+              </button>
+              <input type="file" id="import-beans-file-input" accept=".json" class="hidden" onchange="handleImportBeansFile(event)">
             </div>
           </div>
 
@@ -8787,6 +8794,79 @@
       const tabCountEl = document.getElementById('beans-tab-count');
       if (badgeEl) badgeEl.textContent = beans.length;
       if (tabCountEl) tabCountEl.textContent = beans.length;
+    }
+
+    function exportBeansBackup() {
+      const beans = getSavedBeans();
+      const payload = {
+        app: 'brewcraft',
+        type: 'beans-backup',
+        version: 1,
+        exportedAt: new Date().toISOString(),
+        beans
+      };
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      const filename = `brewcraft-beans-${y}${m}${d}.json`;
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showCustomStepToast(`已匯出 ${beans.length} 款豆子備份`);
+    }
+
+    function triggerImportBeansBackup() {
+      const input = document.getElementById('import-beans-file-input');
+      if (!input) return;
+      input.value = '';
+      input.click();
+    }
+
+    function handleImportBeansFile(event) {
+      const input = event.target;
+      const file = input && input.files ? input.files[0] : null;
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onerror = () => {
+        showCustomStepToast('讀取備份檔失敗');
+        input.value = '';
+      };
+      reader.onload = () => {
+        input.value = '';
+        let parsed;
+        try {
+          parsed = JSON.parse(reader.result);
+        } catch (e) {
+          showCustomStepToast('備份檔格式錯誤，無法解析 JSON');
+          return;
+        }
+        let beans = null;
+        if (Array.isArray(parsed)) {
+          beans = parsed;
+        } else if (parsed && typeof parsed === 'object' && Array.isArray(parsed.beans)) {
+          beans = parsed.beans;
+        }
+        if (!Array.isArray(beans) || beans.length === 0 || !beans.every(b => b && typeof b === 'object' && !Array.isArray(b) && b.id !== undefined && b.id !== null && String(b.id).trim() !== '' && b.name !== undefined && b.name !== null && String(b.name).trim() !== '')) {
+          showCustomStepToast('備份資料無效：須為陣列且每筆至少包含 id 與 name');
+          return;
+        }
+        const currentCount = getSavedBeans().length;
+        if (!confirm(`確定要匯入 ${beans.length} 款豆子嗎？這將會覆蓋目前的 ${currentCount} 款豆子。`)) {
+          return;
+        }
+        saveBeansToStorage(beans);
+        renderBeansList();
+        updateVaultBadges();
+        showCustomStepToast(`已成功匯入 ${beans.length} 款豆子備份`);
+      };
+      reader.readAsText(file, 'utf-8');
     }
 
     let supportsDisplayTransitionCache;
