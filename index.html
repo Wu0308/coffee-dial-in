@@ -2332,9 +2332,12 @@
                   <polygon points="12 2 22 8.5 18 21 6 21 2 8.5 12 2"></polygon>
                 </svg>
               </span>
-              <h2 class="text-base font-bold text-[#2C2521] leading-tight">
-                風味光譜
-              </h2>
+              <div class="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+                <h2 class="text-base font-bold text-[#2C2521] leading-tight">
+                  風味光譜
+                </h2>
+                <span class="text-[11px] font-normal text-[#75665C]">估計值，僅供參考</span>
+              </div>
             </div>
             
             <span id="radar-balance-badge" class="px-2.5 py-1 rounded-full bg-[#FAF7F2] border border-[#DDD3CA] text-xs font-semibold text-[#5C4A3E] inline-flex items-center gap-1.5 self-start sm:self-auto">
@@ -9674,10 +9677,24 @@
         brewMode: 'hot',
         flavor: 'acid',
         dose: 15,
-        notes: [
-          '以清透錐形流速勾出柑橘花香，乾淨喚醒晨間味蕾。',
-          '較高水溫搭配輕盈手沖節奏，放大產區花果酸甜張力。'
-        ]
+        notesByDripper: {
+          conical: [
+            '以清透錐形流速勾出柑橘花香，乾淨喚醒晨間味蕾。',
+            '較高水溫搭配錐形順暢排流，放大產區花果酸甜張力。'
+          ],
+          flat_wave: [
+            '藉由平底粉床均勻萃取，溫柔舒展清甜果香與圓潤晨光。',
+            '較高水溫搭配波浪平底穩流節奏，帶出乾淨均衡的花果酸甜。'
+          ],
+          trapezoid: [
+            '梯形微蓄水慢流速柔化銳利果酸，晨間入口清甜溫潤。',
+            '穩定梯形粉層延長接觸時間，讓晨起第一杯花果香氣更顯甜美厚實。'
+          ],
+          immersion: [
+            'Switch 閥控先浸後放，均勻釋放明亮果香與飽滿晨間甜感。',
+            '透過閥控浸泡穩定萃取率，輕鬆沖出層次乾淨的清醒花果調。'
+          ]
+        }
       },
       rainy_cozy: {
         title: '雨天慢享',
@@ -9687,10 +9704,24 @@
         brewMode: 'hot',
         flavor: 'body',
         dose: 18,
-        notes: [
-          '微浸泡慢流速累積飽滿焦糖醇厚感，適合陰雨天捧在掌心。',
-          '收窄粉水比與偏厚粉床，萃出宛如牛奶巧克力般的滑順油脂。'
-        ]
+        notesByDripper: {
+          conical: [
+            '收窄粉水比搭配錐形中心柔水慢繞，萃出溫潤乾淨的可可尾韻。',
+            '偏厚錐形粉床凝聚中深焙焦糖甜香，適合陰雨天靜心慢飲。'
+          ],
+          flat_wave: [
+            '平底均勻受水萃出如牛奶巧克力般的圓潤油脂，溫暖雨天掌心。',
+            '收窄粉水比搭配平底蛋糕杯穩流萃取，堆疊飽滿滑順的堅果甜感。'
+          ],
+          trapezoid: [
+            '梯形微浸泡慢流速累積飽滿焦糖醇厚感，適合陰雨天捧在掌心。',
+            '收窄粉水比與梯形慢流蓄水，萃出宛如黑糖奶油般的深沉溫潤。'
+          ],
+          immersion: [
+            'Switch 閥控完整浸泡釋放深邃焦糖醇厚感，適合陰雨天捧在掌心。',
+            '閥控靜置讓熱水溫柔包覆粉層，開閥後流淌出絲滑飽滿的巧克力油脂。'
+          ]
+        }
       },
       afternoon_iced: {
         title: '午後激冷',
@@ -9700,10 +9731,24 @@
         brewMode: 'iced',
         flavor: 'sweet',
         dose: 16,
-        notes: [
-          '65% 熱萃精華直落 35% 冰塊激冷鎖香，沁涼又保留清甜果汁感。',
-          '微細刻度補償熱水量比例，冰鎮後依然甜潤立體、毫不水感。'
-        ]
+        notesByDripper: {
+          conical: [
+            '錐形俐落流速將 65% 熱萃精華直落 35% 冰塊激冷鎖香，沁涼又富清甜果汁感。',
+            '微細刻度搭配錐形深粉層補償熱水比例，冰鎮後依然甜潤立體、毫不水感。'
+          ],
+          flat_wave: [
+            '平底均勻萃取濃縮熱液直落冰塊瞬冷，鎖住圓潤甜感與清爽果香。',
+            '波浪平底穩定限流提升前段濃度，融冰後依然維持飽滿清甜的午後風味。'
+          ],
+          trapezoid: [
+            '梯形慢流蓄水提高熱萃濃度，直落冰塊激冷後口感醇甜不稀薄。',
+            '藉由梯形濾杯紮實萃出濃縮甜感，冰鎮融水後恰到好處地舒展滑順尾韻。'
+          ],
+          immersion: [
+            'Switch 閥控浸泡完整抓出高濃度甜香，開閥直落冰塊瞬間鎖住冰爽層次。',
+            '閥控浸泡免除冰沖流速過快困擾，融冰後依然果香飽滿、甜潤透涼。'
+          ]
+        }
       },
       surprise_twist: {
         title: '驚喜盲抽',
@@ -9713,10 +9758,24 @@
         brewMode: null,
         flavor: null,
         dose: null,
-        notes: [
-          '刻意挑選這支豆尚未記錄過的搭配，給平時慣用的味覺一點新鮮火花。',
-          '跨過熟悉套路：換把濾杯與水溫曲線，重新認識手邊熟悉的豆子。'
-        ]
+        notesByDripper: {
+          conical: [
+            '刻意換上錐形濾杯挑戰高低流速變化，給平時慣用的味覺一點明亮新火花。',
+            '跨過熟悉套路：用錐形深粉床與新水溫曲線，重新認識手邊熟悉的豆子。'
+          ],
+          flat_wave: [
+            '刻意換上平底濾杯走均勻萃取路線，發掘這支豆子更圓潤甜美的一面。',
+            '跨過熟悉套路：藉由平底波浪穩定流速，重新認識手邊熟悉的豆子。'
+          ],
+          trapezoid: [
+            '刻意挑選梯形濾杯的慢流微蓄水節奏，探索這支豆子更醇厚甘甜的隱藏層次。',
+            '跨過熟悉套路：用梯形扇形慢萃曲線，給平時慣用的味覺一點溫潤驚喜。'
+          ],
+          immersion: [
+            '刻意切換為 Switch 閥控浸漬手法，用零失誤的飽滿甜感重新詮釋這支豆子。',
+            '跨過熟悉套路：透過 Switch 閥控先浸後放，給平時慣用的味覺一點新鮮火花。'
+          ]
+        }
       }
     };
 
@@ -9761,7 +9820,9 @@
       const rConf = ROAST_CONFIGS[roast] || ROAST_CONFIGS.medium;
       const fConf = FLAVOR_CONFIGS[flavor] || FLAVOR_CONFIGS.balance;
       const estTemp = Math.max(MIN_TEMP, Math.min(MAX_TEMP, rConf.baseTemp + (fConf.tempDelta || 0) + (brewMode === 'iced' ? 2 : 0)));
-      const note = preset.notes[Math.floor(Math.random() * preset.notes.length)];
+      const noteKey = (chosen.method === 'immersion') ? 'immersion' : chosen.dripper;
+      const noteCandidates = (preset.notesByDripper && preset.notesByDripper[noteKey]) || preset.notesByDripper.conical;
+      const note = noteCandidates[Math.floor(Math.random() * noteCandidates.length)];
 
       return {
         moodKey,
