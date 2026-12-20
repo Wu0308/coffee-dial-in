@@ -117,6 +117,14 @@
                   0 6px 18px -3px rgba(14, 116, 144, 0.05);
     }
 
+    /* 計時中鎖定主要參數控制 */
+    body.timer-params-locked [data-timer-lock="true"] {
+      opacity: 0.45;
+      pointer-events: none;
+      user-select: none;
+      transition: opacity 0.2s ease;
+    }
+
     h1, h2, h3, h4 {
       text-wrap: balance;
     }
@@ -1413,7 +1421,7 @@
           <span id="copy-btn-text" class="font-medium">複製</span>
         </button>
 
-        <button onclick="resetDefaults()" 
+        <button onclick="resetDefaults()" data-timer-lock="true" 
                 class="min-h-[44px] sm:min-h-[40px] px-3 rounded-xl bg-white hover:bg-[#FAF9F7] border border-[#D8CEC3] hover:border-[#B5A79B] text-[#6E6056] hover:text-[#3D2C22] transition-all duration-150 flex items-center gap-1.5 shadow-sm active:scale-95 cursor-pointer text-xs" 
                 title="重設預設參數">
           <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1457,7 +1465,7 @@
             </button>
             
             <div class="flex items-center gap-1.5 w-full sm:w-auto justify-between sm:justify-start">
-              <button onclick="resetTimer()" 
+              <button onclick="confirmAndResetTimer()" 
                       class="flex-1 sm:flex-initial min-h-[44px] sm:min-h-[40px] px-2.5 sm:px-3 py-2 rounded-xl bg-white border border-[#D8CEC3] text-[#5C4A3E] text-xs hover:border-[#B5A79B] transition flex items-center justify-center gap-1.5 cursor-pointer"
                       title="重設計時與步驟">
                 <svg class="w-3.5 h-3.5 text-[#6E6056]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1491,6 +1499,15 @@
             </div>
           </div>
         </div>
+      </div>
+
+      <!-- 計時中參數鎖定提示 -->
+      <div id="timer-lock-hint" class="hidden mt-2.5 px-3 py-1.5 rounded-xl bg-amber-50/90 border border-amber-200/80 text-[#7A5424] text-[11px] font-medium flex items-center gap-1.5">
+        <svg class="w-3.5 h-3.5 text-amber-700 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+        </svg>
+        <span>計時中參數已鎖定，暫停後可調整</span>
       </div>
 
       <!-- 當前步驟與水量即時資訊列 -->
@@ -1664,7 +1681,7 @@
     <!-- 極簡吧台模式 (Minimal Barista Mode · 單欄置中配方卡) -->
     <section id="minimal-barista-view" aria-label="極簡吧台配方卡" class="max-w-2xl mx-auto space-y-4">
       <!-- 精簡快速切換條 -->
-      <div class="brew-card p-4 sm:p-5 space-y-3">
+      <div class="brew-card p-4 sm:p-5 space-y-3" data-timer-lock="true">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="flex flex-wrap items-center gap-1.5" id="minimal-method-pills">
             <button type="button" onclick="selectMethod('four_six')" data-minimal-method="four_six" class="minimal-pill touch-target-btn px-3 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer">四六法</button>
@@ -1787,7 +1804,7 @@
             <div class="brew-card p-5 sm:p-6 space-y-5 param-drawer-card">
 
           <!-- 分艙 A（器具與手法艙） -->
-          <div class="control-tray space-y-4">
+          <div class="control-tray space-y-4" data-timer-lock="true">
             <!-- 1. 沖煮手法 -->
             <div>
               <h2 class="text-sm font-semibold text-[#2C2521] mb-2.5">沖煮手法</h2>
@@ -1918,7 +1935,7 @@
           </div>
 
           <!-- 分艙 B（豆況與水粉艙） -->
-          <div class="control-tray space-y-4">
+          <div class="control-tray space-y-4" data-timer-lock="true">
             <!-- 3. 烘焙度 -->
             <div>
               <h2 class="text-sm font-semibold text-[#2C2521] mb-2.5">烘焙度</h2>
@@ -2083,7 +2100,7 @@
           </div>
 
           <!-- 分艙 C（感官微調艙） -->
-          <div class="control-tray space-y-3">
+          <div class="control-tray space-y-3" data-timer-lock="true">
             <!-- 5. 風味偏好 -->
             <div>
               <h2 class="text-sm font-semibold text-[#2C2521] mb-2.5">風味偏好</h2>
@@ -2147,7 +2164,7 @@
               <span>評分這杯配方</span>
             </button>
             
-            <button type="button" onclick="recalculate()" class="w-full min-h-[40px] py-1.5 text-center text-xs font-medium text-[#6E6056] hover:text-[#2C2521] transition cursor-pointer">
+            <button type="button" onclick="recalculate()" data-timer-lock="true" class="w-full min-h-[40px] py-1.5 text-center text-xs font-medium text-[#6E6056] hover:text-[#2C2521] transition cursor-pointer">
               還原推薦
             </button>
           </div>
@@ -2199,7 +2216,7 @@
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3">
             
             <!-- 1. 水溫卡 -->
-            <div class="brew-card min-w-0 p-3.5 sm:p-4 flex flex-col justify-between">
+            <div class="brew-card min-w-0 p-3.5 sm:p-4 flex flex-col justify-between" data-timer-lock="true">
               <div class="flex items-center justify-between gap-1">
                 <div class="flex items-center gap-1.5 text-xs text-[#75665C] font-medium">
                   <svg class="w-3.5 h-3.5 text-[#75665C]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -2223,7 +2240,7 @@
             </div>
 
             <!-- 2. 研磨度卡 -->
-            <div class="brew-card min-w-0 p-3.5 sm:p-4 flex flex-col justify-between">
+            <div class="brew-card min-w-0 p-3.5 sm:p-4 flex flex-col justify-between" data-timer-lock="true">
               <div class="flex items-center justify-between gap-1">
                 <label for="param-grind-select" class="flex items-center gap-1.5 text-xs text-[#75665C] font-medium">
                   <svg class="w-3.5 h-3.5 text-[#75665C]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -2258,7 +2275,7 @@
             </div>
 
             <!-- 3. 粉水比卡 -->
-            <div class="brew-card min-w-0 p-3.5 sm:p-4 flex flex-col justify-between">
+            <div class="brew-card min-w-0 p-3.5 sm:p-4 flex flex-col justify-between" data-timer-lock="true">
               <div class="flex items-center justify-between gap-1">
                 <div class="flex items-center gap-1.5 text-xs text-[#75665C] font-medium">
                   <svg class="w-3.5 h-3.5 text-[#75665C]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -2458,7 +2475,7 @@
               </span>
             </div>
             
-            <div class="flex flex-wrap items-center gap-2 text-xs">
+            <div class="flex flex-wrap items-center gap-2 text-xs" data-timer-lock="true">
               <button type="button" id="toggle-custom-steps-btn" onclick="toggleCustomStepsMode()" class="min-h-[38px] px-3 py-1.5 rounded-lg border border-[#E6E0D8] bg-white hover:border-[#CFC2B7] text-[#5C4A3E] font-medium transition flex items-center gap-1.5 shadow-sm cursor-pointer">
                 <span id="custom-steps-btn-icon">
                   <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -2723,7 +2740,7 @@
 
       <!-- 底部觸控操作列 -->
       <footer class="h-16 border-t border-[#241A14] bg-[#140F0D] flex items-center justify-center gap-2 sm:gap-4 px-3 sm:px-8 flex-shrink-0 z-10">
-        <button type="button" onclick="resetTimer()"
+        <button type="button" onclick="confirmAndResetTimer()"
                 class="h-11 min-w-[44px] px-3 sm:px-4 rounded-xl bg-[#1F1510] hover:bg-[#2C1D16] border border-[#332219] text-xs font-semibold text-[#D8CCC4] transition flex items-center justify-center gap-1.5 active:scale-95 cursor-pointer"
                 title="重設計時 (R)">
           <svg class="w-4 h-4 text-stone-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -7030,8 +7047,34 @@
         skipToPreviousStep();
       } else if (e.key === 'r' || e.key === 'R') {
         e.preventDefault();
-        resetTimer();
+        confirmAndResetTimer();
       }
+    });
+
+    // 計時列開啟時的 Space 快捷鍵（焦點在輸入/按鈕或任何 modal 開啟時不觸發）
+    function isAnyModalOpen() {
+      if (isZenModeOpen) return true;
+      if (document.querySelector('dialog[open]')) return true;
+      if (document.querySelector('[aria-modal="true"]:not(dialog)')) return true;
+      return false;
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.code !== 'Space' && e.key !== ' ') return;
+      if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
+      const timerBar = document.getElementById('timer-bar');
+      if (!timerBar || timerBar.classList.contains('hidden')) return;
+      if (isAnyModalOpen()) return;
+      const activeEl = document.activeElement;
+      const tag = activeEl ? activeEl.tagName : '';
+      if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA' || tag === 'BUTTON' || (activeEl && activeEl.isContentEditable)) {
+        return;
+      }
+      if (e.target && typeof e.target.closest === 'function' && e.target.closest('input, select, textarea, button, [contenteditable="true"]')) {
+        return;
+      }
+      e.preventDefault();
+      toggleTimer();
     });
 
     // ==========================================
@@ -7073,8 +7116,20 @@
       }
     }
 
+    function triggerTimerVibration(pattern) {
+      if (!audioEnabled) return;
+      if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
+        try {
+          navigator.vibrate(pattern);
+        } catch (e) {
+          // 忽略不支援或受限環境
+        }
+      }
+    }
+
     function playStepChangeSound() {
       if (!audioEnabled) return;
+      triggerTimerVibration(80);
       initAudioContext();
       if (!audioCtx) return;
       const now = audioCtx.currentTime;
@@ -7092,6 +7147,7 @@
 
     function playCompleteSound() {
       if (!audioEnabled) return;
+      triggerTimerVibration([180, 90, 180, 90, 320]);
       initAudioContext();
       if (!audioCtx) return;
       const now = audioCtx.currentTime;
@@ -7153,6 +7209,25 @@
     let timerInterval = null;
     let currentActiveStepIndex = -1;
 
+    function syncTimerParamLock(locked) {
+      const isLocked = !!locked;
+      document.body.classList.toggle('timer-params-locked', isLocked);
+      document.querySelectorAll('[data-timer-lock="true"]').forEach(el => {
+        el.setAttribute('aria-disabled', isLocked ? 'true' : 'false');
+        if ('inert' in el) el.inert = isLocked;
+      });
+      const lockHint = document.getElementById('timer-lock-hint');
+      if (lockHint) lockHint.classList.toggle('hidden', !isLocked);
+    }
+
+    function confirmAndResetTimer() {
+      if (timerSeconds >= 10) {
+        const ok = window.confirm('目前計時已進行 ' + formatTimerDigits(timerSeconds) + '，確定要重設計時器嗎？');
+        if (!ok) return;
+      }
+      resetTimer();
+    }
+
     function toggleTimerSection() {
       const section = document.getElementById('timer-bar');
       const toggleBtn = document.getElementById('timer-toggle-btn');
@@ -7206,6 +7281,7 @@
       if (timerRunning) {
         clearInterval(timerInterval);
         timerRunning = false;
+        syncTimerParamLock(false);
         releaseScreenWakeLock();
         document.getElementById('timer-run-text').textContent = '繼續沖煮';
         const icon = document.getElementById('timer-run-icon');
@@ -7224,6 +7300,7 @@
         updateZenBaristaUI();
       } else {
         timerRunning = true;
+        syncTimerParamLock(timerSeconds < totalBrewSeconds);
         requestScreenWakeLock();
 
         timerStartTime = Date.now() - (timerSeconds * 1000);
@@ -7256,6 +7333,7 @@
       timerSeconds = 0;
       timerStartTime = 0;
       currentActiveStepIndex = -1;
+      syncTimerParamLock(false);
       releaseScreenWakeLock();
 
       const viewport = document.getElementById('step-anim-viewport');
@@ -7314,6 +7392,7 @@
       if (!currentStepsCache || currentStepsCache.length === 0) return;
 
       if (timerSeconds >= totalBrewSeconds) {
+        syncTimerParamLock(false);
         if (currentActiveStepIndex !== 999) {
           currentActiveStepIndex = 999;
           playCompleteSound();
@@ -7350,6 +7429,7 @@
         return;
       }
 
+      syncTimerParamLock(timerRunning);
       let activeIndex = currentStepsCache.findIndex(st => timerSeconds >= st.startSec && timerSeconds < st.endSec);
       if (activeIndex === -1) activeIndex = 0;
 
