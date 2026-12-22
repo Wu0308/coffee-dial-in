@@ -1738,7 +1738,7 @@
             BrewCraft
             <span class="w-1.5 h-1.5 rounded-full bg-[var(--accent)] inline-block"></span>
           </h1>
-          <span class="px-1.5 py-0.5 rounded-full bg-[var(--surface)] border border-[var(--line)] text-[11px] font-mono-num font-semibold text-[var(--muted)] leading-none" title="目前系統版本">v2.12.5</span>
+          <span class="px-1.5 py-0.5 rounded-full bg-[var(--surface)] border border-[var(--line)] text-[11px] font-mono-num font-semibold text-[var(--muted)] leading-none" title="目前系統版本">v2.12.6</span>
         </div>
       </div>
 
@@ -2418,7 +2418,7 @@
     <footer id="app-footer" class="mt-10 py-4 border-t border-[var(--line)] text-center text-[13px] text-[var(--muted)]">
       <div class="flex items-center justify-center gap-2">
         <span class="font-outfit font-bold text-[15px] tracking-tight text-[var(--ink)]">BrewCraft</span>
-        <span class="px-1.5 py-0.5 rounded-full bg-[var(--surface)] border border-[var(--line)] text-[11px] font-mono-num font-semibold text-[var(--muted)]" title="目前系統版本">v2.12.5</span>
+        <span class="px-1.5 py-0.5 rounded-full bg-[var(--surface)] border border-[var(--line)] text-[11px] font-mono-num font-semibold text-[var(--muted)]" title="目前系統版本">v2.12.6</span>
       </div>
     </footer>
 
@@ -5415,7 +5415,8 @@
         } else {
           const tPour = getStepPourDuration(st);
           const flowProfile = getStepFlowProfile(st);
-          const flowRate = (tPour > 0 && st.amount > 0) ? (st.amount / tPour).toFixed(1) : '0.0';
+          const stepFlowRate = getStepWrittenFlowRate(st);
+          const flowRate = (tPour > 0 && st.amount > 0 && stepFlowRate > 0) ? stepFlowRate.toFixed(1) : '0.0';
           let flowRateDisplay = '';
           if (st.amount > 0 && tPour > 0) {
             flowRateDisplay = `
@@ -5604,43 +5605,18 @@
       return Math.max(2, estPour);
     }
 
-    // 依水流型態產生歸一化流速曲線形狀（u ∈ [0, 1]，於起止處平滑起收水）
-    function getFlowShapeFactor(u, flowKey) {
-      const clamped = Math.max(0, Math.min(1, u));
-      const smoothstep = (edge0, edge1, x) => {
-        if (edge1 <= edge0) return x >= edge1 ? 1 : 0;
-        const t = Math.max(0, Math.min(1, (x - edge0) / (edge1 - edge0)));
-        return t * t * (3 - 2 * t);
-      };
-
-      if (flowKey === 'drip') {
-        const env = smoothstep(0, 0.14, clamped) * (1 - smoothstep(0.84, 1, clamped));
-        const pulse = 0.78 + 0.22 * Math.sin(clamped * Math.PI * 6);
-        return Math.max(0.05, env * pulse);
+    // 取得步驟所寫流速 (g/s)：優先使用步驟資料之 flowRate 欄位，否則取步驟卡片顯示值 (amount / tPour 四捨五入至小數一位)
+    function getStepWrittenFlowRate(step) {
+      if (!step || step.amount <= 0) return 0;
+      if (typeof step.flowRate === 'number' && Number.isFinite(step.flowRate) && step.flowRate > 0) {
+        return step.flowRate;
       }
-      if (flowKey === 'fast') {
-        const rampUp = smoothstep(0, 0.14, clamped);
-        const taperDown = 1 - smoothstep(0.80, 1, clamped);
-        const frontLoad = 1.08 - 0.16 * clamped;
-        return Math.max(0.05, rampUp * taperDown * frontLoad);
-      }
-      if (flowKey === 'bypass') {
-        const rampUp = smoothstep(0, 0.10, clamped);
-        const taperDown = 1 - smoothstep(0.90, 1, clamped);
-        return Math.max(0.05, rampUp * taperDown);
-      }
-      if (flowKey === 'gentle') {
-        const rampUp = smoothstep(0, 0.22, clamped);
-        const taperDown = 1 - smoothstep(0.76, 1, clamped);
-        return Math.max(0.05, rampUp * taperDown);
-      }
-      // medium（標準水流）：自然起水、穩定注水、收水緩降
-      const rampUp = smoothstep(0, 0.18, clamped);
-      const taperDown = 1 - smoothstep(0.78, 1, clamped);
-      return Math.max(0.05, rampUp * taperDown);
+      const tPour = getStepPourDuration(step);
+      if (tPour <= 0) return 0;
+      return parseFloat((step.amount / tPour).toFixed(1));
     }
 
-    // 依當前步驟快取建立「流速積分」液重軌跡（ΔW = flowRate(t) × Δt）
+    // 依各步驟所寫流速建立液重軌跡（ΔW = 該步驟流速(g/s) × 時間，並校準注水窗/收尾使累計與目標克數一致）
     let integratedFlowTrackCache = { stepsRef: null, dose: null, totalBrewSec: null, segments: [] };
 
     function getIntegratedFlowTrack() {
@@ -5659,52 +5635,32 @@
         const flowProfile = getStepFlowProfile(step);
         const wStart = step.cumulative - step.amount;
         const wEnd = step.cumulative;
+        const stepFlowRate = getStepWrittenFlowRate(step);
 
-        if (tPour <= 0 || step.amount <= 0) {
+        if (tPour <= 0 || step.amount <= 0 || stepFlowRate <= 0) {
           return {
             step,
             tPour: 0,
+            effectivePourSec: 0,
+            stepFlowRate: 0,
             flowProfile,
             wStart,
-            wEnd,
-            dt: 0,
-            rates: [],
-            weights: [wEnd]
+            wEnd
           };
         }
 
-        const n = Math.max(10, Math.round(tPour / 0.1));
-        const dt = tPour / n;
-        const rawShapes = new Array(n);
-        let shapeArea = 0;
-        for (let i = 0; i < n; i++) {
-          const u = (i + 0.5) / n;
-          const s = getFlowShapeFactor(u, flowProfile.key);
-          rawShapes[i] = s;
-          shapeArea += s * dt;
-        }
-
-        const scale = shapeArea > 0 ? (step.amount / shapeArea) : 0;
-        const rates = new Array(n);
-        const weights = new Array(n + 1);
-        weights[0] = wStart;
-        for (let i = 0; i < n; i++) {
-          const r = rawShapes[i] * scale;
-          rates[i] = r;
-          weights[i + 1] = weights[i] + r * dt;
-        }
-        // 消除浮點尾差，確保注水窗結束累計與階段目標完全一致
-        weights[n] = wEnd;
+        // 以步驟所寫流速為準：目標克數 / 步驟流速 = 實際注水秒數，並限制不超過本段時長
+        const dur = Math.max(1, step.durationSec || tPour);
+        const effectivePourSec = Math.min(dur, step.amount / stepFlowRate);
 
         return {
           step,
           tPour,
+          effectivePourSec,
+          stepFlowRate,
           flowProfile,
           wStart,
-          wEnd,
-          dt,
-          rates,
-          weights
+          wEnd
         };
       });
 
@@ -5717,7 +5673,7 @@
       return segments;
     }
 
-    // 計算當前秒數之即時物理注水狀態 (由流速積分得即時累計水量、即時流速、水流型態、萃取階段狀態)
+    // 計算當前秒數之即時注水狀態 (液重增量 = 該步驟流速 × 時間，流速與步驟所寫一致)
     function getWaterProfileState(sec) {
       if (!currentStepsCache || currentStepsCache.length === 0) {
         return {
@@ -5739,14 +5695,13 @@
       if (sec <= 0) {
         const firstSeg = segments[0];
         const firstStep = currentStepsCache[0];
-        const tPour = firstSeg ? firstSeg.tPour : getStepPourDuration(firstStep);
         const fProf = firstSeg ? firstSeg.flowProfile : getStepFlowProfile(firstStep);
-        const initRecRate = tPour > 0 ? (firstStep.amount / tPour).toFixed(1) : (fProf.targetRate || 3.0).toFixed(1);
+        const initRecRate = firstSeg ? firstSeg.stepFlowRate : getStepWrittenFlowRate(firstStep);
         return {
           currentWater: 0,
           exactWater: 0,
           flowRate: 0,
-          recFlowRate: parseFloat(initRecRate),
+          recFlowRate: initRecRate,
           flowType: fProf.key,
           flowName: fProf.name,
           flowColor: fProf.colorClass,
@@ -5773,39 +5728,31 @@
       if (activeIndex === -1) activeIndex = 0;
       const seg = segments[activeIndex];
       const step = seg.step;
-      const tPour = seg.tPour;
+      const effectivePourSec = seg.effectivePourSec;
+      const stepFlowRate = seg.stepFlowRate;
       const flowProfile = seg.flowProfile;
       const wEnd = seg.wEnd;
 
-      if (tPour > 0 && sec < step.startSec + tPour) {
-        // 注水階段中：由離散流速積分求得液重增量 ΔW = flowRate × Δt
+      if (effectivePourSec > 0 && stepFlowRate > 0 && sec < step.startSec + effectivePourSec) {
+        // 注水階段中：液重增量 = 步驟所寫流速(g/s) × 注水經過時間
         const elapsedInPour = Math.max(0, sec - step.startSec);
-        const n = seg.rates.length;
-        const idx = Math.min(n - 1, Math.floor(elapsedInPour / seg.dt));
-        const subDt = Math.max(0, elapsedInPour - idx * seg.dt);
-        const instRate = seg.rates[idx];
-        const exactW = Math.min(wEnd, seg.weights[idx] + instRate * subDt);
+        const exactW = Math.min(wEnd, seg.wStart + stepFlowRate * elapsedInPour);
         const curW = Math.round(exactW);
-        const avgRate = parseFloat((step.amount / tPour).toFixed(1));
         return {
           currentWater: curW,
           exactWater: exactW,
-          flowRate: instRate,
-          recFlowRate: avgRate,
+          flowRate: stepFlowRate,
+          recFlowRate: stepFlowRate,
           flowType: flowProfile.key,
           flowName: flowProfile.name,
           flowColor: flowProfile.colorClass,
-          statusText: `${step.name} · ${flowProfile.name}進行中 (~${instRate.toFixed(1)} g/s)`,
+          statusText: `${step.name} · ${flowProfile.name}進行中 (${stepFlowRate.toFixed(1)} g/s)`,
           statusPhase: 'pouring'
         };
       } else {
-        // 停壺滴濾靜置中：流速為 0，維持本段結束累計液重
-        const nextStep = currentStepsCache[activeIndex + 1];
-        let nextRate = 0;
-        if (nextStep && nextStep.amount > 0) {
-          const nextPour = getStepPourDuration(nextStep);
-          if (nextPour > 0) nextRate = parseFloat((nextStep.amount / nextPour).toFixed(1));
-        }
+        // 停壺滴濾靜置中：流速為 0，收尾對齊本段目標累計液重
+        const nextSeg = segments[activeIndex + 1];
+        const nextRate = nextSeg ? nextSeg.stepFlowRate : 0;
         return {
           currentWater: wEnd,
           exactWater: wEnd,
@@ -5820,22 +5767,15 @@
       }
     }
 
-    // 取得理想注水計畫曲線之所有關鍵折點（與流速積分液重完全一致）
+    // 取得理想注水計畫曲線之所有關鍵折點（與步驟流速直線積分完全一致）
     function getIdealCurveKeyPoints() {
       const segments = getIntegratedFlowTrack();
       if (!segments || segments.length === 0) return [];
       const pts = [{ t: 0, w: 0 }];
       segments.forEach(seg => {
         const st = seg.step;
-        if (seg.tPour > 0 && seg.rates.length > 0) {
-          const n = seg.rates.length;
-          const sampleCount = Math.min(n, Math.max(8, Math.round(seg.tPour * 2)));
-          for (let k = 1; k <= sampleCount; k++) {
-            const idx = Math.round((k / sampleCount) * n);
-            const t = st.startSec + idx * seg.dt;
-            const w = seg.weights[idx];
-            pts.push({ t, w });
-          }
+        if (seg.effectivePourSec > 0 && seg.stepFlowRate > 0) {
+          pts.push({ t: st.startSec + seg.effectivePourSec, w: seg.wEnd });
         }
         pts.push({ t: st.endSec, w: seg.wEnd });
       });
