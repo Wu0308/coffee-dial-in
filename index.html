@@ -1738,7 +1738,7 @@
             BrewCraft
             <span class="w-1.5 h-1.5 rounded-full bg-[var(--accent)] inline-block"></span>
           </h1>
-          <span class="px-1.5 py-0.5 rounded-full bg-[var(--surface)] border border-[var(--line)] text-[11px] font-mono-num font-semibold text-[var(--muted)] leading-none" title="目前系統版本">v2.12.3</span>
+          <span class="px-1.5 py-0.5 rounded-full bg-[var(--surface)] border border-[var(--line)] text-[11px] font-mono-num font-semibold text-[var(--muted)] leading-none" title="目前系統版本">v2.12.4</span>
         </div>
       </div>
 
@@ -2418,7 +2418,7 @@
     <footer id="app-footer" class="mt-10 py-4 border-t border-[var(--line)] text-center text-[13px] text-[var(--muted)]">
       <div class="flex items-center justify-center gap-2">
         <span class="font-outfit font-bold text-[15px] tracking-tight text-[var(--ink)]">BrewCraft</span>
-        <span class="px-1.5 py-0.5 rounded-full bg-[var(--surface)] border border-[var(--line)] text-[11px] font-mono-num font-semibold text-[var(--muted)]" title="目前系統版本">v2.12.3</span>
+        <span class="px-1.5 py-0.5 rounded-full bg-[var(--surface)] border border-[var(--line)] text-[11px] font-mono-num font-semibold text-[var(--muted)]" title="目前系統版本">v2.12.4</span>
       </div>
     </footer>
 
@@ -2480,7 +2480,7 @@
 
             <div class="relative z-10 flex flex-col items-center justify-center text-center">
               <div class="flex items-baseline justify-center">
-                <span id="zen-target-water" class="text-[84px] sm:text-[102px] font-mono-num font-extrabold text-[#FAF6F2] tracking-tighter leading-none tabular-nums">45</span>
+                <span id="zen-target-water" class="text-[84px] sm:text-[102px] font-mono-num font-extrabold text-[#FAF6F2] tracking-tighter leading-none tabular-nums">0</span>
                 <span class="text-xl sm:text-2xl font-mono-num font-semibold text-amber-400/90 ml-0.5 leading-none">g</span>
               </div>
               <div class="mt-1 text-[11px] font-mono-num text-[#8A7A6D] tracking-wide">
@@ -5750,7 +5750,7 @@
       if (!currentStepsCache || currentStepsCache.length === 0) return;
 
       const totalTime = totalBrewSeconds || 165;
-      const curSec = timerSeconds || 0;
+      const curSec = typeof getLiveBrewElapsedSec === 'function' ? getLiveBrewElapsedSec() : (timerSeconds || 0);
       const profile = getWaterProfileState(curSec);
       const tClamped = Math.min(curSec, totalTime);
 
@@ -5799,7 +5799,7 @@
       const totalWaterElem = document.getElementById('zen-curve-total-water');
       if (totalWaterElem) totalWaterElem.textContent = `${totalWater}g`;
 
-      if (timerSeconds > 0) {
+      if (tClamped > 0) {
         const pts = getIdealCurveKeyPoints();
         const elapsedPts = [{ t: 0, w: 0 }];
         for (let i = 1; i < pts.length; i++) {
@@ -6336,7 +6336,8 @@
       const zenTotalWaterElem = document.getElementById('zen-total-water');
       if (zenTotalWaterElem) zenTotalWaterElem.textContent = `${totalWaterVal}g`;
 
-      const profile = getWaterProfileState(timerSeconds);
+      const liveSec = typeof getLiveBrewElapsedSec === 'function' ? getLiveBrewElapsedSec() : (timerSeconds || 0);
+      const profile = getWaterProfileState(liveSec);
 
       const nextStepCard = document.getElementById('zen-next-step-card');
       const nextStepBadge = document.getElementById('zen-next-step-badge');
@@ -6401,8 +6402,8 @@
       const activeStep = currentStepsCache[activeIndex];
       const remainingSec = activeStep.endSec - timerSeconds;
       const stepDur = Math.max(1, activeStep.endSec - activeStep.startSec);
-      const stepElapsed = Math.max(0, timerSeconds - activeStep.startSec);
-      const stepProgress = timerSeconds === 0 && !timerRunning ? 0 : Math.min(1, stepElapsed / stepDur);
+      const stepElapsed = Math.max(0, liveSec - activeStep.startSec);
+      const stepProgress = liveSec === 0 && !timerRunning ? 0 : Math.min(1, stepElapsed / stepDur);
 
       const zenStatusTitle = document.getElementById('zen-status-title');
       const zenStatusDot = document.getElementById('zen-status-dot');
@@ -6425,7 +6426,7 @@
       }
 
       const zenTargetWater = document.getElementById('zen-target-water');
-      if (zenTargetWater) zenTargetWater.textContent = activeStep.cumulative;
+      if (zenTargetWater) zenTargetWater.textContent = profile.currentWater;
 
       updateZenProgressRing(stepProgress, false);
 
@@ -6501,14 +6502,16 @@
       if (activeIndex < currentStepsCache.length - 1) {
         const nextStep = currentStepsCache[activeIndex + 1];
         timerSeconds = nextStep.startSec;
-        timerStartTime = Date.now() - (timerSeconds * 1000);
+        timerElapsedSec = nextStep.startSec;
+        timerStartTime = Date.now() - (timerElapsedSec * 1000);
         updateTimerStepHighlight();
         updateZenBaristaUI();
         syncBottomActionBar();
         playStepChangeSound();
       } else if (activeIndex === currentStepsCache.length - 1 && timerSeconds < totalBrewSeconds) {
         timerSeconds = totalBrewSeconds;
-        timerStartTime = Date.now() - (timerSeconds * 1000);
+        timerElapsedSec = totalBrewSeconds;
+        timerStartTime = Date.now() - (timerElapsedSec * 1000);
         updateTimerStepHighlight();
         updateZenBaristaUI();
         syncBottomActionBar();
@@ -6522,7 +6525,8 @@
       if (timerSeconds >= totalBrewSeconds) {
         const lastStep = currentStepsCache[currentStepsCache.length - 1];
         timerSeconds = lastStep.startSec;
-        timerStartTime = Date.now() - (timerSeconds * 1000);
+        timerElapsedSec = lastStep.startSec;
+        timerStartTime = Date.now() - (timerElapsedSec * 1000);
         updateTimerStepHighlight();
         updateZenBaristaUI();
         syncBottomActionBar();
@@ -6536,7 +6540,8 @@
       if (activeIndex > 0) {
         const prevStep = currentStepsCache[activeIndex - 1];
         timerSeconds = prevStep.startSec;
-        timerStartTime = Date.now() - (timerSeconds * 1000);
+        timerElapsedSec = prevStep.startSec;
+        timerStartTime = Date.now() - (timerElapsedSec * 1000);
         if (timerSeconds === 0 && !timerRunning) {
           resetTimer();
           return;
@@ -6551,6 +6556,7 @@
           return;
         }
         timerSeconds = 0;
+        timerElapsedSec = 0;
         timerStartTime = Date.now();
         updateTimerStepHighlight();
         updateZenBaristaUI();
@@ -6731,9 +6737,16 @@
     // ==========================================
     let timerRunning = false;
     let timerSeconds = 0;
+    let timerElapsedSec = 0;
     let timerStartTime = 0;
     let timerInterval = null;
     let currentActiveStepIndex = -1;
+
+    function getLiveBrewElapsedSec() {
+      return timerRunning && timerStartTime > 0
+        ? Math.max(0, (Date.now() - timerStartTime) / 1000)
+        : timerElapsedSec;
+    }
 
     function syncTimerParamLock(locked) {
       const isLocked = !!locked;
@@ -6767,10 +6780,13 @@
       initAudioContext();
 
       if (timerRunning) {
+        timerElapsedSec = timerStartTime > 0 ? Math.max(0, (Date.now() - timerStartTime) / 1000) : timerSeconds;
+        timerSeconds = Math.floor(timerElapsedSec);
         clearInterval(timerInterval);
         timerRunning = false;
         syncTimerParamLock(false);
         releaseScreenWakeLock();
+        updateWaterCurvePlayback();
         updateZenBaristaUI();
         syncBottomActionBar();
       } else {
@@ -6778,13 +6794,13 @@
         syncTimerParamLock(timerSeconds < totalBrewSeconds);
         requestScreenWakeLock();
 
-        timerStartTime = Date.now() - (timerSeconds * 1000);
+        timerStartTime = Date.now() - (timerElapsedSec * 1000);
 
-        if (timerSeconds === 0) {
+        if (timerSeconds === 0 && timerElapsedSec === 0) {
           playStepChangeSound();
         }
 
-        timerInterval = setInterval(onTimerTick, 500);
+        timerInterval = setInterval(onTimerTick, 200);
         updateTimerStepHighlight();
         if (!isZenModeOpen) {
           openZenBaristaMode();
@@ -6799,6 +6815,7 @@
       clearInterval(timerInterval);
       timerRunning = false;
       timerSeconds = 0;
+      timerElapsedSec = 0;
       timerStartTime = 0;
       currentActiveStepIndex = -1;
       syncTimerParamLock(false);
@@ -6819,21 +6836,24 @@
 
     function onTimerTick() {
       if (!timerRunning) return;
-      const exactSeconds = Math.floor((Date.now() - timerStartTime) / 1000);
+      const exactElapsed = Math.max(0, (Date.now() - timerStartTime) / 1000);
+      timerElapsedSec = exactElapsed;
+      const exactSeconds = Math.floor(exactElapsed);
       if (exactSeconds !== timerSeconds) {
         timerSeconds = exactSeconds;
         updateTimerStepHighlight();
         syncBottomActionBar();
-      }
-      if (isZenModeOpen) {
+      } else if (isZenModeOpen) {
+        updateWaterCurvePlayback();
         updateZenBaristaUI();
       }
     }
 
     document.addEventListener('visibilitychange', () => {
       if (!document.hidden && timerRunning) {
-        const exactSeconds = Math.floor((Date.now() - timerStartTime) / 1000);
-        timerSeconds = exactSeconds;
+        const exactElapsed = Math.max(0, (Date.now() - timerStartTime) / 1000);
+        timerElapsedSec = exactElapsed;
+        timerSeconds = Math.floor(exactElapsed);
         updateTimerStepHighlight();
         syncBottomActionBar();
         if (isZenModeOpen) updateZenBaristaUI();
