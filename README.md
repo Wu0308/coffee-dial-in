@@ -1,4 +1,4 @@
-# BrewCraft · 手沖調配器 (v2.13.0-beta.6)
+# BrewCraft · 手沖調配器 (v2.13.2)
 
 給手沖愛好者的沖煮助手：選好豆子烘焙度、濾杯和手法，它幫你算出水溫、研磨、粉水比和每一段的注水目標，計時時用動畫告訴你現在該怎麼沖，沖完記錄評分，下一杯更好喝。
 
@@ -41,6 +41,11 @@
 
 ## 版本
 
+- **v2.13.2**（真 PWA + 參數自動保存）：
+  - **Service Worker 版本化快取（`sw.js`）**：採用版本號命名快取（`brewcraft-cache-v2.13.2`），安裝時以 `cache: 'reload'` 預快取核心靜態資源，啟用時自動清除所有舊版快取；HTML 導覽採 Network-First（`no-cache`）防卡舊版，同源靜態資源採 Stale-While-Revalidate，字體離線安靜降級系統字體
+  - **Tailwind CSS 本地化解 CDN**：移除 `cdn.tailwindcss.com` 與未使用之 `input-switch-polyfill` CDN，改為預編譯精簡之本地 `tailwind.css`，支援完全離線開啟與即時首屏渲染
+  - **離線／更新提示整合自設計通知**：擴充 `showBrewNotice` 支援 `id` 去重與操作按鈕（如「立即更新」），整合 `offline`／`online` 狀態提示與 Service Worker `updatefound`／`waiting` 偵測，點擊「立即更新」才觸發 `SKIP_WAITING` 並自動重載，避免沖煮中途無預警中斷
+  - **參數自動保存與還原（`localStorage`）**：以防抖與 `pagehide`／`beforeunload` 即時寫入 `brewcraft_saved_params_v1`，涵蓋烘焙度、手法、濾杯、粉量、熱／冰沖、風味傾向、四六法後段注數、水溫／粉水比／研磨／總時間微調、自訂步驟與選定豆款；重新開啟頁面自動驗證範圍並還原所有參數與控制項狀態
 - **v2.13.0-beta.6**：
   - 評分統一改為 0.1 步進共用元件（沖後回饋與評分庫同步）：星星粗選 + `−0.1 / +0.1` 微調 + 等寬讀值、比例填色星圖、44×44px 觸控目標與鍵盤無障礙支援；全站評分統一 `normalizeRatingValue`（clamp 1.0–5.0 並量化至 0.1）；時間線「目前最佳確認杯數」改為完全同分判定
   - 修正文字遮擋：以 `--bottom-bar-height` CSS 變數＋ResizeObserver 動態同步手機底欄實際高度至 `.app-shell` 與 `scroll-padding-bottom`（含計時鎖定提示與頁尾預留）；微調摘要、配方輔助行、誠實範圍條來源、時間線 Round、沖煮模式下一步與豆名解除單行截斷；手法輪播非作用中鄰卡隱藏文字僅保留圖形 peek，避免左右裁切半截字

@@ -7,7 +7,6 @@
   <title>BrewCraft · 手沖調配器</title>
   
   <!-- 高質感 App 專屬圖示與 PWA 支援 -->
-  <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
   <link rel="manifest" href="manifest.json">
@@ -17,16 +16,8 @@
   <meta name="apple-mobile-web-app-title" content="BrewCraft">
   <meta name="description" content="專業手沖咖啡參數調配系統、分段注水指引與配方筆記庫">
 
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script id="switch-polyfill-loader">
-    if (typeof HTMLInputElement !== 'undefined' && !('switch' in HTMLInputElement.prototype) && document.head) {
-      const swPolyfill = document.createElement('script');
-      swPolyfill.type = 'module';
-      swPolyfill.src = 'https://cdn.jsdelivr.net/npm/input-switch-polyfill@1/input-switch-polyfill.min.js';
-      document.head.appendChild(swPolyfill);
-    }
-  </script>
+  <!-- 本地化 Tailwind CSS（零 CDN 依賴，支援離線 PWA） -->
+  <link rel="stylesheet" href="tailwind.css">
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap');
 
@@ -1275,6 +1266,27 @@
     .brew-notice-item[data-type="error"] {
       border-color: rgba(248, 113, 113, 0.55);
     }
+    .brew-notice-action {
+      margin-left: 4px;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      background: #E0A458;
+      color: #2B1D14;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.25;
+      border: 0;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background-color 0.15s ease, transform 0.12s ease;
+    }
+    .brew-notice-action:hover {
+      background: #EAB671;
+    }
+    .brew-notice-action:active {
+      transform: scale(0.96);
+    }
     #brew-confirm-overlay {
       position: fixed;
       inset: 0;
@@ -1927,24 +1939,15 @@
   <div class="app-shell relative z-10">
 
     <!-- 頂部 Header（收斂：品牌 + 版本小字；右側僅評分庫、今日靈感） -->
-    <header id="app-header" class="mb-6 pb-3.5 border-b border-[var(--line)] flex items-center justify-between gap-3">
+    <header id="app-header" class="mb-6 pb-3.5 border-b border-[var(--line)] flex items-center justify-between gap-2">
       <div class="flex items-center gap-3 min-w-0">
-        <div class="w-10 h-10 rounded-[12px] bg-[#2B1D14] text-[#FAF6F0] flex items-center justify-center shadow-sm flex-shrink-0" aria-hidden="true">
-          <svg class="w-6 h-6 text-[#FAF6F0]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <ellipse cx="12" cy="7.2" rx="7.2" ry="1.4" stroke="currentColor"></ellipse>
-            <path d="M5 7.4 L10 16 L14 16 L19 7.4" stroke="currentColor"></path>
-            <line x1="9" y1="16.6" x2="15" y2="16.6" stroke="currentColor" stroke-width="1.5"></line>
-            <path d="M8.2 8.2 Q10.5 12 11.2 15.5" stroke="currentColor" stroke-width="1.1" stroke-opacity="0.75"></path>
-            <path d="M15.8 8.2 Q13.5 12 12.8 15.5" stroke="currentColor" stroke-width="1.1" stroke-opacity="0.75"></path>
-            <path d="M12 18 C12 18 10.8 19.5 10.8 20.5 C10.8 21.3 11.3 22 12 22 C12.7 22 13.2 21.3 13.2 20.5 C13.2 19.5 12 18 12 18 Z" fill="#E0A458" stroke="#B4703A" stroke-width="0.5"></path>
-          </svg>
-        </div>
-        <div class="flex items-baseline gap-2 min-w-0">
-          <h1 class="font-outfit text-[22px] sm:text-2xl font-bold tracking-tight text-[var(--ink)] flex items-center gap-1.5 leading-none m-0">
+        <img src="icon-192.png" alt="" aria-hidden="true" class="w-10 h-10 rounded-[12px] object-cover shadow-sm flex-shrink-0">
+        <div class="flex flex-col items-start gap-1 min-w-0">
+          <h1 class="font-outfit text-[20px] sm:text-2xl whitespace-nowrap font-bold tracking-tight text-[var(--ink)] flex items-center gap-1.5 leading-none m-0">
             BrewCraft
             <span class="w-1.5 h-1.5 rounded-full bg-[var(--accent)] inline-block"></span>
           </h1>
-          <span class="px-1.5 py-0.5 rounded-full bg-[var(--surface)] border border-[var(--line)] text-[11px] font-mono-num font-semibold text-[var(--muted)] leading-none" title="目前系統版本">v2.13.0-beta.6</span>
+          <span class="px-1.5 py-0.5 rounded-full bg-[var(--surface)] border border-[var(--line)] text-[10px] sm:text-[11px] font-mono-num font-semibold text-[var(--muted)] leading-none whitespace-nowrap flex-shrink-0" title="目前系統版本">v2.13.2</span>
         </div>
       </div>
 
@@ -2713,7 +2716,7 @@
     <footer id="app-footer" class="mt-10 py-4 border-t border-[var(--line)] text-center text-[13px] text-[var(--muted)]">
       <div class="flex items-center justify-center gap-2">
         <span class="font-outfit font-bold text-[15px] tracking-tight text-[var(--ink)]">BrewCraft</span>
-        <span class="px-1.5 py-0.5 rounded-full bg-[var(--surface)] border border-[var(--line)] text-[11px] font-mono-num font-semibold text-[var(--muted)]" title="目前系統版本">v2.13.0-beta.6</span>
+        <span class="px-1.5 py-0.5 rounded-full bg-[var(--surface)] border border-[var(--line)] text-[11px] font-mono-num font-semibold text-[var(--muted)]" title="目前系統版本">v2.13.2</span>
       </div>
     </footer>
 
@@ -4682,6 +4685,9 @@
       if (!text) return null;
       const type = options.type || inferNoticeType(text);
       const duration = typeof options.duration === 'number' ? options.duration : (type === 'error' ? 3800 : 2800);
+      const noticeId = options.id ? String(options.id) : '';
+      const actionLabel = options.actionLabel ? String(options.actionLabel).trim() : '';
+      const onAction = typeof options.onAction === 'function' ? options.onAction : null;
 
       let stack = document.getElementById('brew-notice-stack');
       if (!stack) {
@@ -4693,6 +4699,15 @@
       const hostElem = getActiveNoticeHost();
       if (hostElem && stack.parentElement !== hostElem) {
         hostElem.appendChild(stack);
+      }
+
+      // 若指定相同 id，先移除舊通知避免重複堆疊
+      if (noticeId) {
+        const existingById = stack.querySelector(`.brew-notice-item[data-notice-id="${CSS.escape ? CSS.escape(noticeId) : noticeId}"]`);
+        if (existingById) {
+          clearTimeout(existingById._timer);
+          existingById.remove();
+        }
       }
 
       // 最多同時保留 3 則，避免堆疊遮擋
@@ -4712,10 +4727,15 @@
       const item = document.createElement('div');
       item.className = 'brew-notice-item';
       item.dataset.type = type;
+      if (noticeId) item.dataset.noticeId = noticeId;
       item.setAttribute('role', type === 'error' ? 'alert' : 'status');
+      const actionHtml = actionLabel
+        ? `<button type="button" class="brew-notice-action">${escapeHtml(actionLabel)}</button>`
+        : '';
       item.innerHTML = `
         <svg class="w-4 h-4 ${iconColor} flex-shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${iconPath}</svg>
         <span class="flex-1 min-w-0 break-words">${escapeHtml(text)}</span>
+        ${actionHtml}
         <button type="button" class="brew-notice-close w-6 h-6 -mr-1 -mt-0.5 rounded-md text-[#CFC2B7] hover:text-white hover:bg-white/10 flex items-center justify-center flex-shrink-0 cursor-pointer border-0 bg-transparent" aria-label="關閉通知">×</button>
       `;
 
@@ -4728,6 +4748,14 @@
           if (item.parentElement) item.remove();
         }, 220);
       };
+
+      const actionBtn = item.querySelector('.brew-notice-action');
+      if (actionBtn) {
+        actionBtn.addEventListener('click', () => {
+          dismiss();
+          if (onAction) onAction();
+        });
+      }
 
       const closeBtn = item.querySelector('.brew-notice-close');
       if (closeBtn) closeBtn.addEventListener('click', dismiss);
@@ -5637,6 +5665,7 @@
       updateCustomStepControlsUI();
       updateCupScalerUI();
       syncL1HeroView();
+      scheduleAutoSaveParams();
     }
 
     // ========================================================
@@ -11228,14 +11257,281 @@
       }
     }
 
+    // ========================================================
+    // v2.13.2：參數自動保存 / 還原（localStorage）與真 PWA 支援
+    // ========================================================
+    const APP_VERSION = '2.13.2';
+    const STORAGE_KEY_SAVED_PARAMS = 'brewcraft_saved_params_v1';
+    let isHydratingSavedParams = false;
+    let autoSaveParamsTimer = null;
+
+    function buildSavedParamsPayload() {
+      return {
+        version: 1,
+        appVersion: APP_VERSION,
+        method: state.method,
+        dripper: state.dripper,
+        brewMode: state.brewMode,
+        currentIceWeight: state.brewMode === 'iced' ? (Number(state.currentIceWeight) || 0) : 0,
+        roast: state.roast,
+        dose: Number(state.dose) || 15.0,
+        flavor: state.flavor,
+        fourSixBackPours: Math.max(1, Math.min(3, Math.round(Number(state.fourSixBackPours) || 3))),
+        tempAdjust: Number(state.tempAdjust) || 0,
+        ratioAdjust: Number(state.ratioAdjust) || 0,
+        customGrind: state.customGrind && GRIND_LADDER.includes(state.customGrind) ? state.customGrind : null,
+        customTotalTimeSec: (typeof state.customTotalTimeSec === 'number' && Number.isFinite(state.customTotalTimeSec))
+          ? state.customTotalTimeSec
+          : null,
+        paramSourceTag: typeof state.paramSourceTag === 'string' && state.paramSourceTag.trim()
+          ? state.paramSourceTag.trim().slice(0, 40)
+          : null,
+        selectedBeanId: typeof state.selectedBeanId === 'string' && state.selectedBeanId
+          ? state.selectedBeanId
+          : null,
+        isCustomSteps: Boolean(state.isCustomSteps && Array.isArray(state.customStepsData) && state.customStepsData.length > 0),
+        customStepsData: (state.isCustomSteps && Array.isArray(state.customStepsData) && state.customStepsData.length > 0)
+          ? state.customStepsData
+          : null
+      };
+    }
+
+    function saveParamsToStorage() {
+      if (isHydratingSavedParams) return;
+      try {
+        localStorage.setItem(STORAGE_KEY_SAVED_PARAMS, JSON.stringify(buildSavedParamsPayload()));
+      } catch (e) {}
+    }
+
+    function scheduleAutoSaveParams() {
+      if (isHydratingSavedParams) return;
+      clearTimeout(autoSaveParamsTimer);
+      autoSaveParamsTimer = setTimeout(() => {
+        autoSaveParamsTimer = null;
+        saveParamsToStorage();
+      }, 120);
+    }
+
+    function flushAutoSaveParams() {
+      if (autoSaveParamsTimer) {
+        clearTimeout(autoSaveParamsTimer);
+        autoSaveParamsTimer = null;
+      }
+      saveParamsToStorage();
+    }
+
+    function restoreSavedParamsFromStorage() {
+      let parsed = null;
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_SAVED_PARAMS);
+        if (!raw) return false;
+        parsed = JSON.parse(raw);
+      } catch (e) {
+        return false;
+      }
+      if (!parsed || typeof parsed !== 'object') return false;
+
+      if (parsed.method && METHOD_CONFIGS[parsed.method]) {
+        state.method = parsed.method;
+      }
+      if (parsed.roast && ROAST_CONFIGS[parsed.roast]) {
+        state.roast = parsed.roast;
+      }
+      if (parsed.dripper && ['conical', 'flat_wave', 'trapezoid'].includes(parsed.dripper)) {
+        state.dripper = parsed.dripper;
+      }
+      if (parsed.brewMode === 'hot' || parsed.brewMode === 'iced') {
+        state.brewMode = parsed.brewMode;
+      }
+      if (parsed.flavor && FLAVOR_CONFIGS[parsed.flavor]) {
+        state.flavor = parsed.flavor;
+      }
+
+      const doseNum = Number(parsed.dose);
+      if (Number.isFinite(doseNum)) {
+        state.dose = Math.max(8.0, Math.min(50.0, Math.round(doseNum * 2) / 2));
+      }
+
+      const backPoursNum = Math.round(Number(parsed.fourSixBackPours));
+      if (Number.isFinite(backPoursNum) && backPoursNum >= 1 && backPoursNum <= 3) {
+        state.fourSixBackPours = backPoursNum;
+      }
+
+      const tempAdj = Number(parsed.tempAdjust);
+      if (Number.isFinite(tempAdj)) {
+        state.tempAdjust = Math.max(-30, Math.min(30, Math.round(tempAdj)));
+      }
+
+      const ratioAdj = Number(parsed.ratioAdjust);
+      if (Number.isFinite(ratioAdj)) {
+        state.ratioAdjust = Math.max(-10, Math.min(10, Math.round(ratioAdj * 10) / 10));
+      }
+
+      state.customGrind = (typeof parsed.customGrind === 'string' && GRIND_LADDER.includes(parsed.customGrind))
+        ? parsed.customGrind
+        : null;
+
+      const customTime = Number(parsed.customTotalTimeSec);
+      state.customTotalTimeSec = (parsed.customTotalTimeSec !== null && Number.isFinite(customTime))
+        ? Math.max(60, Math.min(600, Math.round(customTime)))
+        : null;
+
+      state.paramSourceTag = (typeof parsed.paramSourceTag === 'string' && parsed.paramSourceTag.trim())
+        ? parsed.paramSourceTag.trim().slice(0, 40)
+        : null;
+
+      state.selectedBeanId = (typeof parsed.selectedBeanId === 'string' && parsed.selectedBeanId)
+        ? parsed.selectedBeanId
+        : null;
+
+      const iceNum = Number(parsed.currentIceWeight);
+      state.currentIceWeight = (state.brewMode === 'iced' && Number.isFinite(iceNum) && iceNum >= 0)
+        ? Math.round(iceNum)
+        : 0;
+
+      const validCustomSteps = parsed.isCustomSteps === true
+        && Array.isArray(parsed.customStepsData)
+        && parsed.customStepsData.length > 0
+        && parsed.customStepsData.every(s => s && typeof s === 'object'
+          && Number.isFinite(Number(s.amount)) && Number(s.amount) >= MIN_STEP_AMOUNT
+          && Number.isFinite(Number(s.durationSec)) && Number(s.durationSec) >= MIN_STEP_DURATION);
+
+      if (validCustomSteps) {
+        state.isCustomSteps = true;
+        state.customStepsData = parsed.customStepsData;
+      } else {
+        state.isCustomSteps = false;
+        state.customStepsData = null;
+      }
+      state.isEditingSteps = false;
+      return true;
+    }
+
+    function syncRestoredParamsToDOM() {
+      document.querySelectorAll('button[data-roast]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.roast === state.roast);
+      });
+      document.querySelectorAll('button[data-method]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.method === state.method);
+      });
+      document.querySelectorAll('button[data-flavor]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.flavor === state.flavor);
+      });
+      const rLbl = document.getElementById('selected-roast-label');
+      if (rLbl && ROAST_CONFIGS[state.roast]) rLbl.textContent = ROAST_CONFIGS[state.roast].name;
+      const mLbl = document.getElementById('selected-method-label');
+      if (mLbl && METHOD_CONFIGS[state.method]) mLbl.textContent = getMethodShortName(state.method);
+      const fLbl = document.getElementById('selected-flavor-label');
+      if (fLbl && FLAVOR_CONFIGS[state.flavor]) fLbl.textContent = FLAVOR_CONFIGS[state.flavor].name;
+
+      const doseInput = document.getElementById('dose-input');
+      if (doseInput) doseInput.value = state.dose;
+      const doseRange = document.getElementById('dose-range');
+      if (doseRange) doseRange.value = state.dose;
+      if (typeof updateQuickDosePills === 'function') updateQuickDosePills(state.dose);
+    }
+
+    let pwaSwRegistration = null;
+    let pwaSwRefreshing = false;
+
+    function promptPwaUpdateNotice(waitingWorker) {
+      if (!waitingWorker) return;
+      showBrewNotice('發現新版本，點擊立即更新以載入最新內容', {
+        id: 'pwa-update',
+        type: 'info',
+        duration: 0,
+        actionLabel: '立即更新',
+        onAction: () => {
+          try {
+            waitingWorker.postMessage({ type: 'SKIP_WAITING' });
+          } catch (e) {
+            window.location.reload();
+          }
+        }
+      });
+    }
+
+    function initPwaSupport() {
+      if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+        showBrewNotice('目前已離線，將使用本機快取繼續運作', {
+          id: 'pwa-network',
+          type: 'warning',
+          duration: 4500
+        });
+      }
+
+      window.addEventListener('offline', () => {
+        showBrewNotice('網路已離線，目前以離線模式運作（參數與評分皆保存在本機）', {
+          id: 'pwa-network',
+          type: 'warning',
+          duration: 4500
+        });
+      });
+
+      window.addEventListener('online', () => {
+        showBrewNotice('網路已恢復連線', {
+          id: 'pwa-network',
+          type: 'success',
+          duration: 2800
+        });
+        if (pwaSwRegistration && typeof pwaSwRegistration.update === 'function') {
+          pwaSwRegistration.update().catch(() => {});
+        }
+      });
+
+      if (!('serviceWorker' in navigator)) return;
+      if (window.location.protocol === 'file:') return;
+
+      navigator.serviceWorker.addEventListener('controllerchange', () => {
+        if (pwaSwRefreshing) return;
+        pwaSwRefreshing = true;
+        window.location.reload();
+      });
+
+      navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' })
+        .then((registration) => {
+          pwaSwRegistration = registration;
+
+          if (registration.waiting && navigator.serviceWorker.controller) {
+            promptPwaUpdateNotice(registration.waiting);
+          }
+
+          registration.addEventListener('updatefound', () => {
+            const newWorker = registration.installing;
+            if (!newWorker) return;
+            newWorker.addEventListener('statechange', () => {
+              if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
+                promptPwaUpdateNotice(newWorker);
+              }
+            });
+          });
+
+          document.addEventListener('visibilitychange', () => {
+            if (document.visibilityState === 'visible' && navigator.onLine !== false) {
+              registration.update().catch(() => {});
+            }
+          });
+        })
+        .catch(() => {});
+    }
+
+    window.addEventListener('pagehide', flushAutoSaveParams);
+    window.addEventListener('beforeunload', flushAutoSaveParams);
+
     // 初始化頁面
     window.addEventListener('DOMContentLoaded', () => {
+      isHydratingSavedParams = true;
+      const restored = restoreSavedParamsFromStorage();
+      if (restored) {
+        syncRestoredParamsToDOM();
+      }
       initDoseRulerScrubber();
       initHoldToRoast();
       initMethodCutawayCarousel();
       updateDripperUI();
       updateBrewModeUI();
       calculateAndRender();
+      isHydratingSavedParams = false;
       updateLivingRoastAura();
       updateMorphingDripperVisuals();
       updateChoreographyRing('idle');
@@ -11251,6 +11547,7 @@
       if (typeof renderBeanDialInTimeline === 'function') renderBeanDialInTimeline();
       if (typeof syncPostBrewFeedbackDefaults === 'function') syncPostBrewFeedbackDefaults();
       if (typeof setLogRating === 'function') setLogRating(currentLogRating);
+      initPwaSupport();
     });
 
     // ========================================================
@@ -11788,6 +12085,7 @@
     function selectDialInBean(beanId) {
       state.selectedBeanId = beanId;
       renderBeanDialInTimeline();
+      scheduleAutoSaveParams();
     }
 
     function renderBeanDialInTimeline() {
