@@ -1,4 +1,4 @@
-# BrewCraft · 手沖調配器 (v2.13.2)
+# BrewCraft · 手沖調配器 (v2.13.3)
 
 給手沖愛好者的沖煮助手：選好豆子烘焙度、濾杯和手法，它幫你算出水溫、研磨、粉水比和每一段的注水目標，計時時用動畫告訴你現在該怎麼沖，沖完記錄評分，下一杯更好喝。
 
@@ -41,6 +41,11 @@
 
 ## 版本
 
+- **v2.13.3**（觸感體驗與操作精度批次）：
+  - **Wake Lock 補強**：保留既有螢幕常亮函式並補上 `visibilitychange`（沖煮計時或倒數中切回前景且 sentinel 失效時自動重新請求）、`sentinel` `release` 事件清空參考、請求失敗靜默不跳提示；沖煮完成、重設、取消倒數與離開沖煮模式確實釋放
+  - **統一震動三級語彙（`haptic(level)`）**：全站既有震動收斂為 `micro`（8ms，刻度吸附／滑輪格點／烘焙跳階）、`medium`（20ms，步驟切換／靈感抽取／確認動作）、`strong`（`[120, 60, 140]`，倒數結束／沖煮完成），不再有散落直呼 `navigator.vibrate`
+  - **獨立震動開關（`brewcraft_haptics_v1`）**：與音效開關完全獨立，預設開啟並於粉量設定列與沖煮模式頂欄提供狀態切換按鈕；不支援 `navigator.vibrate` 的裝置（如 iOS）於 `medium`／`strong` 改以 ≤300ms 輕量視覺脈衝備援（遵循 `prefers-reduced-motion`）
+  - **全站命中區 ≥44px 與滑輪數值泡泡**：盤點並補強按鈕、烘焙刻度、輪播點、微調步進、標籤 chip 等觸控目標至 ≥44px；粉量與研磨滑輪拖曳中於滑輪上方顯示跟隨數值泡泡，放開後淡出消失
 - **v2.13.2**（真 PWA + 參數自動保存）：
   - **Service Worker 版本化快取（`sw.js`）**：採用版本號命名快取（`brewcraft-cache-v2.13.2`），安裝時以 `cache: 'reload'` 預快取核心靜態資源，啟用時自動清除所有舊版快取；HTML 導覽採 Network-First（`no-cache`）防卡舊版，同源靜態資源採 Stale-While-Revalidate，字體離線安靜降級系統字體
   - **Tailwind CSS 本地化解 CDN**：移除 `cdn.tailwindcss.com` 與未使用之 `input-switch-polyfill` CDN，改為預編譯精簡之本地 `tailwind.css`，支援完全離線開啟與即時首屏渲染
