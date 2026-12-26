@@ -173,8 +173,14 @@
       width: calc(100% - 1.5rem);
       max-height: 92dvh;
     }
+    dialog#settings-modal {
+      max-width: 28rem;
+      width: calc(100% - 1.5rem);
+      max-height: 90dvh;
+    }
     dialog#recipe-vault-modal,
-    dialog#mood-matcher-modal {
+    dialog#mood-matcher-modal,
+    dialog#settings-modal {
       border: none;
       background: transparent;
       padding: 0;
@@ -187,11 +193,12 @@
     }
     @media (prefers-reduced-motion: no-preference) {
       dialog#recipe-vault-modal,
-      dialog#mood-matcher-modal {
+      dialog#mood-matcher-modal,
+      dialog#settings-modal {
         transform: translateY(8px) scale(0.97);
       }
     }
-    :is(dialog#recipe-vault-modal[open], dialog#mood-matcher-modal[open]):where(:not([data-closing])) {
+    :is(dialog#recipe-vault-modal[open], dialog#mood-matcher-modal[open], dialog#settings-modal[open]):where(:not([data-closing])) {
       opacity: 1;
       @starting-style {
         opacity: 0;
@@ -210,11 +217,13 @@
       }
     }
     dialog#recipe-vault-modal:modal,
-    dialog#mood-matcher-modal:modal {
+    dialog#mood-matcher-modal:modal,
+    dialog#settings-modal:modal {
       overscroll-behavior: contain;
     }
     dialog#recipe-vault-modal::backdrop,
-    dialog#mood-matcher-modal::backdrop {
+    dialog#mood-matcher-modal::backdrop,
+    dialog#settings-modal::backdrop {
       background-color: rgba(30, 24, 20, 0);
       backdrop-filter: blur(4px);
       -webkit-backdrop-filter: blur(4px);
@@ -228,9 +237,11 @@
     @media (prefers-reduced-motion: reduce) {
       dialog#recipe-vault-modal,
       dialog#mood-matcher-modal,
+      dialog#settings-modal,
       dialog#zen-barista-modal,
       dialog#recipe-vault-modal::backdrop,
       dialog#mood-matcher-modal::backdrop,
+      dialog#settings-modal::backdrop,
       dialog#zen-barista-modal::backdrop {
         transition-duration: 0.1s;
       }
@@ -1310,6 +1321,207 @@
       padding: 20px;
     }
 
+    /* 設定彈窗（沿用 showBrewNotice / brew-confirm 暖色卡片風格） */
+    .settings-modal-shell {
+      width: 100%;
+      max-height: 90dvh;
+      display: flex;
+      flex-direction: column;
+      background: var(--surface, #FFFFFF);
+      color: var(--ink, #2B1D14);
+      border: 1px solid var(--line, #E8DFD4);
+      border-radius: 20px;
+      box-shadow: 0 20px 44px rgba(24, 15, 10, 0.26);
+      overflow: hidden;
+    }
+    .settings-modal-header {
+      padding: 12px 14px 12px 20px;
+      border-bottom: 1px solid var(--line, #E8DFD4);
+      background: var(--surface, #FFFFFF);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+    .settings-modal-body {
+      padding: 14px 16px 18px;
+      background: var(--bg, #FAF6F0);
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+      min-height: 0;
+    }
+    .settings-section {
+      background: var(--surface, #FFFFFF);
+      border: 1px solid var(--line, #E8DFD4);
+      border-radius: 16px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .settings-section-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted, #8A7663);
+      letter-spacing: 0.02em;
+      margin: 0;
+    }
+    .settings-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 44px;
+    }
+    .settings-row-meta {
+      min-width: 0;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .settings-row-label {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink, #2B1D14);
+      line-height: 1.35;
+    }
+    .settings-row-desc {
+      font-size: 12px;
+      color: var(--muted, #8A7663);
+      line-height: 1.35;
+    }
+    .settings-row-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .settings-divider {
+      height: 1px;
+      background: var(--line, #E8DFD4);
+      opacity: 0.7;
+    }
+    .settings-toggle-btn {
+      min-width: 56px;
+      min-height: 44px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      display: inline-flex;
+      align-items: center;
+      justify-content: flex-end;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .settings-toggle-track {
+      width: 48px;
+      height: 28px;
+      border-radius: 9999px;
+      background: #D7CCC2;
+      position: relative;
+      transition: background-color 0.18s ease;
+      display: inline-block;
+    }
+    .settings-toggle-thumb {
+      width: 22px;
+      height: 22px;
+      border-radius: 9999px;
+      background: #FFFFFF;
+      box-shadow: 0 1px 3px rgba(43, 29, 20, 0.24);
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      transition: transform 0.18s ease;
+    }
+    .settings-toggle-btn[aria-checked="true"] .settings-toggle-track {
+      background: var(--accent-deep, #654D3F);
+    }
+    .settings-toggle-btn[aria-checked="true"] .settings-toggle-thumb {
+      transform: translateX(20px);
+    }
+    .settings-seg-group {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+    }
+    .settings-seg-btn {
+      min-height: 44px;
+      padding: 8px 10px;
+      border-radius: 12px;
+      border: 1px solid var(--line, #E8DFD4);
+      background: var(--bg, #FAF6F0);
+      color: var(--muted, #8A7663);
+      font-size: 13px;
+      font-weight: 600;
+      text-align: center;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+    .settings-seg-btn:hover {
+      background: #EFE6DB;
+      color: var(--ink, #2B1D14);
+    }
+    .settings-seg-btn.is-active {
+      background: #2B1D14;
+      border-color: #2B1D14;
+      color: #FAF6F0;
+    }
+    .settings-action-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .settings-action-btn {
+      min-height: 44px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--line, #E8DFD4);
+      background: var(--bg, #FAF6F0);
+      color: var(--ink, #2B1D14);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .settings-action-btn:hover {
+      background: #EFE6DB;
+      border-color: #D2C3B2;
+    }
+    .settings-action-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+    .settings-action-btn--danger {
+      color: #9A2E23;
+      border-color: #E7C9C5;
+      background: #FDF6F5;
+    }
+    .settings-action-btn--danger:hover {
+      background: #F9EAE8;
+      border-color: #DCABA5;
+    }
+    .settings-toggle-label {
+      display: none;
+    }
+    @media (min-width: 640px) {
+      #settings-toggle-btn {
+        padding-left: 0.75rem;
+        padding-right: 0.75rem;
+      }
+      .settings-toggle-label {
+        display: inline;
+      }
+    }
+
     /* 沖煮模式矮螢幕緊湊配置：優先保住下一步與主按鈕可見 */
     @media (max-height: 660px) {
       #zen-barista-modal #zen-stage-main {
@@ -1620,8 +1832,12 @@
       display: flex;
       justify-content: space-between;
       gap: 2px;
+      margin-top: -6px;
+      margin-bottom: -6px;
     }
     .roast-tick-btn {
+      flex: 1 1 0;
+      min-height: 44px;
       border: 0;
       background: none;
       padding: 4px 2px;
@@ -1629,6 +1845,9 @@
       color: var(--muted);
       cursor: pointer;
       border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       transition: color 0.15s ease, transform 0.15s ease;
       white-space: nowrap;
     }
@@ -1722,21 +1941,33 @@
     }
     .method-carousel-dots {
       display: flex;
-      gap: 5px;
+      gap: 0;
       justify-content: center;
-      margin-top: 2px;
+      margin-top: -12px;
+      margin-bottom: -14px;
     }
     .method-carousel-dots button {
       border: 0;
       padding: 0;
+      width: 44px;
+      height: 44px;
+      background: transparent;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .method-carousel-dots button::before {
+      content: '';
+      display: block;
       width: 6px;
       height: 6px;
       border-radius: 999px;
       background: #D8C9B8;
-      cursor: pointer;
       transition: width 0.24s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease;
     }
-    .method-carousel-dots button.active {
+    .method-carousel-dots button.active::before {
       width: 18px;
       background: var(--accent);
     }
@@ -1847,6 +2078,14 @@
       cursor: pointer;
       touch-action: none;
     }
+    .honest-range-track::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: -17px;
+      bottom: -17px;
+    }
     .honest-range-zone {
       position: absolute;
       top: 0;
@@ -1869,6 +2108,20 @@
       cursor: grab;
       touch-action: none;
       transition: border-color 150ms ease, transform 120ms ease;
+    }
+    .honest-range-dot::after {
+      content: '';
+      position: absolute;
+      inset: -10px;
+      border-radius: 999px;
+    }
+    .honest-nudge-btn {
+      position: relative;
+    }
+    .honest-nudge-btn::after {
+      content: '';
+      position: absolute;
+      inset: -8px;
     }
     .honest-range-dot:active {
       cursor: grabbing;
@@ -1901,7 +2154,7 @@
       border: 1px solid #A7F3D0;
     }
     .taste-chip-btn {
-      min-height: 40px;
+      min-height: 44px;
       border-radius: 12px;
       border: 1px solid var(--line);
       background: var(--surface);
@@ -1916,6 +2169,109 @@
       color: #FAF6F0;
       border-color: #654D3F;
       box-shadow: 0 2px 6px rgba(101, 77, 63, 0.22);
+    }
+
+    /* ===== v2.13.3：滑輪拖曳數值泡泡 + iOS 視覺脈衝備援 + 命中區補強 ===== */
+    .ruler-scrubber-wrap,
+    .honest-range-wrap {
+      position: relative;
+    }
+    .wheel-value-bubble {
+      position: absolute;
+      left: 50%;
+      bottom: calc(100% + 10px);
+      transform: translate(-50%, 6px) scale(0.94);
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: #2B1D14;
+      color: #FAF6F0;
+      border: 1.5px solid #E0A458;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.15;
+      white-space: nowrap;
+      pointer-events: none;
+      user-select: none;
+      z-index: 35;
+      opacity: 0;
+      box-shadow: 0 6px 16px rgba(43, 29, 20, 0.28);
+      transition: opacity 150ms ease, transform 150ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .wheel-value-bubble::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 100%;
+      transform: translateX(-50%);
+      border-left: 6px solid transparent;
+      border-right: 6px solid transparent;
+      border-top: 6px solid #2B1D14;
+    }
+    .wheel-value-bubble.is-visible {
+      opacity: 1;
+      transform: translate(-50%, 0) scale(1);
+    }
+    .wheel-value-bubble.is-top-anchored {
+      bottom: auto;
+      transform: translate(-50%, calc(-100% + 6px)) scale(0.94);
+    }
+    .wheel-value-bubble.is-top-anchored.is-visible {
+      transform: translate(-50%, -100%) scale(1);
+    }
+
+    /* iOS 無 navigator.vibrate 時的輕量視覺脈衝（≤300ms，不位移版面） */
+    .haptic-pulse-target {
+      transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), filter 220ms ease;
+    }
+    .haptic-pulse-medium {
+      transform: scale(1.035);
+      filter: brightness(1.08);
+    }
+    .haptic-pulse-strong {
+      transform: scale(1.06);
+      filter: brightness(1.16);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .wheel-value-bubble {
+        transition: none !important;
+      }
+      .haptic-pulse-target,
+      .haptic-pulse-medium,
+      .haptic-pulse-strong {
+        transform: none !important;
+        filter: none !important;
+        transition: none !important;
+      }
+    }
+
+    /* 緊湊按鈕透明擴大命中區（維持視覺尺寸且 ≥44px，不位移版面） */
+    .hit-target-expand {
+      position: relative;
+    }
+    .hit-target-expand::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      min-width: 44px;
+      min-height: 44px;
+      width: 100%;
+      height: 100%;
+      transform: translate(-50%, -50%);
+    }
+    .hit-target-expand-y {
+      position: relative;
+    }
+    .hit-target-expand-y::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 0;
+      right: 0;
+      min-height: 44px;
+      height: 100%;
+      transform: translateY(-50%);
     }
   </style>
 </head>
@@ -1947,11 +2303,11 @@
             BrewCraft
             <span class="w-1.5 h-1.5 rounded-full bg-[var(--accent)] inline-block"></span>
           </h1>
-          <span class="px-1.5 py-0.5 rounded-full bg-[var(--surface)] border border-[var(--line)] text-[10px] sm:text-[11px] font-mono-num font-semibold text-[var(--muted)] leading-none whitespace-nowrap flex-shrink-0" title="目前系統版本">v2.13.2</span>
+          <span class="px-1.5 py-0.5 rounded-full bg-[var(--surface)] border border-[var(--line)] text-[10px] sm:text-[11px] font-mono-num font-semibold text-[var(--muted)] leading-none whitespace-nowrap flex-shrink-0" title="目前系統版本">v2.13.3</span>
         </div>
       </div>
 
-      <!-- 右側評分庫入口 -->
+      <!-- 右側評分庫與設定入口 -->
       <div class="flex items-center gap-2 flex-shrink-0">
         <button type="button" onclick="openRecipeVaultModal()" id="vault-toggle-btn"
                 class="min-h-[44px] px-3 rounded-[12px] bg-[var(--surface)] hover:bg-[#F3EAE0] text-[var(--ink)] border border-[var(--line)] transition-colors duration-150 flex items-center gap-1.5 shadow-[var(--shadow-card)] active:scale-95 cursor-pointer"
@@ -1961,6 +2317,16 @@
           </svg>
           <span class="font-semibold text-[13px] tracking-tight">評分庫</span>
           <span id="saved-beans-badge" class="px-1.5 py-0.5 rounded-full bg-[var(--ink)] text-[#FAF6F0] text-[11px] font-bold font-mono-num leading-none">4</span>
+        </button>
+        <button type="button" onclick="openSettingsModal()" id="settings-toggle-btn"
+                aria-label="開啟設定" aria-haspopup="dialog" aria-controls="settings-modal"
+                class="min-w-[44px] min-h-[44px] px-2.5 rounded-[12px] bg-[var(--surface)] hover:bg-[#F3EAE0] text-[var(--ink)] border border-[var(--line)] transition-colors duration-150 flex items-center justify-center gap-1.5 shadow-[var(--shadow-card)] active:scale-95 cursor-pointer flex-shrink-0"
+                title="設定">
+          <svg class="w-4 h-4 text-[var(--accent-deep)] flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"></path>
+          </svg>
+          <span class="settings-toggle-label font-semibold text-[13px] tracking-tight">設定</span>
         </button>
       </div>
     </header>
@@ -1982,7 +2348,7 @@
             <span class="truncate">上次：<strong id="last-recipe-label" class="text-[var(--ink)] font-semibold">中焙四六法 15g</strong></span>
           </div>
           <button type="button" id="last-recipe-btn" onclick="repeatLastRecipeAndBrew()" data-timer-lock="true"
-                  class="min-h-[36px] px-3 rounded-full bg-[#F3EAE0] hover:bg-[#E8D8C8] text-[var(--accent-deep)] font-semibold text-[13px] flex-shrink-0 transition cursor-pointer">
+                  class="min-h-[44px] px-3 rounded-full bg-[#F3EAE0] hover:bg-[#E8D8C8] text-[var(--accent-deep)] font-semibold text-[13px] flex-shrink-0 transition cursor-pointer">
             直接沖 →
           </button>
         </div>
@@ -1992,7 +2358,7 @@
           <div class="flex items-center justify-between gap-2">
             <h2 class="text-[17px] font-bold text-[var(--ink)] m-0">今天喝什麼</h2>
             <button type="button" id="mood-matcher-btn" onclick="openMoodMatcherModal()"
-                    class="min-h-[34px] px-3 rounded-full bg-[var(--bg)] hover:bg-[#F3EAE0] border border-[var(--accent)] text-[var(--accent)] text-[12px] font-bold tracking-tight transition active:scale-95 cursor-pointer whitespace-nowrap"
+                    class="hit-target-expand-y min-h-[34px] px-3 rounded-full bg-[var(--bg)] hover:bg-[#F3EAE0] border border-[var(--accent)] text-[var(--accent)] text-[12px] font-bold tracking-tight transition active:scale-95 cursor-pointer whitespace-nowrap"
                     title="抽一張今日沖煮靈感">
               ✦ 抽一張靈感
             </button>
@@ -2044,7 +2410,7 @@
               <div class="flex-1 min-w-0">
                 <div class="flex items-baseline justify-between gap-2">
                   <span id="roast-temp-display" class="text-[20px] font-extrabold font-mono-num text-[var(--ink)] leading-none">208°C</span>
-                  <button type="button" id="reroast-btn" onclick="resetHoldRoastToLight()" class="text-[12px] text-[var(--muted)] hover:text-[var(--ink)] underline cursor-pointer bg-transparent border-0 p-0">↺ 重新烘</button>
+                  <button type="button" id="reroast-btn" onclick="resetHoldRoastToLight()" class="hit-target-expand text-[12px] text-[var(--muted)] hover:text-[var(--ink)] underline cursor-pointer bg-transparent border-0 p-0">↺ 重新烘</button>
                 </div>
                 <div id="roast-track" class="roast-track" aria-hidden="true">
                   <div id="roast-thumb" class="roast-thumb" style="left: 50%;"></div>
@@ -2079,9 +2445,9 @@
                 <span id="selected-dripper-label" class="text-[12px] font-semibold text-[var(--ink)]">錐形 V60</span>
               </div>
               <div class="grid grid-cols-3 gap-1.5" role="group" aria-label="濾杯幾何選擇">
-                <button type="button" onclick="selectDripper('conical')" class="dial-btn active min-h-[38px] py-1.5 px-2 rounded-[10px] text-[12px] font-semibold text-center" data-dripper="conical" aria-pressed="true">錐形 V60</button>
-                <button type="button" onclick="selectDripper('flat_wave')" class="dial-btn min-h-[38px] py-1.5 px-2 rounded-[10px] text-[12px] font-semibold text-center" data-dripper="flat_wave" aria-pressed="false">平底蛋糕</button>
-                <button type="button" onclick="selectDripper('trapezoid')" class="dial-btn min-h-[38px] py-1.5 px-2 rounded-[10px] text-[12px] font-semibold text-center" data-dripper="trapezoid" aria-pressed="false">梯形扇形</button>
+                <button type="button" onclick="selectDripper('conical')" class="dial-btn active min-h-[44px] py-1.5 px-2 rounded-[10px] text-[12px] font-semibold text-center" data-dripper="conical" aria-pressed="true">錐形 V60</button>
+                <button type="button" onclick="selectDripper('flat_wave')" class="dial-btn min-h-[44px] py-1.5 px-2 rounded-[10px] text-[12px] font-semibold text-center" data-dripper="flat_wave" aria-pressed="false">平底蛋糕</button>
+                <button type="button" onclick="selectDripper('trapezoid')" class="dial-btn min-h-[44px] py-1.5 px-2 rounded-[10px] text-[12px] font-semibold text-center" data-dripper="trapezoid" aria-pressed="false">梯形扇形</button>
               </div>
               <p id="dripper-selector-desc" class="text-[12px] text-[var(--muted)] leading-relaxed mt-1.5 m-0">60° 錐角深粉床設計，螺旋肋骨有效協助排氣並維持順暢下濾。</p>
             </div>
@@ -2094,24 +2460,21 @@
               <div class="flex items-center gap-1.5">
                 <button type="button" id="cup-scaler-toggle-btn" onclick="toggleCupScalerDrawer()"
                         aria-expanded="false" aria-controls="cup-scaler-drawer"
-                        class="inline-flex items-center gap-1 min-h-[32px] px-2.5 rounded-full bg-[var(--bg)] hover:bg-[#EFE6DB] border border-[var(--line)] text-[12px] font-medium text-[var(--ink)] transition cursor-pointer"
+                        class="hit-target-expand-y inline-flex items-center gap-1 min-h-[34px] px-2.5 rounded-full bg-[var(--bg)] hover:bg-[#EFE6DB] border border-[var(--line)] text-[12px] font-medium text-[var(--ink)] transition cursor-pointer"
                         title="依目標飲用杯數反推建議粉量（含粉層吸水耗損）">
                   <span>按杯數反推</span>
-                </button>
-                <button type="button" id="ratchet-sound-btn" onclick="toggleRatchetSound()"
-                        aria-pressed="true"
-                        class="inline-flex items-center gap-1 min-h-[32px] px-2.5 rounded-full bg-[var(--bg)] border border-[var(--line)] text-[12px] font-medium text-[var(--accent-deep)] hover:border-[var(--accent)] transition cursor-pointer"
-                        title="開關刻度滾輪棘輪音效">
-                  <span id="ratchet-sound-text">音效</span>
                 </button>
               </div>
             </div>
 
             <!-- 機械刻度滾輪尺規（滑輪/棘輪） -->
-            <div id="dose-ruler-scrubber" class="ruler-scrubber-window" role="presentation" title="左右拖曳或滾動調整咖啡粉量 (0.5g 棘輪段)">
-              <div class="ruler-center-needle"></div>
-              <div id="dose-ruler-track" class="ruler-track"></div>
-              <div id="dose-ruler-value-tag" class="absolute top-1 right-2 z-20 text-[11px] font-mono-num font-bold text-[var(--accent-deep)] bg-[#FAF6F0]/95 px-1.5 py-0.5 rounded border border-[var(--line)] pointer-events-none">15.0g</div>
+            <div class="ruler-scrubber-wrap">
+              <div id="dose-drag-bubble" class="wheel-value-bubble" aria-hidden="true">15g</div>
+              <div id="dose-ruler-scrubber" class="ruler-scrubber-window" role="presentation" title="左右拖曳或滾動調整咖啡粉量 (0.5g 棘輪段)">
+                <div class="ruler-center-needle"></div>
+                <div id="dose-ruler-track" class="ruler-track"></div>
+                <div id="dose-ruler-value-tag" class="absolute top-1 right-2 z-20 text-[11px] font-mono-num font-bold text-[var(--accent-deep)] bg-[#FAF6F0]/95 px-1.5 py-0.5 rounded border border-[var(--line)] pointer-events-none">15.0g</div>
+              </div>
             </div>
 
             <!-- 精準數字輸入與步進 + 快捷粉量 -->
@@ -2124,18 +2487,18 @@
                        class="w-full min-h-[40px] bg-[var(--bg)] border border-[var(--line)] rounded-[12px] py-1.5 px-2.5 pr-7 text-left font-mono-num text-[15px] text-[var(--ink)] font-semibold focus:outline-none focus:border-[var(--accent-deep)] transition">
                 <span class="absolute right-2.5 top-1/2 -translate-y-1/2 text-[13px] text-[var(--muted)] font-medium pointer-events-none">g</span>
               </div>
-              <button type="button" onclick="stepDose(-1)" aria-label="減少粉量" class="touch-target-btn w-10 h-10 rounded-[12px] border border-[var(--line)] bg-[var(--bg)] hover:border-[var(--accent)] text-[var(--ink)] flex items-center justify-center font-bold transition active:scale-95 cursor-pointer flex-shrink-0">
+              <button type="button" onclick="stepDose(-1)" aria-label="減少粉量" class="touch-target-btn min-w-[44px] min-h-[44px] rounded-[12px] border border-[var(--line)] bg-[var(--bg)] hover:border-[var(--accent)] text-[var(--ink)] flex items-center justify-center font-bold transition active:scale-95 cursor-pointer flex-shrink-0">
                 <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"></line></svg>
               </button>
-              <button type="button" onclick="stepDose(1)" aria-label="增加粉量" class="touch-target-btn w-10 h-10 rounded-[12px] border border-[var(--line)] bg-[var(--bg)] hover:border-[var(--accent)] text-[var(--ink)] flex items-center justify-center font-bold transition active:scale-95 cursor-pointer flex-shrink-0">
+              <button type="button" onclick="stepDose(1)" aria-label="增加粉量" class="touch-target-btn min-w-[44px] min-h-[44px] rounded-[12px] border border-[var(--line)] bg-[var(--bg)] hover:border-[var(--accent)] text-[var(--ink)] flex items-center justify-center font-bold transition active:scale-95 cursor-pointer flex-shrink-0">
                 <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
               </button>
               <div class="pill-strip flex-1 min-w-0" id="quick-dose-container">
-                <button type="button" onclick="onDoseChange(12)" data-dose="12" class="quick-dose-pill min-h-[34px] px-2.5 py-1 rounded-lg bg-[#FAF9F7] border border-[#E6E0D8] text-xs sm:text-[11px] text-[#6E6056] hover:text-[#2C2521] hover:border-[#CFC2B7] transition font-mono-num cursor-pointer flex-shrink-0">12g</button>
-                <button type="button" onclick="onDoseChange(15)" data-dose="15" class="quick-dose-pill min-h-[34px] px-2.5 py-1 rounded-lg bg-[#654D3F] text-white border border-[#654D3F] text-xs sm:text-[11px] font-bold transition font-mono-num shadow-sm cursor-pointer flex-shrink-0">15g</button>
-                <button type="button" onclick="onDoseChange(18)" data-dose="18" class="quick-dose-pill min-h-[34px] px-2.5 py-1 rounded-lg bg-[#FAF9F7] border border-[#E6E0D8] text-xs sm:text-[11px] text-[#6E6056] hover:text-[#2C2521] hover:border-[#CFC2B7] transition font-mono-num cursor-pointer flex-shrink-0">18g</button>
-                <button type="button" onclick="onDoseChange(20)" data-dose="20" class="quick-dose-pill min-h-[34px] px-2.5 py-1 rounded-lg bg-[#FAF9F7] border border-[#E6E0D8] text-xs sm:text-[11px] text-[#6E6056] hover:text-[#2C2521] hover:border-[#CFC2B7] transition font-mono-num cursor-pointer flex-shrink-0">20g</button>
-                <button type="button" onclick="onDoseChange(30)" data-dose="30" class="quick-dose-pill min-h-[34px] px-2.5 py-1 rounded-lg bg-[#FAF9F7] border border-[#E6E0D8] text-xs sm:text-[11px] text-[#6E6056] hover:text-[#2C2521] hover:border-[#CFC2B7] transition font-mono-num cursor-pointer flex-shrink-0">30g</button>
+                <button type="button" onclick="onDoseChange(12)" data-dose="12" class="quick-dose-pill min-w-[44px] min-h-[44px] px-2.5 py-1 rounded-lg bg-[#FAF9F7] border border-[#E6E0D8] text-xs sm:text-[11px] text-[#6E6056] hover:text-[#2C2521] hover:border-[#CFC2B7] transition font-mono-num cursor-pointer flex-shrink-0">12g</button>
+                <button type="button" onclick="onDoseChange(15)" data-dose="15" class="quick-dose-pill min-w-[44px] min-h-[44px] px-2.5 py-1 rounded-lg bg-[#654D3F] text-white border border-[#654D3F] text-xs sm:text-[11px] font-bold transition font-mono-num shadow-sm cursor-pointer flex-shrink-0">15g</button>
+                <button type="button" onclick="onDoseChange(18)" data-dose="18" class="quick-dose-pill min-w-[44px] min-h-[44px] px-2.5 py-1 rounded-lg bg-[#FAF9F7] border border-[#E6E0D8] text-xs sm:text-[11px] text-[#6E6056] hover:text-[#2C2521] hover:border-[#CFC2B7] transition font-mono-num cursor-pointer flex-shrink-0">18g</button>
+                <button type="button" onclick="onDoseChange(20)" data-dose="20" class="quick-dose-pill min-w-[44px] min-h-[44px] px-2.5 py-1 rounded-lg bg-[#FAF9F7] border border-[#E6E0D8] text-xs sm:text-[11px] text-[#6E6056] hover:text-[#2C2521] hover:border-[#CFC2B7] transition font-mono-num cursor-pointer flex-shrink-0">20g</button>
+                <button type="button" onclick="onDoseChange(30)" data-dose="30" class="quick-dose-pill min-w-[44px] min-h-[44px] px-2.5 py-1 rounded-lg bg-[#FAF9F7] border border-[#E6E0D8] text-xs sm:text-[11px] text-[#6E6056] hover:text-[#2C2521] hover:border-[#CFC2B7] transition font-mono-num cursor-pointer flex-shrink-0">30g</button>
               </div>
             </div>
 
@@ -2144,9 +2507,9 @@
               <div class="flex items-center justify-between gap-2 text-[13px]">
                 <span class="font-semibold text-[var(--ink)]">單杯飲用量</span>
                 <div class="flex items-center gap-1" id="cup-size-selector">
-                  <button type="button" onclick="selectCupSizeMl(150)" data-cup-size="150" class="min-h-[34px] px-2.5 rounded-full border border-[var(--line)] bg-[var(--surface)] text-[var(--ink)] font-mono-num text-[13px] transition cursor-pointer">150ml</button>
-                  <button type="button" onclick="selectCupSizeMl(180)" data-cup-size="180" class="min-h-[34px] px-2.5 rounded-full border border-[#654D3F] bg-[#654D3F] text-white font-mono-num text-[13px] font-bold transition cursor-pointer">180ml</button>
-                  <button type="button" onclick="selectCupSizeMl(220)" data-cup-size="220" class="min-h-[34px] px-2.5 rounded-full border border-[var(--line)] bg-[var(--surface)] text-[var(--ink)] font-mono-num text-[13px] transition cursor-pointer">220ml</button>
+                  <button type="button" onclick="selectCupSizeMl(150)" data-cup-size="150" class="min-h-[44px] px-2.5 rounded-full border border-[var(--line)] bg-[var(--surface)] text-[var(--ink)] font-mono-num text-[13px] transition cursor-pointer">150ml</button>
+                  <button type="button" onclick="selectCupSizeMl(180)" data-cup-size="180" class="min-h-[44px] px-2.5 rounded-full border border-[#654D3F] bg-[#654D3F] text-white font-mono-num text-[13px] font-bold transition cursor-pointer">180ml</button>
+                  <button type="button" onclick="selectCupSizeMl(220)" data-cup-size="220" class="min-h-[44px] px-2.5 rounded-full border border-[var(--line)] bg-[var(--surface)] text-[var(--ink)] font-mono-num text-[13px] transition cursor-pointer">220ml</button>
                 </div>
               </div>
 
@@ -2205,8 +2568,11 @@
                     <span id="param-source-pill" class="hidden honest-feedback-tag">依上杯回饋</span>
                   </div>
 
-                  <div id="honest-range-bars-host" class="p-3.5 rounded-[16px] bg-[var(--bg)] border border-[var(--line)]">
-                    <!-- 由 renderHonestRangeBars() 動態渲染 4 條範圍條 -->
+                  <div class="honest-range-wrap">
+                    <div id="grind-drag-bubble" class="wheel-value-bubble is-top-anchored" aria-hidden="true"></div>
+                    <div id="honest-range-bars-host" class="p-3.5 rounded-[16px] bg-[var(--bg)] border border-[var(--line)]">
+                      <!-- 由 renderHonestRangeBars() 動態渲染 4 條範圍條 -->
+                    </div>
                   </div>
 
                   <!-- 四六法專屬：後 60% 注數選擇 (1 / 2 / 3 注) -->
@@ -2216,9 +2582,9 @@
                       <span class="text-[11px] text-[var(--muted)]">調整濃度傾向（深焙建議 2 注）</span>
                     </div>
                     <div class="grid grid-cols-3 gap-1.5" id="four-six-back-pours-group">
-                      <button type="button" data-back-pours="1" onclick="selectFourSixBackPours(1)" class="dial-btn min-h-[38px] py-1.5 px-2 rounded-[10px] text-[13px] font-semibold text-center cursor-pointer">1 注（清爽）</button>
-                      <button type="button" data-back-pours="2" onclick="selectFourSixBackPours(2)" class="dial-btn min-h-[38px] py-1.5 px-2 rounded-[10px] text-[13px] font-semibold text-center cursor-pointer">2 注（平衡）</button>
-                      <button type="button" data-back-pours="3" onclick="selectFourSixBackPours(3)" class="dial-btn active min-h-[38px] py-1.5 px-2 rounded-[10px] text-[13px] font-semibold text-center cursor-pointer">3 注（原版）</button>
+                      <button type="button" data-back-pours="1" onclick="selectFourSixBackPours(1)" class="dial-btn min-h-[44px] py-1.5 px-2 rounded-[10px] text-[13px] font-semibold text-center cursor-pointer">1 注（清爽）</button>
+                      <button type="button" data-back-pours="2" onclick="selectFourSixBackPours(2)" class="dial-btn min-h-[44px] py-1.5 px-2 rounded-[10px] text-[13px] font-semibold text-center cursor-pointer">2 注（平衡）</button>
+                      <button type="button" data-back-pours="3" onclick="selectFourSixBackPours(3)" class="dial-btn active min-h-[44px] py-1.5 px-2 rounded-[10px] text-[13px] font-semibold text-center cursor-pointer">3 注（原版）</button>
                     </div>
                   </div>
 
@@ -2450,7 +2816,7 @@
 
             <div class="flex flex-wrap items-center gap-2" data-timer-lock="true">
               <button type="button" id="toggle-custom-steps-btn" onclick="toggleCustomStepsMode()"
-                      class="min-h-[40px] px-3 py-1.5 rounded-[12px] border border-[var(--line)] bg-[var(--bg)] hover:bg-[#EFE6DB] text-[var(--ink)] text-[13px] font-medium transition flex items-center gap-1.5 cursor-pointer">
+                      class="min-h-[44px] px-3 py-1.5 rounded-[12px] border border-[var(--line)] bg-[var(--bg)] hover:bg-[#EFE6DB] text-[var(--ink)] text-[13px] font-medium transition flex items-center gap-1.5 cursor-pointer">
                 <span id="custom-steps-btn-icon">
                   <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"></path>
@@ -2460,7 +2826,7 @@
                 <span id="custom-steps-btn-text">自訂步驟</span>
               </button>
               <button type="button" id="reset-custom-steps-btn" onclick="resetToRecommendedSteps()"
-                      class="hidden min-h-[40px] px-2.5 py-1.5 rounded-[12px] border border-[var(--line)] bg-[var(--surface)] hover:bg-[#EFE6DB] text-[var(--muted)] text-[13px] transition flex items-center gap-1 cursor-pointer"
+                      class="hidden min-h-[44px] px-2.5 py-1.5 rounded-[12px] border border-[var(--line)] bg-[var(--surface)] hover:bg-[#EFE6DB] text-[var(--muted)] text-[13px] transition flex items-center gap-1 cursor-pointer"
                       title="恢復推薦標準參數">
                 <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
@@ -2621,9 +2987,9 @@
                 <div id="fb-time-diff-hint" class="text-[11px] text-[var(--muted)] mt-0.5">對齊目標時間</div>
               </div>
               <div class="flex items-center gap-1.5 flex-shrink-0">
-                <button type="button" onclick="adjustPostBrewActualTime(-5)" aria-label="減少 5 秒" class="w-10 h-10 rounded-[10px] bg-[var(--surface)] border border-[var(--line)] text-[var(--ink)] font-bold cursor-pointer">-</button>
+                <button type="button" onclick="adjustPostBrewActualTime(-5)" aria-label="減少 5 秒" class="min-w-[44px] min-h-[44px] rounded-[10px] bg-[var(--surface)] border border-[var(--line)] text-[var(--ink)] font-bold cursor-pointer">-</button>
                 <span id="fb-actual-time-display" class="min-w-[46px] text-center font-mono-num font-bold text-[16px] text-[var(--ink)]">3:30</span>
-                <button type="button" onclick="adjustPostBrewActualTime(5)" aria-label="增加 5 秒" class="w-10 h-10 rounded-[10px] bg-[var(--surface)] border border-[var(--line)] text-[var(--ink)] font-bold cursor-pointer">+</button>
+                <button type="button" onclick="adjustPostBrewActualTime(5)" aria-label="增加 5 秒" class="min-w-[44px] min-h-[44px] rounded-[10px] bg-[var(--surface)] border border-[var(--line)] text-[var(--ink)] font-bold cursor-pointer">+</button>
               </div>
             </div>
 
@@ -2664,11 +3030,11 @@
             </div>
             <div class="flex items-center gap-2">
               <button type="button" id="apply-suggestion-btn" onclick="applyNextCupSuggestion()"
-                      class="flex-1 min-h-[42px] px-4 py-2 rounded-[12px] bg-[#654D3F] hover:bg-[#523D32] text-white font-bold text-[13px] transition cursor-pointer">
+                      class="flex-1 min-h-[44px] px-4 py-2 rounded-[12px] bg-[#654D3F] hover:bg-[#523D32] text-white font-bold text-[13px] transition cursor-pointer">
                 套用到下一杯
               </button>
               <button type="button" id="ignore-suggestion-btn" onclick="ignoreNextCupSuggestion()"
-                      class="min-h-[42px] px-4 py-2 rounded-[12px] bg-white hover:bg-[#F3EAE0] border border-[var(--line)] text-[var(--muted)] font-semibold text-[13px] transition cursor-pointer">
+                      class="min-h-[44px] px-4 py-2 rounded-[12px] bg-white hover:bg-[#F3EAE0] border border-[var(--line)] text-[var(--muted)] font-semibold text-[13px] transition cursor-pointer">
                 忽略
               </button>
             </div>
@@ -2683,7 +3049,7 @@
               <p id="bean-timeline-subtitle" class="text-[12px] text-[var(--muted)] m-0 mt-0.5">尚無沖煮紀錄</p>
             </div>
             <button type="button" onclick="openRecipeVaultModal()"
-                    class="min-h-[34px] px-3 rounded-full bg-[var(--bg)] hover:bg-[#EFE6DB] border border-[var(--line)] text-[12px] font-semibold text-[var(--accent-deep)] transition cursor-pointer">
+                    class="min-h-[44px] px-3 rounded-full bg-[var(--bg)] hover:bg-[#EFE6DB] border border-[var(--line)] text-[12px] font-semibold text-[var(--accent-deep)] transition cursor-pointer">
               管理評分庫 / 備份
             </button>
           </div>
@@ -2696,7 +3062,7 @@
             </div>
             <div id="bean-best-summary" class="text-[13px] font-mono-num text-[var(--ink)] leading-relaxed"></div>
             <button type="button" id="bean-best-rebrew-btn" onclick="applyBestBeanRecord()"
-                    class="min-h-[38px] px-3.5 py-1.5 rounded-[10px] bg-[#654D3F] hover:bg-[#523D32] text-white text-[13px] font-bold transition cursor-pointer">
+                    class="min-h-[44px] px-3.5 py-1.5 rounded-[10px] bg-[#654D3F] hover:bg-[#523D32] text-white text-[13px] font-bold transition cursor-pointer">
               一鍵重沖目前最佳
             </button>
           </div>
@@ -2716,7 +3082,7 @@
     <footer id="app-footer" class="mt-10 py-4 border-t border-[var(--line)] text-center text-[13px] text-[var(--muted)]">
       <div class="flex items-center justify-center gap-2">
         <span class="font-outfit font-bold text-[15px] tracking-tight text-[var(--ink)]">BrewCraft</span>
-        <span class="px-1.5 py-0.5 rounded-full bg-[var(--surface)] border border-[var(--line)] text-[11px] font-mono-num font-semibold text-[var(--muted)]" title="目前系統版本">v2.13.2</span>
+        <span class="px-1.5 py-0.5 rounded-full bg-[var(--surface)] border border-[var(--line)] text-[11px] font-mono-num font-semibold text-[var(--muted)]" title="目前系統版本">v2.13.3</span>
       </div>
     </footer>
 
@@ -2757,9 +3123,16 @@
         </div>
 
         <div class="flex items-center gap-1 flex-shrink-0">
+          <button type="button" onclick="toggleHaptics()" id="zen-haptics-btn"
+                  aria-pressed="true" aria-label="震動回饋：開啟，點擊關閉"
+                  class="min-h-[44px] min-w-[44px] px-2.5 rounded-full text-amber-400/95 hover:text-[#FAF6F2] hover:bg-white/5 transition flex items-center justify-center text-[11px] font-semibold tracking-tight whitespace-nowrap cursor-pointer"
+                  title="開關震動回饋（與音效獨立）">
+            <span id="zen-haptics-text">震動開</span>
+          </button>
+
           <button type="button" onclick="toggleAudio()" id="zen-audio-btn"
                   aria-label="切換提示音"
-                  class="min-h-[40px] min-w-[40px] rounded-full text-[#A39285] hover:text-[#FAF6F2] hover:bg-white/5 transition flex items-center justify-center cursor-pointer"
+                  class="min-h-[44px] min-w-[44px] rounded-full text-[#A39285] hover:text-[#FAF6F2] hover:bg-white/5 transition flex items-center justify-center cursor-pointer"
                   title="開關提示音">
             <span id="zen-audio-icon">
               <svg class="w-4 h-4 text-amber-400/90" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -2772,7 +3145,7 @@
           </button>
 
           <button type="button" onclick="closeZenBaristaMode()" aria-label="退出沖煮模式"
-                  class="min-h-[40px] min-w-[40px] rounded-full text-[#A39285] hover:text-[#FAF6F2] hover:bg-white/5 transition flex items-center justify-center cursor-pointer"
+                  class="min-h-[44px] min-w-[44px] rounded-full text-[#A39285] hover:text-[#FAF6F2] hover:bg-white/5 transition flex items-center justify-center cursor-pointer"
                   title="退出沖煮模式 (Esc)">
             <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <line x1="18" y1="6" x2="6" y2="18"></line>
@@ -2924,15 +3297,15 @@
         <div class="flex items-center gap-3 flex-wrap">
           <h1 id="vault-modal-title" class="text-base sm:text-lg font-bold text-[#2C2521] tracking-tight m-0">評分庫</h1>
           <div class="flex items-center gap-1 bg-[#F6F2EC] p-1 rounded-xl text-xs font-medium">
-            <button type="button" id="tab-btn-beans" onclick="switchVaultTab('beans')" class="min-h-[36px] px-3 py-1 rounded-lg bg-white text-[#2C2521] font-semibold shadow-sm transition cursor-pointer whitespace-nowrap">
+            <button type="button" id="tab-btn-beans" onclick="switchVaultTab('beans')" class="min-h-[44px] px-3 py-1 rounded-lg bg-white text-[#2C2521] font-semibold shadow-sm transition cursor-pointer whitespace-nowrap">
               豆單 (<span id="beans-tab-count">4</span>)
             </button>
-            <button type="button" id="tab-btn-rate" onclick="switchVaultTab('rate')" class="min-h-[36px] px-3 py-1 rounded-lg text-[#5C4A3E] hover:text-[#2C2521] transition cursor-pointer whitespace-nowrap">
+            <button type="button" id="tab-btn-rate" onclick="switchVaultTab('rate')" class="min-h-[44px] px-3 py-1 rounded-lg text-[#5C4A3E] hover:text-[#2C2521] transition cursor-pointer whitespace-nowrap">
               ＋ 新增評分
             </button>
           </div>
         </div>
-        <button type="button" onclick="closeRecipeVaultModal()" aria-label="關閉評分庫視窗" class="w-10 h-10 rounded-full hover:bg-[#FAF5F0] flex items-center justify-center text-[#6E6056] hover:text-[#2C2521] transition cursor-pointer flex-shrink-0">
+        <button type="button" onclick="closeRecipeVaultModal()" aria-label="關閉評分庫視窗" class="min-w-[44px] min-h-[44px] rounded-full hover:bg-[#FAF5F0] flex items-center justify-center text-[#6E6056] hover:text-[#2C2521] transition cursor-pointer flex-shrink-0">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <line x1="18" y1="6" x2="6" y2="18"></line>
             <line x1="6" y1="6" x2="18" y2="18"></line>
@@ -2951,12 +3324,12 @@
             </search>
 
             <div id="vault-process-pills" class="flex items-center gap-1.5 flex-wrap">
-              <button type="button" data-proc="" onclick="selectVaultProcessFilter('')" class="process-pill active min-h-[34px] px-3 py-1 rounded-full text-xs font-semibold cursor-pointer whitespace-nowrap">全部</button>
-              <button type="button" data-proc="水洗" onclick="selectVaultProcessFilter('水洗')" class="process-pill min-h-[34px] px-3 py-1 rounded-full text-xs font-medium cursor-pointer whitespace-nowrap">水洗</button>
-              <button type="button" data-proc="日曬" onclick="selectVaultProcessFilter('日曬')" class="process-pill min-h-[34px] px-3 py-1 rounded-full text-xs font-medium cursor-pointer whitespace-nowrap">日曬</button>
-              <button type="button" data-proc="蜜處理" onclick="selectVaultProcessFilter('蜜處理')" class="process-pill min-h-[34px] px-3 py-1 rounded-full text-xs font-medium cursor-pointer whitespace-nowrap">蜜處理</button>
-              <button type="button" data-proc="厭氧處理" onclick="selectVaultProcessFilter('厭氧處理')" class="process-pill min-h-[34px] px-3 py-1 rounded-full text-xs font-medium cursor-pointer whitespace-nowrap">厭氧</button>
-              <button type="button" data-proc="濕刨法" onclick="selectVaultProcessFilter('濕刨法')" class="process-pill min-h-[34px] px-3 py-1 rounded-full text-xs font-medium cursor-pointer whitespace-nowrap">濕刨</button>
+              <button type="button" data-proc="" onclick="selectVaultProcessFilter('')" class="process-pill active min-h-[44px] px-3 py-1 rounded-full text-xs font-semibold cursor-pointer whitespace-nowrap">全部</button>
+              <button type="button" data-proc="水洗" onclick="selectVaultProcessFilter('水洗')" class="process-pill min-h-[44px] px-3 py-1 rounded-full text-xs font-medium cursor-pointer whitespace-nowrap">水洗</button>
+              <button type="button" data-proc="日曬" onclick="selectVaultProcessFilter('日曬')" class="process-pill min-h-[44px] px-3 py-1 rounded-full text-xs font-medium cursor-pointer whitespace-nowrap">日曬</button>
+              <button type="button" data-proc="蜜處理" onclick="selectVaultProcessFilter('蜜處理')" class="process-pill min-h-[44px] px-3 py-1 rounded-full text-xs font-medium cursor-pointer whitespace-nowrap">蜜處理</button>
+              <button type="button" data-proc="厭氧處理" onclick="selectVaultProcessFilter('厭氧處理')" class="process-pill min-h-[44px] px-3 py-1 rounded-full text-xs font-medium cursor-pointer whitespace-nowrap">厭氧</button>
+              <button type="button" data-proc="濕刨法" onclick="selectVaultProcessFilter('濕刨法')" class="process-pill min-h-[44px] px-3 py-1 rounded-full text-xs font-medium cursor-pointer whitespace-nowrap">濕刨</button>
             </div>
             <select id="vault-filter-process" name="vaultFilterProcess" aria-label="篩選處理法" onchange="selectVaultProcessFilter(this.value)" class="hidden">
               <option value="">全部處理法</option>
@@ -2977,13 +3350,13 @@
                 </select>
                 <svg class="w-3.5 h-3.5 text-[#75665C] pointer-events-none absolute right-2.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
               </div>
-              <button type="button" id="toggle-bean-creator-btn" onclick="toggleBeanCreatorDrawer()" class="min-h-[40px] sm:min-h-[34px] px-3.5 py-1.5 rounded-full bg-[#523A2D] hover:bg-[#3F2C22] text-white text-xs font-semibold transition shadow-sm cursor-pointer whitespace-nowrap">
+              <button type="button" id="toggle-bean-creator-btn" onclick="toggleBeanCreatorDrawer()" class="min-h-[44px] px-3.5 py-1.5 rounded-full bg-[#523A2D] hover:bg-[#3F2C22] text-white text-xs font-semibold transition shadow-sm cursor-pointer whitespace-nowrap">
                 ＋ 新增豆款
               </button>
-              <button type="button" id="export-beans-btn" onclick="exportBeansBackup()" class="min-h-[40px] sm:min-h-[34px] px-3 py-1.5 rounded-full bg-[#FAF8F5] hover:bg-[#F0EAE2] border border-[#E5DDD4] text-[#5C4A3E] text-xs font-medium transition cursor-pointer whitespace-nowrap">
+              <button type="button" id="export-beans-btn" onclick="exportBeansBackup()" class="min-h-[44px] px-3 py-1.5 rounded-full bg-[#FAF8F5] hover:bg-[#F0EAE2] border border-[#E5DDD4] text-[#5C4A3E] text-xs font-medium transition cursor-pointer whitespace-nowrap">
                 匯出備份
               </button>
-              <button type="button" id="import-beans-btn" onclick="triggerImportBeansBackup()" class="min-h-[40px] sm:min-h-[34px] px-3 py-1.5 rounded-full bg-[#FAF8F5] hover:bg-[#F0EAE2] border border-[#E5DDD4] text-[#5C4A3E] text-xs font-medium transition cursor-pointer whitespace-nowrap">
+              <button type="button" id="import-beans-btn" onclick="triggerImportBeansBackup()" class="min-h-[44px] px-3 py-1.5 rounded-full bg-[#FAF8F5] hover:bg-[#F0EAE2] border border-[#E5DDD4] text-[#5C4A3E] text-xs font-medium transition cursor-pointer whitespace-nowrap">
                 匯入備份
               </button>
               <input type="file" id="import-beans-file-input" accept=".json" class="hidden" onchange="handleImportBeansFile(event)">
@@ -3002,7 +3375,7 @@
                 </svg>
                 <span>新增咖啡豆</span>
               </span>
-              <button type="button" id="bean-edit-cancel-btn" onclick="cancelEditBeanProfile()" class="min-h-[34px] px-3 py-0.5 rounded-full bg-white border border-[#E6E0D8] text-xs text-[#5C4A3E] hover:text-[#2C2521] transition cursor-pointer">
+              <button type="button" id="bean-edit-cancel-btn" onclick="cancelEditBeanProfile()" class="min-h-[44px] px-3 py-0.5 rounded-full bg-white border border-[#E6E0D8] text-xs text-[#5C4A3E] hover:text-[#2C2521] transition cursor-pointer">
                 收合
               </button>
             </div>
@@ -3046,7 +3419,7 @@
                 </div>
               </div>
               <div class="col-span-2 sm:col-span-1 flex">
-                <button type="button" id="create-bean-submit-btn" onclick="createNewBeanFromInput()" class="w-full min-h-[42px] sm:min-h-[36px] py-2 px-2 rounded-xl bg-[#654D3F] hover:bg-[#523D32] text-white text-xs font-semibold transition whitespace-nowrap cursor-pointer">
+                <button type="button" id="create-bean-submit-btn" onclick="createNewBeanFromInput()" class="w-full min-h-[44px] py-2 px-2 rounded-xl bg-[#654D3F] hover:bg-[#523D32] text-white text-xs font-semibold transition whitespace-nowrap cursor-pointer">
                   新增
                 </button>
               </div>
@@ -3079,7 +3452,7 @@
               <div>
                 <div class="flex items-center justify-between mb-1">
                   <label for="rate-target-bean-select" class="text-xs font-semibold text-[#2C2521]">對應咖啡豆：</label>
-                  <button type="button" onclick="jumpToCreateBeanInVault()" class="text-xs font-medium text-[#654D3F] hover:underline cursor-pointer">
+                  <button type="button" onclick="jumpToCreateBeanInVault()" class="hit-target-expand-y min-h-[44px] inline-flex items-center text-xs font-medium text-[#654D3F] hover:underline cursor-pointer">
                     ＋ 新增豆款
                   </button>
                 </div>
@@ -3130,35 +3503,35 @@
             <div>
               <span class="text-xs font-semibold text-[#2C2521] block mb-1.5">主要風味特徵（可複選）：</span>
               <div class="flex flex-wrap gap-1.5" id="flavor-tag-picker">
-                <button type="button" onclick="toggleLogTag(this, '明亮果酸')" class="log-tag-btn min-h-[36px] px-2.5 py-1 rounded-lg bg-white border border-[#E6E0D8] text-xs text-[#5C4A3E] inline-flex items-center gap-1.5 transition cursor-pointer">
+                <button type="button" onclick="toggleLogTag(this, '明亮果酸')" class="log-tag-btn min-h-[44px] px-2.5 py-1 rounded-lg bg-white border border-[#E6E0D8] text-xs text-[#5C4A3E] inline-flex items-center gap-1.5 transition cursor-pointer">
                   <svg class="w-3.5 h-3.5 text-amber-500 inline-block flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 12 7.5 4.5"></path><path d="M12 12 16.5 4.5"></path><path d="M12 12 21 10.5"></path><path d="M12 12 19 16.5"></path><path d="M12 12 12 21"></path><path d="M12 12 5 16.5"></path><path d="M12 12 3 10.5"></path></svg>
                   <span>明亮果酸</span>
                 </button>
-                <button type="button" onclick="toggleLogTag(this, '柑橘清香')" class="log-tag-btn min-h-[36px] px-2.5 py-1 rounded-lg bg-white border border-[#E6E0D8] text-xs text-[#5C4A3E] inline-flex items-center gap-1.5 transition cursor-pointer">
+                <button type="button" onclick="toggleLogTag(this, '柑橘清香')" class="log-tag-btn min-h-[44px] px-2.5 py-1 rounded-lg bg-white border border-[#E6E0D8] text-xs text-[#5C4A3E] inline-flex items-center gap-1.5 transition cursor-pointer">
                   <svg class="w-3.5 h-3.5 text-rose-500 inline-block flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 1 3 3c0 1.5-1.5 3-3 4-1.5-1-3-2.5-3-4a3 3 0 0 1 3-3z"></path><path d="M22 12a3 3 0 0 1-3 3c-1.5 0-3-1.5-4-3 1-1.5 2.5-3 4-3a3 3 0 0 1 3 3z"></path><path d="M12 22a3 3 0 0 1-3-3c0-1.5 1.5-3 3-4 1.5 1 3 2.5 3 4a3 3 0 0 1-3 3z"></path><path d="M2 12a3 3 0 0 1 3-3c1.5 0 3 1.5 4 3-1 1.5-2.5 3-4 3a3 3 0 0 1-3-3z"></path><circle cx="12" cy="12" r="2.5"></circle></svg>
                   <span>柑橘清香</span>
                 </button>
-                <button type="button" onclick="toggleLogTag(this, '茉莉花香')" class="log-tag-btn min-h-[36px] px-2.5 py-1 rounded-lg bg-white border border-[#E6E0D8] text-xs text-[#5C4A3E] inline-flex items-center gap-1.5 transition cursor-pointer">
+                <button type="button" onclick="toggleLogTag(this, '茉莉花香')" class="log-tag-btn min-h-[44px] px-2.5 py-1 rounded-lg bg-white border border-[#E6E0D8] text-xs text-[#5C4A3E] inline-flex items-center gap-1.5 transition cursor-pointer">
                   <svg class="w-3.5 h-3.5 text-pink-500 inline-block flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"></path></svg>
                   <span>茉莉花香</span>
                 </button>
-                <button type="button" onclick="toggleLogTag(this, '莓果熟果')" class="log-tag-btn min-h-[36px] px-2.5 py-1 rounded-lg bg-white border border-[#E6E0D8] text-xs text-[#5C4A3E] inline-flex items-center gap-1.5 transition cursor-pointer">
+                <button type="button" onclick="toggleLogTag(this, '莓果熟果')" class="log-tag-btn min-h-[44px] px-2.5 py-1 rounded-lg bg-white border border-[#E6E0D8] text-xs text-[#5C4A3E] inline-flex items-center gap-1.5 transition cursor-pointer">
                   <svg class="w-3.5 h-3.5 text-fuchsia-600 inline-block flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="14" r="6"></circle><path d="M12 8V4M9 5l3 2 3-2"></path></svg>
                   <span>莓果熟果</span>
                 </button>
-                <button type="button" onclick="toggleLogTag(this, '焦糖甜感')" class="log-tag-btn min-h-[36px] px-2.5 py-1 rounded-lg bg-white border border-[#E6E0D8] text-xs text-[#5C4A3E] inline-flex items-center gap-1.5 transition cursor-pointer">
+                <button type="button" onclick="toggleLogTag(this, '焦糖甜感')" class="log-tag-btn min-h-[44px] px-2.5 py-1 rounded-lg bg-white border border-[#E6E0D8] text-xs text-[#5C4A3E] inline-flex items-center gap-1.5 transition cursor-pointer">
                   <svg class="w-3.5 h-3.5 text-amber-600 inline-block flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path><circle cx="12" cy="14" r="2"></circle></svg>
                   <span>焦糖甜感</span>
                 </button>
-                <button type="button" onclick="toggleLogTag(this, '高山茶韻')" class="log-tag-btn min-h-[36px] px-2.5 py-1 rounded-lg bg-white border border-[#E6E0D8] text-xs text-[#5C4A3E] inline-flex items-center gap-1.5 transition cursor-pointer">
+                <button type="button" onclick="toggleLogTag(this, '高山茶韻')" class="log-tag-btn min-h-[44px] px-2.5 py-1 rounded-lg bg-white border border-[#E6E0D8] text-xs text-[#5C4A3E] inline-flex items-center gap-1.5 transition cursor-pointer">
                   <svg class="w-3.5 h-3.5 text-teal-600 inline-block flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 20A7 7 0 0 1 4 13c0-6 7-10 16-10 0 9-4 17-9 17Z"></path></svg>
                   <span>高山茶韻</span>
                 </button>
-                <button type="button" onclick="toggleLogTag(this, '堅果可可')" class="log-tag-btn min-h-[36px] px-2.5 py-1 rounded-lg bg-white border border-[#E6E0D8] text-xs text-[#5C4A3E] inline-flex items-center gap-1.5 transition cursor-pointer">
+                <button type="button" onclick="toggleLogTag(this, '堅果可可')" class="log-tag-btn min-h-[44px] px-2.5 py-1 rounded-lg bg-white border border-[#E6E0D8] text-xs text-[#5C4A3E] inline-flex items-center gap-1.5 transition cursor-pointer">
                   <svg class="w-3.5 h-3.5 text-amber-800 inline-block flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v3"></path><path d="M6 8a6 6 0 0 0 12 0c0-1.5-2.5-3-6-3s-6 1.5-6 3z"></path><path d="M6 8c0 5 3 11 6 13 3-2 6-8 6-13"></path></svg>
                   <span>堅果可可</span>
                 </button>
-                <button type="button" onclick="toggleLogTag(this, '乾淨清爽')" class="log-tag-btn min-h-[36px] px-2.5 py-1 rounded-lg bg-white border border-[#E6E0D8] text-xs text-[#5C4A3E] inline-flex items-center gap-1.5 transition cursor-pointer">
+                <button type="button" onclick="toggleLogTag(this, '乾淨清爽')" class="log-tag-btn min-h-[44px] px-2.5 py-1 rounded-lg bg-white border border-[#E6E0D8] text-xs text-[#5C4A3E] inline-flex items-center gap-1.5 transition cursor-pointer">
                   <svg class="w-3.5 h-3.5 text-emerald-600 inline-block flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 4 13c0-6 7-10 16-10 0 9-4 17-9 17Z"></path><path d="M11 13c2.5-2.5 5.5-4 9-4"></path></svg>
                   <span>乾淨清爽</span>
                 </button>
@@ -3184,7 +3557,7 @@
       </div>
 
       <div class="p-3 sm:px-6 border-t border-[#F0EAE3] bg-[#FAF9F7] flex items-center justify-end flex-shrink-0">
-        <button type="button" onclick="closeRecipeVaultModal()" class="min-h-[40px] px-4 py-1.5 rounded-lg bg-white border border-[#E6E0D8] hover:border-[#CFC2B7] text-xs font-medium text-[#5C4A3E] transition cursor-pointer whitespace-nowrap">
+        <button type="button" onclick="closeRecipeVaultModal()" class="min-h-[44px] px-4 py-1.5 rounded-lg bg-white border border-[#E6E0D8] hover:border-[#CFC2B7] text-xs font-medium text-[#5C4A3E] transition cursor-pointer whitespace-nowrap">
           關閉
         </button>
       </div>
@@ -3207,7 +3580,7 @@
           </span>
           <h1 id="mood-modal-title" class="text-base sm:text-lg font-bold text-[#2C2521] tracking-tight m-0">今日靈感盲沖</h1>
         </div>
-        <button type="button" onclick="closeMoodMatcherModal()" aria-label="關閉靈感盲沖" class="w-10 h-10 rounded-full hover:bg-[#FAF5F0] flex items-center justify-center text-[#6E6056] hover:text-[#2C2521] transition cursor-pointer flex-shrink-0">
+        <button type="button" onclick="closeMoodMatcherModal()" aria-label="關閉靈感盲沖" class="min-w-[44px] min-h-[44px] rounded-full hover:bg-[#FAF5F0] flex items-center justify-center text-[#6E6056] hover:text-[#2C2521] transition cursor-pointer flex-shrink-0">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <line x1="18" y1="6" x2="6" y2="18"></line>
             <line x1="6" y1="6" x2="18" y2="18"></line>
@@ -3281,6 +3654,139 @@
         </div>
       </div>
 
+    </div>
+  </dialog>
+
+  <!-- ========================================== -->
+  <!-- 設定彈窗（低頻設定收納） -->
+  <!-- ========================================== -->
+  <dialog id="settings-modal" closedby="any" aria-labelledby="settings-modal-title" aria-modal="true">
+    <div class="settings-modal-shell">
+      <div class="settings-modal-header">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span class="w-7 h-7 rounded-xl bg-[#F3EAE0] border border-[var(--line)] text-[var(--accent-deep)] flex items-center justify-center flex-shrink-0">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"></path>
+            </svg>
+          </span>
+          <h2 id="settings-modal-title" class="text-[16px] font-bold text-[var(--ink)] tracking-tight m-0">設定</h2>
+        </div>
+        <button type="button" onclick="closeSettingsModal()" aria-label="關閉設定"
+                class="min-w-[44px] min-h-[44px] rounded-full hover:bg-[#FAF5F0] flex items-center justify-center text-[#6E6056] hover:text-[#2C2521] transition cursor-pointer flex-shrink-0 border-0 bg-transparent">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="settings-modal-body">
+        <!-- 區塊 1：聲音與震動 -->
+        <section class="settings-section" aria-label="聲音與震動設定">
+          <h3 class="settings-section-title">聲音與震動</h3>
+
+          <div class="settings-row">
+            <div class="settings-row-meta">
+              <span class="settings-row-label">音效</span>
+              <span class="settings-row-desc">刻度滾輪與沖煮提示音（與沖煮模式同步）</span>
+            </div>
+            <button type="button" id="settings-audio-toggle" role="switch" aria-checked="true" aria-label="音效開關"
+                    onclick="toggleAudio()" class="settings-toggle-btn">
+              <span class="settings-toggle-track"><span class="settings-toggle-thumb"></span></span>
+            </button>
+          </div>
+
+          <div class="settings-divider"></div>
+
+          <div class="settings-row">
+            <div class="settings-row-meta">
+              <span class="settings-row-label">震動回饋</span>
+              <span class="settings-row-desc">刻度與沖煮段點震動（與沖煮模式同步）</span>
+            </div>
+            <button type="button" id="settings-haptics-toggle" role="switch" aria-checked="true" aria-label="震動回饋開關"
+                    onclick="toggleHaptics()" class="settings-toggle-btn">
+              <span class="settings-toggle-track"><span class="settings-toggle-thumb"></span></span>
+            </button>
+          </div>
+
+          <div class="settings-divider"></div>
+
+          <div class="settings-row-stack">
+            <div class="settings-row-meta">
+              <span class="settings-row-label">提示音音量</span>
+            </div>
+            <div class="settings-seg-group" role="group" aria-label="提示音音量">
+              <button type="button" class="settings-seg-btn" data-audio-volume="low" aria-pressed="false" onclick="setAudioVolume('low')">小</button>
+              <button type="button" class="settings-seg-btn is-active" data-audio-volume="medium" aria-pressed="true" onclick="setAudioVolume('medium')">中</button>
+              <button type="button" class="settings-seg-btn" data-audio-volume="high" aria-pressed="false" onclick="setAudioVolume('high')">大</button>
+            </div>
+          </div>
+
+          <div class="settings-divider"></div>
+
+          <div class="settings-row-stack">
+            <div class="settings-row-meta">
+              <span class="settings-row-label">沖煮完成提醒方式</span>
+            </div>
+            <div class="settings-seg-group" role="group" aria-label="沖煮完成提醒方式">
+              <button type="button" class="settings-seg-btn" data-complete-alert="vibrate" aria-pressed="false" onclick="setCompleteAlertMode('vibrate')">震動</button>
+              <button type="button" class="settings-seg-btn" data-complete-alert="sound" aria-pressed="false" onclick="setCompleteAlertMode('sound')">音效</button>
+              <button type="button" class="settings-seg-btn is-active" data-complete-alert="both" aria-pressed="true" onclick="setCompleteAlertMode('both')">兩者</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 區塊 2：參數與資料 -->
+        <section class="settings-section" aria-label="參數與資料管理">
+          <h3 class="settings-section-title">參數與資料</h3>
+
+          <div class="settings-row">
+            <div class="settings-row-meta">
+              <span class="settings-row-label">參數自動保存</span>
+              <span class="settings-row-desc">自動記憶目前沖煮參數，關閉則不再寫入</span>
+            </div>
+            <button type="button" id="settings-autosave-toggle" role="switch" aria-checked="true" aria-label="參數自動保存開關"
+                    onclick="toggleAutoSaveParams()" class="settings-toggle-btn">
+              <span class="settings-toggle-track"><span class="settings-toggle-thumb"></span></span>
+            </button>
+          </div>
+
+          <div class="settings-divider"></div>
+
+          <div class="settings-row-stack">
+            <span class="settings-row-label">評分庫備份</span>
+            <div class="settings-action-grid">
+              <button type="button" id="settings-export-beans-btn" onclick="exportBeansBackup()" class="settings-action-btn">
+                <span>匯出備份</span>
+              </button>
+              <button type="button" id="settings-import-beans-btn" onclick="triggerImportBeansBackup()" class="settings-action-btn">
+                <span>匯入備份</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="settings-divider"></div>
+
+          <button type="button" id="settings-reset-params-btn" onclick="confirmResetDefaultParams()" class="settings-action-btn settings-action-btn--danger">
+            <span>還原預設參數</span>
+          </button>
+        </section>
+
+        <!-- 區塊 3：版本與更新 -->
+        <section class="settings-section" aria-label="版本資訊與更新">
+          <h3 class="settings-section-title">版本與更新</h3>
+          <div class="settings-row">
+            <div class="settings-row-meta">
+              <span class="settings-row-label">BrewCraft</span>
+              <span class="settings-row-desc font-mono-num">目前版本 <span id="settings-app-version">v2.13.3</span></span>
+            </div>
+            <button type="button" id="settings-check-update-btn" onclick="checkPwaUpdateFromSettings()" class="settings-action-btn" style="padding: 8px 14px; flex-shrink: 0;">
+              <span>檢查更新</span>
+            </button>
+          </div>
+        </section>
+      </div>
     </div>
   </dialog>
 
@@ -3987,9 +4493,9 @@
       document.querySelectorAll('button[data-brew-mode]').forEach(btn => {
         const isActive = btn.dataset.brewMode === state.brewMode;
         if (isActive) {
-          btn.className = 'min-h-[44px] sm:min-h-[38px] py-1.5 px-2 rounded-lg font-bold text-center transition bg-[#654D3F] text-white shadow-sm flex items-center justify-center gap-1.5 cursor-pointer';
+          btn.className = 'min-h-[44px] py-1.5 px-2 rounded-lg font-bold text-center transition bg-[#654D3F] text-white shadow-sm flex items-center justify-center gap-1.5 cursor-pointer';
         } else {
-          btn.className = 'min-h-[44px] sm:min-h-[38px] py-1.5 px-2 rounded-lg font-semibold text-center transition text-[#5C4A3E] hover:text-[#2C2521] flex items-center justify-center gap-1.5 cursor-pointer';
+          btn.className = 'min-h-[44px] py-1.5 px-2 rounded-lg font-semibold text-center transition text-[#5C4A3E] hover:text-[#2C2521] flex items-center justify-center gap-1.5 cursor-pointer';
         }
       });
     }
@@ -4028,12 +4534,133 @@
     }
 
     // ========================================================
+    // 統一震動語彙 (haptic) & 獨立開關 (brewcraft_haptics_v1) & iOS 視覺脈衝備援
+    // ========================================================
+    const STORAGE_KEY_HAPTICS = 'brewcraft_haptics_v1';
+    const HAPTIC_PATTERNS = {
+      micro: 8,
+      medium: 20,
+      strong: [120, 60, 140]
+    };
+
+    function loadHapticsPreference() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_HAPTICS);
+        if (raw === null) return true;
+        return raw !== '0' && raw !== 'false';
+      } catch (_) {
+        return true;
+      }
+    }
+
+    let hapticsEnabled = loadHapticsPreference();
+    const hapticPulseTimers = new WeakMap();
+
+    function triggerHapticVisualPulse(level) {
+      if (level !== 'medium' && level !== 'strong') return;
+      if (typeof window !== 'undefined' && typeof window.matchMedia === 'function'
+          && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        return;
+      }
+      let targets = [];
+      if (typeof isZenModeOpen !== 'undefined' && isZenModeOpen) {
+        const w = document.getElementById('zen-target-water');
+        const lbl = document.getElementById('zen-choreography-label');
+        if (w) targets.push(w);
+        if (lbl) targets.push(lbl);
+      } else {
+        const moodModal = document.getElementById('mood-matcher-modal');
+        if (moodModal && moodModal.open) {
+          const card = document.getElementById('inspire-flip-card');
+          if (card) targets.push(card);
+        } else {
+          const hero = document.getElementById('l1-hero-water');
+          if (hero) targets.push(hero);
+        }
+      }
+      if (!targets.length) return;
+      const cls = level === 'strong' ? 'haptic-pulse-strong' : 'haptic-pulse-medium';
+      const durationMs = level === 'strong' ? 240 : 180;
+      targets.forEach((el) => {
+        if (!el || !el.classList) return;
+        el.classList.add('haptic-pulse-target');
+        el.classList.remove('haptic-pulse-medium', 'haptic-pulse-strong');
+        const prevTimer = hapticPulseTimers.get(el);
+        if (prevTimer) clearTimeout(prevTimer);
+        void el.offsetWidth;
+        el.classList.add(cls);
+        const t = setTimeout(() => {
+          el.classList.remove('haptic-pulse-medium', 'haptic-pulse-strong');
+          hapticPulseTimers.delete(el);
+        }, durationMs);
+        hapticPulseTimers.set(el, t);
+      });
+    }
+
+    function haptic(level = 'micro') {
+      if (!hapticsEnabled) return;
+      const normalized = (level === 'strong' || level === 'medium') ? level : 'micro';
+      const pattern = HAPTIC_PATTERNS[normalized];
+      const canVibrate = typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function';
+      if (canVibrate) {
+        try {
+          navigator.vibrate(pattern);
+        } catch (_) {}
+      } else if (normalized === 'medium' || normalized === 'strong') {
+        triggerHapticVisualPulse(normalized);
+      }
+    }
+
+    function syncHapticsUI() {
+      const btn = document.getElementById('haptics-toggle-btn');
+      const txt = document.getElementById('haptics-toggle-text');
+      if (txt) txt.textContent = hapticsEnabled ? '震動開' : '震動關';
+      if (btn) {
+        btn.setAttribute('aria-pressed', hapticsEnabled ? 'true' : 'false');
+        btn.setAttribute('aria-label', hapticsEnabled ? '震動回饋：開啟，點擊關閉' : '震動回饋：關閉，點擊開啟');
+        btn.className = hapticsEnabled
+          ? 'hit-target-expand-y inline-flex items-center gap-1 min-h-[34px] px-2.5 py-0.5 rounded-full bg-[var(--bg)] border border-[var(--line)] text-[12px] font-medium text-[var(--accent-deep)] hover:border-[var(--accent)] transition cursor-pointer'
+          : 'hit-target-expand-y inline-flex items-center gap-1 min-h-[34px] px-2.5 py-0.5 rounded-full bg-[#F5F1EC] border border-[var(--line)] text-[12px] font-medium text-[#6E6056] hover:text-[#2C2521] transition cursor-pointer';
+      }
+
+      const zenBtn = document.getElementById('zen-haptics-btn');
+      const zenTxt = document.getElementById('zen-haptics-text');
+      if (zenTxt) zenTxt.textContent = hapticsEnabled ? '震動開' : '震動關';
+      if (zenBtn) {
+        zenBtn.setAttribute('aria-pressed', hapticsEnabled ? 'true' : 'false');
+        zenBtn.setAttribute('aria-label', hapticsEnabled ? '震動回饋：開啟，點擊關閉' : '震動回饋：關閉，點擊開啟');
+        zenBtn.className = hapticsEnabled
+          ? 'min-h-[44px] min-w-[44px] px-2.5 rounded-full text-amber-400/95 hover:text-[#FAF6F2] hover:bg-white/5 transition flex items-center justify-center text-[11px] font-semibold tracking-tight whitespace-nowrap cursor-pointer'
+          : 'min-h-[44px] min-w-[44px] px-2.5 rounded-full text-[#78685C] hover:text-[#FAF6F2] hover:bg-white/5 transition flex items-center justify-center text-[11px] font-medium tracking-tight whitespace-nowrap cursor-pointer';
+      }
+
+      const settingsHapticsToggle = document.getElementById('settings-haptics-toggle');
+      if (settingsHapticsToggle) {
+        settingsHapticsToggle.setAttribute('aria-checked', hapticsEnabled ? 'true' : 'false');
+      }
+    }
+
+    function toggleHaptics() {
+      hapticsEnabled = !hapticsEnabled;
+      try {
+        localStorage.setItem(STORAGE_KEY_HAPTICS, hapticsEnabled ? '1' : '0');
+      } catch (_) {}
+      syncHapticsUI();
+      if (hapticsEnabled) {
+        haptic('medium');
+      }
+    }
+
+    // ========================================================
     // 機械刻度滾輪尺規 (Tactile Mechanical Dial Scrubber) & 微棘輪音效
     // ========================================================
     let ratchetSoundEnabled = true;
     let lastRatchetDose = 15.0;
 
-    function playRatchetClick(isMajor = false) {
+    function playRatchetClick(isMajor = false, withHaptic = true) {
+      if (withHaptic) {
+        haptic('micro');
+      }
       if (!ratchetSoundEnabled || (typeof audioEnabled !== 'undefined' && !audioEnabled)) return;
       try {
         if (typeof initAudioContext === 'function') initAudioContext();
@@ -4044,32 +4671,24 @@
         osc.type = isMajor ? 'triangle' : 'sine';
         osc.frequency.setValueAtTime(isMajor ? 1420 : 1960, now);
         osc.frequency.exponentialRampToValueAtTime(isMajor ? 460 : 680, now + (isMajor ? 0.014 : 0.008));
-        gain.gain.setValueAtTime(isMajor ? 0.08 : 0.045, now);
+        const baseGain = isMajor ? 0.08 : 0.045;
+        const effectiveGain = typeof getEffectiveAudioGain === 'function' ? getEffectiveAudioGain(baseGain) : baseGain;
+        gain.gain.setValueAtTime(effectiveGain, now);
         gain.gain.exponentialRampToValueAtTime(0.0001, now + (isMajor ? 0.016 : 0.01));
         osc.connect(gain);
         gain.connect(audioCtx.destination);
         osc.start(now);
         osc.stop(now + (isMajor ? 0.018 : 0.012));
-        if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
-          navigator.vibrate(isMajor ? 6 : 3);
-        }
       } catch (e) {}
     }
 
     function toggleRatchetSound() {
-      ratchetSoundEnabled = !ratchetSoundEnabled;
-      const btn = document.getElementById('ratchet-sound-btn');
-      const txt = document.getElementById('ratchet-sound-text');
-      if (txt) txt.textContent = ratchetSoundEnabled ? '音效' : '靜音';
-      if (btn) {
-        if (typeof btn.setAttribute === 'function') {
-          btn.setAttribute('aria-pressed', ratchetSoundEnabled ? 'true' : 'false');
-        }
-        btn.className = ratchetSoundEnabled
-          ? 'inline-flex items-center gap-1 min-h-[34px] px-2.5 py-0.5 rounded-full bg-white border border-[#E6E0D8] text-[11px] font-medium text-[#654D3F] hover:border-[#CFC2B7] transition cursor-pointer'
-          : 'inline-flex items-center gap-1 min-h-[34px] px-2.5 py-0.5 rounded-full bg-[#F5F1EC] border border-[#E6E0D8] text-[11px] font-medium text-[#6E6056] hover:text-[#2C2521] transition cursor-pointer';
+      if (typeof toggleAudio === 'function') {
+        toggleAudio();
+        return;
       }
-      if (ratchetSoundEnabled) playRatchetClick(true);
+      ratchetSoundEnabled = !ratchetSoundEnabled;
+      if (ratchetSoundEnabled) playRatchetClick(true, false);
     }
 
     function syncDoseRulerUI(doseVal) {
@@ -4117,6 +4736,23 @@
       let dragging = false;
       let startX = 0;
       let startDose = state.dose;
+      const doseBubble = document.getElementById('dose-drag-bubble');
+
+      const updateDoseDragBubble = (clientX, doseVal) => {
+        if (!doseBubble) return;
+        const rect = scrubber.getBoundingClientRect();
+        if (rect.width > 0) {
+          const clampedX = Math.max(32, Math.min(rect.width - 32, clientX - rect.left));
+          doseBubble.style.left = `${clampedX}px`;
+        }
+        const num = Number(doseVal) || 15;
+        doseBubble.textContent = (Math.abs(num % 1) < 0.01) ? `${Math.round(num)}g` : `${num.toFixed(1)}g`;
+        doseBubble.classList.add('is-visible');
+      };
+
+      const hideDoseDragBubble = () => {
+        if (doseBubble) doseBubble.classList.remove('is-visible');
+      };
 
       scrubber.addEventListener('pointerdown', (e) => {
         dragging = true;
@@ -4124,6 +4760,7 @@
         startDose = state.dose;
         lastRatchetDose = state.dose;
         scrubber.classList.add('is-dragging');
+        updateDoseDragBubble(e.clientX, state.dose);
         if (typeof scrubber.setPointerCapture === 'function') {
           try { scrubber.setPointerCapture(e.pointerId); } catch (_) {}
         }
@@ -4134,6 +4771,7 @@
         const dx = e.clientX - startX;
         const rawDose = startDose - (dx / 20);
         const snapped = Math.max(8, Math.min(50, Math.round(rawDose * 2) / 2));
+        updateDoseDragBubble(e.clientX, snapped);
         if (snapped !== state.dose) {
           if (snapped !== lastRatchetDose) {
             playRatchetClick(snapped % 5 === 0);
@@ -4159,6 +4797,7 @@
         if (!dragging) return;
         dragging = false;
         scrubber.classList.remove('is-dragging');
+        hideDoseDragBubble();
         if (typeof scrubber.releasePointerCapture === 'function') {
           try { scrubber.releasePointerCapture(e.pointerId); } catch (_) {}
         }
@@ -4200,9 +4839,9 @@
       document.querySelectorAll('.quick-dose-pill').forEach(btn => {
         const d = parseFloat(btn.dataset.dose);
         if (Math.abs(d - currentDose) < 0.1) {
-          btn.className = 'quick-dose-pill min-h-[34px] px-2.5 py-1 rounded-lg bg-[#654D3F] text-white border border-[#654D3F] text-xs sm:text-[11px] font-bold transition font-mono-num shadow-sm cursor-pointer';
+          btn.className = 'quick-dose-pill min-w-[44px] min-h-[44px] px-2.5 py-1 rounded-lg bg-[#654D3F] text-white border border-[#654D3F] text-xs sm:text-[11px] font-bold transition font-mono-num shadow-sm cursor-pointer flex-shrink-0';
         } else {
-          btn.className = 'quick-dose-pill min-h-[34px] px-2.5 py-1 rounded-lg bg-[#FAF9F7] border border-[#E6E0D8] text-xs sm:text-[11px] text-[#6E6056] hover:text-[#2C2521] hover:border-[#CFC2B7] transition font-mono-num cursor-pointer';
+          btn.className = 'quick-dose-pill min-w-[44px] min-h-[44px] px-2.5 py-1 rounded-lg bg-[#FAF9F7] border border-[#E6E0D8] text-xs sm:text-[11px] text-[#6E6056] hover:text-[#2C2521] hover:border-[#CFC2B7] transition font-mono-num cursor-pointer flex-shrink-0';
         }
       });
     }
@@ -4664,9 +5303,11 @@
 
     function getActiveNoticeHost() {
       const zenModal = document.getElementById('zen-barista-modal');
+      const settingsModal = document.getElementById('settings-modal');
       const vaultModal = document.getElementById('recipe-vault-modal');
       const moodModal = document.getElementById('mood-matcher-modal');
       if (zenModal && zenModal.open) return zenModal;
+      if (settingsModal && settingsModal.open) return settingsModal;
       if (vaultModal && vaultModal.open) return vaultModal;
       if (moodModal && moodModal.open) return moodModal;
       return document.body;
@@ -4736,7 +5377,7 @@
         <svg class="w-4 h-4 ${iconColor} flex-shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${iconPath}</svg>
         <span class="flex-1 min-w-0 break-words">${escapeHtml(text)}</span>
         ${actionHtml}
-        <button type="button" class="brew-notice-close w-6 h-6 -mr-1 -mt-0.5 rounded-md text-[#CFC2B7] hover:text-white hover:bg-white/10 flex items-center justify-center flex-shrink-0 cursor-pointer border-0 bg-transparent" aria-label="關閉通知">×</button>
+        <button type="button" class="brew-notice-close hit-target-expand w-6 h-6 -mr-1 -mt-0.5 rounded-md text-[#CFC2B7] hover:text-white hover:bg-white/10 flex items-center justify-center flex-shrink-0 cursor-pointer border-0 bg-transparent" aria-label="關閉通知">×</button>
       `;
 
       const dismiss = () => {
@@ -5700,10 +6341,10 @@
             <div class="flex items-center gap-2 flex-wrap pt-0.5">
               <span class="text-xs text-[#6E6056] font-medium">水流型態:</span>
               <div class="inline-flex items-center p-0.5 rounded-lg bg-[#F0EAE3] gap-1 text-[11px]">
-                <button type="button" onclick="setCustomStepFlowType(${idx}, 'fast')" class="min-h-[32px] px-2 py-0.5 rounded-md transition cursor-pointer ${curFlow === 'fast' ? 'bg-[#654D3F] text-white shadow-sm font-bold' : 'text-[#5C4A3E] hover:text-[#2C2521]'}">大水流</button>
-                <button type="button" onclick="setCustomStepFlowType(${idx}, 'medium')" class="min-h-[32px] px-2 py-0.5 rounded-md transition cursor-pointer ${curFlow === 'medium' ? 'bg-[#654D3F] text-white shadow-sm font-bold' : 'text-[#5C4A3E] hover:text-[#2C2521]'}">標準</button>
-                <button type="button" onclick="setCustomStepFlowType(${idx}, 'gentle')" class="min-h-[32px] px-2 py-0.5 rounded-md transition cursor-pointer ${curFlow === 'gentle' ? 'bg-[#654D3F] text-white shadow-sm font-bold' : 'text-[#5C4A3E] hover:text-[#2C2521]'}">小水流</button>
-                <button type="button" onclick="setCustomStepFlowType(${idx}, 'drip')" class="min-h-[32px] px-2 py-0.5 rounded-md transition cursor-pointer ${curFlow === 'drip' ? 'bg-[#654D3F] text-white shadow-sm font-bold' : 'text-[#5C4A3E] hover:text-[#2C2521]'}">點滴</button>
+                <button type="button" onclick="setCustomStepFlowType(${idx}, 'fast')" class="min-h-[44px] px-2 py-0.5 rounded-md transition cursor-pointer ${curFlow === 'fast' ? 'bg-[#654D3F] text-white shadow-sm font-bold' : 'text-[#5C4A3E] hover:text-[#2C2521]'}">大水流</button>
+                <button type="button" onclick="setCustomStepFlowType(${idx}, 'medium')" class="min-h-[44px] px-2 py-0.5 rounded-md transition cursor-pointer ${curFlow === 'medium' ? 'bg-[#654D3F] text-white shadow-sm font-bold' : 'text-[#5C4A3E] hover:text-[#2C2521]'}">標準</button>
+                <button type="button" onclick="setCustomStepFlowType(${idx}, 'gentle')" class="min-h-[44px] px-2 py-0.5 rounded-md transition cursor-pointer ${curFlow === 'gentle' ? 'bg-[#654D3F] text-white shadow-sm font-bold' : 'text-[#5C4A3E] hover:text-[#2C2521]'}">小水流</button>
+                <button type="button" onclick="setCustomStepFlowType(${idx}, 'drip')" class="min-h-[44px] px-2 py-0.5 rounded-md transition cursor-pointer ${curFlow === 'drip' ? 'bg-[#654D3F] text-white shadow-sm font-bold' : 'text-[#5C4A3E] hover:text-[#2C2521]'}">點滴</button>
               </div>
             </div>
           ` : '';
@@ -5720,7 +6361,7 @@
                 </div>
                 <div class="flex items-center gap-2 flex-shrink-0">
                   <span class="text-[11px] text-[#6E6056] font-mono-num font-medium" id="timeline-step-range-${idx}">(${st.timeRangeStr})</span>
-                  <button type="button" onclick="removeCustomStep(${idx})" aria-label="刪除此段落" class="min-w-[36px] min-h-[36px] flex items-center justify-center rounded-md text-[#6E6056] hover:text-red-700 hover:bg-red-50 transition cursor-pointer ${(state.customStepsData ? state.customStepsData.length : currentStepsCache.length) <= 1 ? 'opacity-30 cursor-not-allowed' : ''}" title="刪除此段落">
+                  <button type="button" onclick="removeCustomStep(${idx})" aria-label="刪除此段落" class="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-md text-[#6E6056] hover:text-red-700 hover:bg-red-50 transition cursor-pointer ${(state.customStepsData ? state.customStepsData.length : currentStepsCache.length) <= 1 ? 'opacity-30 cursor-not-allowed' : ''}" title="刪除此段落">
                     <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
                   </button>
                 </div>
@@ -6604,6 +7245,7 @@
         modal.addEventListener('close', () => {
           isZenModeOpen = false;
           if (brewCountdownActive) cancelBrewCountdown(true);
+          releaseScreenWakeLock();
           if (modal.classList) modal.classList.remove('zen-entering');
         });
       }
@@ -6640,6 +7282,7 @@
       if (!modal) return;
       isZenModeOpen = false;
       if (brewCountdownActive) cancelBrewCountdown(true);
+      releaseScreenWakeLock();
       if (typeof clearResetConfirmState === 'function') clearResetConfirmState();
       if (zenEnterAnimTimer) {
         clearTimeout(zenEnterAnimTimer);
@@ -6691,6 +7334,7 @@
           ? '<svg class="w-4 h-4 text-amber-400/90" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>'
           : '<svg class="w-4 h-4 text-[#78685C]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg>';
       }
+      if (typeof syncHapticsUI === 'function') syncHapticsUI();
 
       const totalWaterVal = (currentStepsCache && currentStepsCache.length > 0)
         ? currentStepsCache[currentStepsCache.length - 1].cumulative
@@ -7017,8 +7661,51 @@
     // ==========================================
     // Web Audio API 提示音合成模組
     // ==========================================
+    const STORAGE_KEY_AUDIO = 'brewcraft_audio_v1';
+    const STORAGE_KEY_AUDIO_VOLUME = 'brewcraft_audio_volume_v1';
+    const STORAGE_KEY_COMPLETE_ALERT = 'brewcraft_complete_alert_v1';
+    const AUDIO_VOLUME_GAINS = {
+      low: 0.4,
+      medium: 1.0,
+      high: 1.7
+    };
+
+    function loadAudioPreference() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_AUDIO);
+        if (raw === null) return true;
+        return raw !== '0' && raw !== 'false';
+      } catch (_) {
+        return true;
+      }
+    }
+
+    function loadAudioVolumePreference() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_AUDIO_VOLUME);
+        if (raw === 'low' || raw === 'medium' || raw === 'high') return raw;
+      } catch (_) {}
+      return 'medium';
+    }
+
+    function loadCompleteAlertPreference() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_COMPLETE_ALERT);
+        if (raw === 'vibrate' || raw === 'sound' || raw === 'both') return raw;
+      } catch (_) {}
+      return 'both';
+    }
+
     let audioCtx = null;
-    let audioEnabled = true;
+    let audioEnabled = loadAudioPreference();
+    ratchetSoundEnabled = audioEnabled;
+    let audioVolumeLevel = loadAudioVolumePreference();
+    let completeAlertMode = loadCompleteAlertPreference();
+
+    function getEffectiveAudioGain(baseGain) {
+      const mult = AUDIO_VOLUME_GAINS[audioVolumeLevel] || 1.0;
+      return Math.min(0.9, Math.max(0.0002, baseGain * mult));
+    }
 
     function initAudioContext() {
       if (!audioCtx) {
@@ -7037,11 +7724,12 @@
       try {
         const osc = audioCtx.createOscillator();
         const gainNode = audioCtx.createGain();
+        const effectiveGain = getEffectiveAudioGain(gainVal);
         osc.type = type;
         osc.frequency.setValueAtTime(freq, startTime);
 
         gainNode.gain.setValueAtTime(0.0001, startTime);
-        gainNode.gain.exponentialRampToValueAtTime(gainVal, startTime + 0.02);
+        gainNode.gain.exponentialRampToValueAtTime(effectiveGain, startTime + 0.02);
         gainNode.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
 
         osc.connect(gainNode);
@@ -7053,20 +7741,18 @@
       }
     }
 
-    function triggerTimerVibration(pattern) {
-      if (!audioEnabled) return;
-      if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
-        try {
-          navigator.vibrate(pattern);
-        } catch (e) {
-          // 忽略不支援或受限環境
-        }
-      }
+    function triggerTimerVibration(levelOrPattern) {
+      const level = (levelOrPattern === 'micro' || levelOrPattern === 'medium' || levelOrPattern === 'strong')
+        ? levelOrPattern
+        : (Array.isArray(levelOrPattern) ? 'strong' : 'medium');
+      haptic(level);
     }
 
-    function playStepChangeSound() {
+    function playStepChangeSound(withHaptic = true) {
+      if (withHaptic) {
+        haptic('medium');
+      }
       if (!audioEnabled) return;
-      triggerTimerVibration(80);
       initAudioContext();
       if (!audioCtx) return;
       const now = audioCtx.currentTime;
@@ -7083,15 +7769,20 @@
     }
 
     function playCompleteSound() {
-      if (!audioEnabled) return;
-      triggerTimerVibration([180, 90, 180, 90, 320]);
-      initAudioContext();
-      if (!audioCtx) return;
-      const now = audioCtx.currentTime;
-      playSynthesizedTone(523.25, 'triangle', 0.18, now, 0.22);
-      playSynthesizedTone(659.25, 'triangle', 0.18, now + 0.12, 0.22);
-      playSynthesizedTone(783.99, 'triangle', 0.22, now + 0.24, 0.24);
-      playSynthesizedTone(1046.5, 'sine', 0.50, now + 0.36, 0.28);
+      const mode = completeAlertMode;
+      if (mode === 'vibrate' || mode === 'both') {
+        haptic('strong');
+      }
+      if (mode === 'sound' || mode === 'both') {
+        if (!audioEnabled) return;
+        initAudioContext();
+        if (!audioCtx) return;
+        const now = audioCtx.currentTime;
+        playSynthesizedTone(523.25, 'triangle', 0.18, now, 0.22);
+        playSynthesizedTone(659.25, 'triangle', 0.18, now + 0.12, 0.22);
+        playSynthesizedTone(783.99, 'triangle', 0.22, now + 0.24, 0.24);
+        playSynthesizedTone(1046.5, 'sine', 0.50, now + 0.36, 0.28);
+      }
     }
 
     const ICON_SPEAKER_ON_SVG = `<svg class="w-3.5 h-3.5 text-[#654D3F]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>`;
@@ -7099,13 +7790,67 @@
     const ICON_PLAY_SVG = `<svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>`;
     const ICON_PAUSE_SVG = `<svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"></rect><rect x="14" y="4" width="4" height="16" rx="1"></rect></svg>`;
 
+    function syncAudioUI() {
+      const settingsAudioToggle = document.getElementById('settings-audio-toggle');
+      if (settingsAudioToggle) {
+        settingsAudioToggle.setAttribute('aria-checked', audioEnabled ? 'true' : 'false');
+      }
+      document.querySelectorAll('button[data-audio-volume]').forEach((btn) => {
+        const isActive = btn.dataset.audioVolume === audioVolumeLevel;
+        btn.classList.toggle('is-active', isActive);
+        btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+      });
+      document.querySelectorAll('button[data-complete-alert]').forEach((btn) => {
+        const isActive = btn.dataset.completeAlert === completeAlertMode;
+        btn.classList.toggle('is-active', isActive);
+        btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+      });
+      const zenAudioText = document.getElementById('zen-audio-text');
+      const zenAudioIcon = document.getElementById('zen-audio-icon');
+      if (zenAudioText) {
+        zenAudioText.textContent = audioEnabled ? '提示音開啟' : '提示音靜音';
+      }
+      if (zenAudioIcon) {
+        zenAudioIcon.innerHTML = audioEnabled
+          ? '<svg class="w-4 h-4 text-amber-400/90" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>'
+          : '<svg class="w-4 h-4 text-[#78685C]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg>';
+      }
+    }
+
     function toggleAudio() {
       audioEnabled = !audioEnabled;
+      ratchetSoundEnabled = audioEnabled;
+      try {
+        localStorage.setItem(STORAGE_KEY_AUDIO, audioEnabled ? '1' : '0');
+      } catch (_) {}
       initAudioContext();
       if (audioEnabled) {
-        playStepChangeSound();
+        playStepChangeSound(false);
       }
+      syncAudioUI();
       updateZenBaristaUI();
+    }
+
+    function setAudioVolume(level) {
+      if (level !== 'low' && level !== 'medium' && level !== 'high') return;
+      audioVolumeLevel = level;
+      try {
+        localStorage.setItem(STORAGE_KEY_AUDIO_VOLUME, audioVolumeLevel);
+      } catch (_) {}
+      syncAudioUI();
+      if (audioEnabled) {
+        initAudioContext();
+        playStepChangeSound(false);
+      }
+    }
+
+    function setCompleteAlertMode(mode) {
+      if (mode !== 'vibrate' && mode !== 'sound' && mode !== 'both') return;
+      completeAlertMode = mode;
+      try {
+        localStorage.setItem(STORAGE_KEY_COMPLETE_ALERT, completeAlertMode);
+      } catch (_) {}
+      syncAudioUI();
     }
 
     // ==========================================
@@ -7113,19 +7858,31 @@
     // ==========================================
     let wakeLockSentinel = null;
     async function requestScreenWakeLock() {
-      if ('wakeLock' in navigator) {
-        try {
-          wakeLockSentinel = await navigator.wakeLock.request('screen');
-        } catch (err) {
-          console.log('Screen Wake Lock error:', err);
+      if (typeof navigator === 'undefined' || !('wakeLock' in navigator) || !navigator.wakeLock || typeof navigator.wakeLock.request !== 'function') {
+        return;
+      }
+      if (wakeLockSentinel && !wakeLockSentinel.released) {
+        return;
+      }
+      try {
+        const sentinel = await navigator.wakeLock.request('screen');
+        wakeLockSentinel = sentinel;
+        if (sentinel && typeof sentinel.addEventListener === 'function') {
+          sentinel.addEventListener('release', () => {
+            if (wakeLockSentinel === sentinel) {
+              wakeLockSentinel = null;
+            }
+          });
         }
+      } catch (_) {
+        // 靜默失敗，不跳提示
       }
     }
     function releaseScreenWakeLock() {
-      if (wakeLockSentinel) {
-        wakeLockSentinel.release().then(() => {
-          wakeLockSentinel = null;
-        }).catch(() => {});
+      const sentinel = wakeLockSentinel;
+      wakeLockSentinel = null;
+      if (sentinel && typeof sentinel.release === 'function') {
+        sentinel.release().catch(() => {});
       }
     }
 
@@ -7164,6 +7921,9 @@
       brewCountdownActive = false;
       brewCountdownRemaining = 0;
       syncZenCountdownOverlay();
+      if (wasActive && !timerRunning) {
+        releaseScreenWakeLock();
+      }
       if (!silent && wasActive) {
         updateZenBaristaUI();
         syncBottomActionBar();
@@ -7171,13 +7931,7 @@
     }
 
     function triggerCountdownEndVibration() {
-      if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
-        try {
-          navigator.vibrate([120, 60, 140]);
-        } catch (e) {
-          // 忽略不支援或受限環境
-        }
-      }
+      haptic('strong');
     }
 
     function startBrewTimerNow() {
@@ -7206,6 +7960,7 @@
       brewCountdownActive = true;
       brewCountdownRemaining = 3;
       initAudioContext();
+      requestScreenWakeLock();
       if (!isZenModeOpen) {
         openZenBaristaMode();
       }
@@ -7409,13 +8164,20 @@
     }
 
     document.addEventListener('visibilitychange', () => {
-      if (!document.hidden && timerRunning) {
-        const exactElapsed = Math.max(0, (Date.now() - timerStartTime) / 1000);
-        timerElapsedSec = exactElapsed;
-        timerSeconds = Math.floor(exactElapsed);
-        updateTimerStepHighlight();
-        syncBottomActionBar();
-        if (isZenModeOpen) updateZenBaristaUI();
+      if (document.visibilityState === 'visible' && !document.hidden) {
+        if (timerRunning) {
+          const exactElapsed = Math.max(0, (Date.now() - timerStartTime) / 1000);
+          timerElapsedSec = exactElapsed;
+          timerSeconds = Math.floor(exactElapsed);
+          updateTimerStepHighlight();
+          syncBottomActionBar();
+          if (isZenModeOpen) updateZenBaristaUI();
+        }
+        const isBrewActive = !!(timerRunning || brewCountdownActive);
+        const isCompleted = !!(currentStepsCache && currentStepsCache.length > 0 && timerSeconds >= totalBrewSeconds);
+        if (isBrewActive && !isCompleted && (!wakeLockSentinel || wakeLockSentinel.released)) {
+          requestScreenWakeLock();
+        }
       }
     });
 
@@ -7427,6 +8189,7 @@
         if (currentActiveStepIndex !== 999) {
           currentActiveStepIndex = 999;
           playCompleteSound();
+          releaseScreenWakeLock();
         }
 
         updateTimelineStepHighlight(currentStepsCache.length);
@@ -8813,6 +9576,7 @@
 
     bindDialogDismissBehavior(document.getElementById('recipe-vault-modal'), closeRecipeVaultModal);
     bindDialogDismissBehavior(document.getElementById('mood-matcher-modal'), closeMoodMatcherModal);
+    bindDialogDismissBehavior(document.getElementById('settings-modal'), closeSettingsModal);
 
     function closeRecipeVaultModal() {
       closeTopLayerDialog(document.getElementById('recipe-vault-modal'));
@@ -8829,11 +9593,11 @@
       const btnRate = document.getElementById('tab-btn-rate');
       if (btnBeans && btnRate) {
         if (isBeans) {
-          btnBeans.className = 'min-h-[36px] px-3 py-1 rounded-lg bg-white text-[#2C2521] font-semibold shadow-sm transition cursor-pointer whitespace-nowrap';
-          btnRate.className = 'min-h-[36px] px-3 py-1 rounded-lg text-[#5C4A3E] hover:text-[#2C2521] transition cursor-pointer whitespace-nowrap';
+          btnBeans.className = 'min-h-[44px] px-3 py-1 rounded-lg bg-white text-[#2C2521] font-semibold shadow-sm transition cursor-pointer whitespace-nowrap';
+          btnRate.className = 'min-h-[44px] px-3 py-1 rounded-lg text-[#5C4A3E] hover:text-[#2C2521] transition cursor-pointer whitespace-nowrap';
         } else {
-          btnRate.className = 'min-h-[36px] px-3 py-1 rounded-lg bg-white text-[#2C2521] font-semibold shadow-sm transition cursor-pointer whitespace-nowrap';
-          btnBeans.className = 'min-h-[36px] px-3 py-1 rounded-lg text-[#5C4A3E] hover:text-[#2C2521] transition cursor-pointer whitespace-nowrap';
+          btnRate.className = 'min-h-[44px] px-3 py-1 rounded-lg bg-white text-[#2C2521] font-semibold shadow-sm transition cursor-pointer whitespace-nowrap';
+          btnBeans.className = 'min-h-[44px] px-3 py-1 rounded-lg text-[#5C4A3E] hover:text-[#2C2521] transition cursor-pointer whitespace-nowrap';
         }
       }
       if (!isBeans) {
@@ -9000,7 +9764,7 @@
         btnElem.dataset.confirming = 'true';
         btnElem._origHtml = btnElem.innerHTML;
         btnElem._origClass = btnElem.className;
-        btnElem.className = 'min-h-[34px] px-2.5 py-0.5 rounded-full bg-red-600 text-white text-[11px] font-bold shadow-sm hover:bg-red-700 transition flex items-center gap-1 cursor-pointer';
+        btnElem.className = 'min-h-[44px] px-2.5 py-0.5 rounded-full bg-red-600 text-white text-[11px] font-bold shadow-sm hover:bg-red-700 transition flex items-center gap-1 cursor-pointer';
         btnElem.innerHTML = '<span>確認刪除？</span>';
         btnElem._resetTimer = setTimeout(() => {
           btnElem.dataset.confirming = 'false';
@@ -9068,7 +9832,7 @@
         container.innerHTML = `
           <div class="md:col-span-2 p-8 text-center text-xs text-[#6E6056] bg-white rounded-2xl border border-dashed border-[#E5DDD4] space-y-2.5">
             <div>目前尚未建立任何咖啡豆。</div>
-            <button type="button" onclick="toggleBeanCreatorDrawer(true)" class="min-h-[40px] px-3.5 py-1.5 rounded-full bg-[#523A2D] text-white text-xs font-semibold hover:bg-[#3F2C22] transition cursor-pointer">
+            <button type="button" onclick="toggleBeanCreatorDrawer(true)" class="min-h-[44px] px-3.5 py-1.5 rounded-full bg-[#523A2D] text-white text-xs font-semibold hover:bg-[#3F2C22] transition cursor-pointer">
               ＋ 建立第一支咖啡豆
             </button>
           </div>
@@ -9104,7 +9868,7 @@
         container.innerHTML = `
           <div class="md:col-span-2 p-6 text-center text-xs text-[#6E6056] bg-white rounded-2xl border border-dashed border-[#E5DDD4] space-y-2">
             <div>找不到符合搜尋條件的咖啡豆。</div>
-            <button type="button" onclick="resetVaultFilters()" class="min-h-[38px] px-3.5 py-1 rounded-full bg-[#FAF5F0] border border-[#E6E0D8] text-[#5C4A3E] font-semibold hover:bg-[#F1E8DF] transition cursor-pointer">
+            <button type="button" onclick="resetVaultFilters()" class="min-h-[44px] px-3.5 py-1 rounded-full bg-[#FAF5F0] border border-[#E6E0D8] text-[#5C4A3E] font-semibold hover:bg-[#F1E8DF] transition cursor-pointer">
               顯示全部咖啡豆
             </button>
           </div>
@@ -9183,12 +9947,12 @@
               <div class="flex items-center justify-between gap-2 pt-1 flex-wrap">
                 <div>
                   ${bestRating ? `
-                    <button type="button" onclick="applyMethodRatingParams('${bean.id}', '${bestRating.id}')" class="min-h-[36px] px-1 text-xs font-bold text-[#2C2521] hover:text-[#654D3F] inline-flex items-center gap-1 transition cursor-pointer">
+                    <button type="button" onclick="applyMethodRatingParams('${bean.id}', '${bestRating.id}')" class="min-h-[44px] px-1 text-xs font-bold text-[#2C2521] hover:text-[#654D3F] inline-flex items-center gap-1 transition cursor-pointer">
                       <span>套用配方</span>
                       <svg class="w-2.5 h-2.5 fill-current" viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
                     </button>
                   ` : `
-                    <button type="button" onclick="openRateModalForSpecificBean('${bean.id}')" class="min-h-[36px] px-1 text-xs font-bold text-[#654D3F] hover:underline cursor-pointer">
+                    <button type="button" onclick="openRateModalForSpecificBean('${bean.id}')" class="min-h-[44px] px-1 text-xs font-bold text-[#654D3F] hover:underline cursor-pointer">
                       ＋ 記錄第一筆配方
                     </button>
                   `}
@@ -9196,17 +9960,17 @@
 
                 <div class="flex items-center gap-1">
                   ${ratingsCount > 0 ? `
-                    <button type="button" onclick="toggleBeanCardExpand('${bean.id}')" class="min-h-[36px] px-2.5 py-0.5 rounded-lg hover:bg-[#FAF5F0] text-xs font-medium text-[#5C4A3E] hover:text-[#2C2521] transition cursor-pointer whitespace-nowrap">
+                    <button type="button" onclick="toggleBeanCardExpand('${bean.id}')" class="min-h-[44px] px-2.5 py-0.5 rounded-lg hover:bg-[#FAF5F0] text-xs font-medium text-[#5C4A3E] hover:text-[#2C2521] transition cursor-pointer whitespace-nowrap">
                       ${isExpanded ? '收合評分' : `展開 ${ratingsCount} 筆`}
                     </button>
                   ` : ''}
-                  <button type="button" onclick="openRateModalForSpecificBean('${bean.id}')" aria-label="新增評分紀錄" class="touch-target-btn min-w-[38px] min-h-[38px] sm:min-w-[32px] sm:min-h-[32px] inline-flex items-center justify-center rounded-lg hover:bg-[#FAF5F0] text-[#5C4A3E] hover:text-[#2C2521] transition cursor-pointer" title="＋ 新增評分紀錄">
+                  <button type="button" onclick="openRateModalForSpecificBean('${bean.id}')" aria-label="新增評分紀錄" class="touch-target-btn min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-lg hover:bg-[#FAF5F0] text-[#5C4A3E] hover:text-[#2C2521] transition cursor-pointer" title="＋ 新增評分紀錄">
                     <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
                   </button>
-                  <button type="button" onclick="editBeanProfile('${bean.id}')" aria-label="編輯咖啡豆" class="touch-target-btn min-w-[38px] min-h-[38px] sm:min-w-[32px] sm:min-h-[32px] inline-flex items-center justify-center rounded-lg hover:bg-[#FAF5F0] text-[#6E6056] hover:text-[#2C2521] transition cursor-pointer" title="編輯咖啡豆">
+                  <button type="button" onclick="editBeanProfile('${bean.id}')" aria-label="編輯咖啡豆" class="touch-target-btn min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-lg hover:bg-[#FAF5F0] text-[#6E6056] hover:text-[#2C2521] transition cursor-pointer" title="編輯咖啡豆">
                     <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
                   </button>
-                  <button type="button" onclick="deleteBean('${bean.id}', this)" aria-label="刪除咖啡豆" class="touch-target-btn min-w-[38px] min-h-[38px] sm:min-w-[32px] sm:min-h-[32px] inline-flex items-center justify-center rounded-lg hover:bg-red-50 text-[#75665C] hover:text-red-600 transition cursor-pointer" title="刪除咖啡豆">
+                  <button type="button" onclick="deleteBean('${bean.id}', this)" aria-label="刪除咖啡豆" class="touch-target-btn min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-lg hover:bg-red-50 text-[#75665C] hover:text-red-600 transition cursor-pointer" title="刪除咖啡豆">
                     <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
                   </button>
                 </div>
@@ -9242,7 +10006,7 @@
                           </div>
                           <div class="flex items-center gap-1.5">
                             <span class="text-[11px] text-[#75665C] font-mono-num">${escapeHtml(rate.date)}</span>
-                            <button type="button" onclick="deleteMethodRating('${bean.id}', '${rate.id}', this)" aria-label="刪除評分" class="touch-target-btn min-w-[34px] min-h-[34px] inline-flex items-center justify-center rounded-md text-[#75665C] hover:text-red-600 hover:bg-red-50 transition cursor-pointer" title="刪除評分">
+                            <button type="button" onclick="deleteMethodRating('${bean.id}', '${rate.id}', this)" aria-label="刪除評分" class="touch-target-btn min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-md text-[#75665C] hover:text-red-600 hover:bg-red-50 transition cursor-pointer" title="刪除評分">
                               <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
                             </button>
                           </div>
@@ -9250,7 +10014,7 @@
 
                         <div class="text-[11px] text-[#5C4A3E] font-mono-num flex items-center justify-between flex-wrap gap-2">
                           <span>${dose}g · ${escapeHtml(temp)} · ${escapeHtml(grind)} · ${escapeHtml(ratio)} · ${escapeHtml(water)}</span>
-                          <button type="button" onclick="applyMethodRatingParams('${bean.id}', '${rate.id}')" class="min-h-[34px] px-1 text-[11px] text-[#654D3F] hover:underline font-semibold inline-flex items-center gap-1 cursor-pointer">
+                          <button type="button" onclick="applyMethodRatingParams('${bean.id}', '${rate.id}')" class="min-h-[44px] px-1 text-[11px] text-[#654D3F] hover:underline font-semibold inline-flex items-center gap-1 cursor-pointer">
                             <span>套用</span>
                             <svg class="w-2.5 h-2.5 fill-current" viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
                           </button>
@@ -9538,7 +10302,7 @@
       if (commentInput) commentInput.value = '';
       currentLogTags = [];
       document.querySelectorAll('#flavor-tag-picker button').forEach(b => {
-        b.className = 'log-tag-btn min-h-[36px] px-2.5 py-1 rounded-lg bg-white border border-[#E6E0D8] text-xs text-[#5C4A3E] inline-flex items-center gap-1.5 transition cursor-pointer';
+        b.className = 'log-tag-btn min-h-[44px] px-2.5 py-1 rounded-lg bg-white border border-[#E6E0D8] text-xs text-[#5C4A3E] inline-flex items-center gap-1.5 transition cursor-pointer';
       });
       setLogRating(4.5);
 
@@ -9565,7 +10329,7 @@
         btnElem.dataset.confirming = 'true';
         btnElem._origHtml = btnElem.innerHTML;
         btnElem._origClass = btnElem.className;
-        btnElem.className = 'min-h-[34px] px-2.5 py-0.5 rounded-full bg-red-600 text-white text-[11px] font-bold shadow-sm hover:bg-red-700 transition flex items-center gap-1 cursor-pointer';
+        btnElem.className = 'min-h-[44px] px-2.5 py-0.5 rounded-full bg-red-600 text-white text-[11px] font-bold shadow-sm hover:bg-red-700 transition flex items-center gap-1 cursor-pointer';
         btnElem.innerHTML = '<span>確認刪除？</span>';
         btnElem._resetTimer = setTimeout(() => {
           btnElem.dataset.confirming = 'false';
@@ -9864,9 +10628,7 @@
         renderMoodMatchCard(match);
         flipEl.classList.add('is-flipped');
       }
-      if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
-        try { navigator.vibrate(24); } catch (e) {}
-      }
+      haptic('medium');
     }
 
     function selectMoodPreset(moodKey) {
@@ -9881,7 +10643,7 @@
     }
 
     function rollMoodMatch() {
-      playRatchetClick(true);
+      playRatchetClick(true, false);
       const prevSig = currentMoodMatch ? currentMoodMatch.signature : '';
       currentMoodMatch = pickMoodBrew(currentMoodKey, prevSig);
       flipRevealMoodMatch(currentMoodMatch);
@@ -10235,8 +10997,8 @@
       document.querySelectorAll('button[data-cup-size]').forEach(btn => {
         const isActive = parseInt(btn.dataset.cupSize, 10) === cupScalerSizeMl;
         btn.className = isActive
-          ? 'px-2.5 py-1 rounded-md border border-[#654D3F] bg-[#654D3F] text-white font-mono-num font-bold transition cursor-pointer'
-          : 'px-2.5 py-1 rounded-md border border-[#E6E0D8] bg-[#FAF9F7] text-[#5C4A3E] font-mono-num transition cursor-pointer';
+          ? 'min-h-[44px] px-2.5 py-1 rounded-md border border-[#654D3F] bg-[#654D3F] text-white font-mono-num font-bold transition cursor-pointer'
+          : 'min-h-[44px] px-2.5 py-1 rounded-md border border-[#E6E0D8] bg-[#FAF9F7] text-[#5C4A3E] font-mono-num transition cursor-pointer';
         if (typeof btn.setAttribute === 'function') btn.setAttribute('aria-pressed', String(isActive));
       });
 
@@ -10248,8 +11010,8 @@
       document.querySelectorAll('button[data-cup-count]').forEach(btn => {
         const isActive = activeCupPresetCount === parseInt(btn.dataset.cupCount, 10);
         btn.className = isActive
-          ? 'cup-preset-btn py-2 px-1 rounded-xl border-2 border-[#654D3F] bg-[#FAF4EE] flex flex-col items-center gap-1 transition shadow-sm cursor-pointer'
-          : 'cup-preset-btn py-2 px-1 rounded-xl border border-[#E6E0D8] bg-[#FAF8F5] hover:border-[#CFC2B7] flex flex-col items-center gap-1 transition cursor-pointer';
+          ? 'cup-preset-btn min-h-[48px] py-2 px-1 rounded-xl border-2 border-[#654D3F] bg-[#FAF4EE] flex flex-col items-center gap-1 transition shadow-sm cursor-pointer'
+          : 'cup-preset-btn min-h-[48px] py-2 px-1 rounded-xl border border-[#E6E0D8] bg-[#FAF8F5] hover:border-[#CFC2B7] flex flex-col items-center gap-1 transition cursor-pointer';
         if (typeof btn.setAttribute === 'function') btn.setAttribute('aria-pressed', String(isActive));
       });
 
@@ -10633,9 +11395,7 @@
       const nextIdx = Math.round(roastHoldProgress);
       const nextKey = ROAST_STAGE_ORDER[nextIdx];
       if (nextKey && nextKey !== state.roast) {
-        if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
-          try { navigator.vibrate(16); } catch (e) {}
-        }
+        haptic('micro');
         selectRoast(nextKey);
       }
       renderRoastStageAtProgress(roastHoldProgress);
@@ -10656,9 +11416,7 @@
           msgEl.textContent = '已達深焙，按「↺ 重新烘」可從淺焙再烘';
           msgEl.className = 'roast-msg is-over';
         }
-        if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
-          try { navigator.vibrate([50, 35, 50]); } catch (err) {}
-        }
+        haptic('medium');
         return;
       }
       isHoldRoasting = true;
@@ -10699,9 +11457,7 @@
         if (isOver) {
           msgEl.textContent = '再烘就過頭了，已停在深焙';
           msgEl.className = 'roast-msg is-over';
-          if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
-            try { navigator.vibrate([60, 40, 60]); } catch (err) {}
-          }
+          haptic('medium');
         } else if (wasRoasting) {
           const rName = (ROAST_CONFIGS[snapKey] && ROAST_CONFIGS[snapKey].name) || '中焙';
           msgEl.textContent = `停在${rName}，剛剛好`;
@@ -11200,9 +11956,7 @@
           }
           syncMethodCarouselUI(spec.key, true);
           renderAllMethodCutawayFrames(performance.now());
-          if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
-            try { navigator.vibrate(10); } catch (e) {}
-          }
+          haptic('micro');
         });
         car.appendChild(card);
 
@@ -11239,9 +11993,7 @@
           if (bestKey && bestKey !== state.method) {
             methodCutawayStart[bestKey] = performance.now();
             selectMethod(bestKey);
-            if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
-              try { navigator.vibrate(8); } catch (e) {}
-            }
+            haptic('micro');
           }
         }, 90);
       });
@@ -11258,12 +12010,25 @@
     }
 
     // ========================================================
-    // v2.13.2：參數自動保存 / 還原（localStorage）與真 PWA 支援
+    // v2.13.3：參數自動保存 / 還原（localStorage）與真 PWA 支援
     // ========================================================
-    const APP_VERSION = '2.13.2';
+    const APP_VERSION = '2.13.3';
     const STORAGE_KEY_SAVED_PARAMS = 'brewcraft_saved_params_v1';
+    const STORAGE_KEY_AUTO_SAVE_PARAMS = 'brewcraft_auto_save_params_v1';
     let isHydratingSavedParams = false;
     let autoSaveParamsTimer = null;
+
+    function loadAutoSaveParamsPreference() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_AUTO_SAVE_PARAMS);
+        if (raw === null) return true;
+        return raw !== '0' && raw !== 'false';
+      } catch (_) {
+        return true;
+      }
+    }
+
+    let autoSaveParamsEnabled = loadAutoSaveParamsPreference();
 
     function buildSavedParamsPayload() {
       return {
@@ -11297,14 +12062,14 @@
     }
 
     function saveParamsToStorage() {
-      if (isHydratingSavedParams) return;
+      if (isHydratingSavedParams || !autoSaveParamsEnabled) return;
       try {
         localStorage.setItem(STORAGE_KEY_SAVED_PARAMS, JSON.stringify(buildSavedParamsPayload()));
       } catch (e) {}
     }
 
     function scheduleAutoSaveParams() {
-      if (isHydratingSavedParams) return;
+      if (isHydratingSavedParams || !autoSaveParamsEnabled) return;
       clearTimeout(autoSaveParamsTimer);
       autoSaveParamsTimer = setTimeout(() => {
         autoSaveParamsTimer = null;
@@ -11318,6 +12083,148 @@
         autoSaveParamsTimer = null;
       }
       saveParamsToStorage();
+    }
+
+    function syncSettingsModalUI() {
+      if (typeof syncAudioUI === 'function') syncAudioUI();
+      if (typeof syncHapticsUI === 'function') syncHapticsUI();
+      const autoSaveToggle = document.getElementById('settings-autosave-toggle');
+      if (autoSaveToggle) {
+        autoSaveToggle.setAttribute('aria-checked', autoSaveParamsEnabled ? 'true' : 'false');
+      }
+      const verEl = document.getElementById('settings-app-version');
+      if (verEl) verEl.textContent = `v${APP_VERSION}`;
+    }
+
+    function openSettingsModal() {
+      syncSettingsModalUI();
+      const modal = document.getElementById('settings-modal');
+      if (!modal) return;
+      if (typeof modal.removeAttribute === 'function') modal.removeAttribute('data-closing');
+      if (typeof modal.showModal === 'function') {
+        if (!modal.open) modal.showModal();
+      } else {
+        modal.classList.remove('hidden');
+      }
+    }
+
+    function closeSettingsModal() {
+      closeTopLayerDialog(document.getElementById('settings-modal'));
+    }
+
+    function toggleAutoSaveParams() {
+      autoSaveParamsEnabled = !autoSaveParamsEnabled;
+      try {
+        localStorage.setItem(STORAGE_KEY_AUTO_SAVE_PARAMS, autoSaveParamsEnabled ? '1' : '0');
+      } catch (_) {}
+      if (!autoSaveParamsEnabled && autoSaveParamsTimer) {
+        clearTimeout(autoSaveParamsTimer);
+        autoSaveParamsTimer = null;
+      } else if (autoSaveParamsEnabled) {
+        saveParamsToStorage();
+      }
+      syncSettingsModalUI();
+    }
+
+    function resetParamsToDefault() {
+      state.method = 'four_six';
+      state.dripper = 'conical';
+      state.brewMode = 'hot';
+      state.currentIceWeight = 0;
+      state.roast = 'medium';
+      state.dose = 15.0;
+      state.flavor = 'balance';
+      state.fourSixBackPours = 3;
+      state.tempAdjust = 0;
+      state.ratioAdjust = 0;
+      state.customGrind = null;
+      state.customTotalTimeSec = null;
+      state.paramSourceTag = null;
+      state.selectedBeanId = null;
+      state.isCustomSteps = false;
+      state.isEditingSteps = false;
+      state.customStepsData = null;
+
+      syncRestoredParamsToDOM();
+      if (typeof syncDoseRulerUI === 'function') syncDoseRulerUI(state.dose);
+      if (typeof ROAST_STAGE_ORDER !== 'undefined') {
+        const defaultRoastIdx = ROAST_STAGE_ORDER.indexOf(state.roast);
+        if (defaultRoastIdx >= 0) {
+          roastHoldProgress = defaultRoastIdx;
+          if (typeof renderRoastStageAtProgress === 'function') {
+            renderRoastStageAtProgress(defaultRoastIdx);
+          }
+        }
+      }
+      const roastMsgEl = document.getElementById('roast-msg');
+      if (roastMsgEl) {
+        roastMsgEl.textContent = '';
+        roastMsgEl.className = 'roast-msg';
+      }
+      if (typeof syncMethodCarouselUI === 'function') syncMethodCarouselUI(state.method, true);
+      if (typeof syncMethodCarouselDripper === 'function') syncMethodCarouselDripper(state.dripper);
+      updateDripperUI();
+      updateBrewModeUI();
+      calculateAndRender();
+      updateLivingRoastAura();
+      updateMorphingDripperVisuals();
+      updateCupScalerUI();
+      syncL1HeroView();
+      syncBottomActionBar();
+      if (typeof renderDialInBeanSelector === 'function') renderDialInBeanSelector();
+      if (typeof renderBeanDialInTimeline === 'function') renderBeanDialInTimeline();
+      if (typeof syncPostBrewFeedbackDefaults === 'function') syncPostBrewFeedbackDefaults();
+      flushAutoSaveParams();
+    }
+
+    function confirmResetDefaultParams() {
+      showBrewConfirm({
+        title: '還原預設參數？',
+        message: '將會把手法、烘焙度、粉量、濾杯、微調與自訂分段還原為預設值（評分庫豆單不受影響）。',
+        confirmText: '確定還原',
+        cancelText: '取消',
+        danger: true
+      }).then((confirmed) => {
+        if (!confirmed) return;
+        resetParamsToDefault();
+        showBrewNotice('已還原預設參數', { type: 'success' });
+      });
+    }
+
+    async function checkPwaUpdateFromSettings() {
+      const btn = document.getElementById('settings-check-update-btn');
+      if (btn) btn.disabled = true;
+      try {
+        if (typeof navigator === 'undefined' || !('serviceWorker' in navigator) || window.location.protocol === 'file:') {
+          showBrewNotice('目前環境無法檢查更新', { id: 'pwa-check-update', type: 'warning' });
+          return;
+        }
+        if (navigator.onLine === false) {
+          showBrewNotice('目前已離線，無法檢查更新', { id: 'pwa-check-update', type: 'warning' });
+          return;
+        }
+        let reg = pwaSwRegistration;
+        if (!reg && typeof navigator.serviceWorker.getRegistration === 'function') {
+          reg = await navigator.serviceWorker.getRegistration();
+          if (reg) pwaSwRegistration = reg;
+        }
+        if (!reg || typeof reg.update !== 'function') {
+          showBrewNotice('無法檢查更新（尚未註冊離線服務）', { id: 'pwa-check-update', type: 'warning' });
+          return;
+        }
+        await reg.update();
+        if (reg.waiting) {
+          promptPwaUpdateNotice(reg.waiting);
+        } else if (reg.installing) {
+          showBrewNotice('發現更新，正在下載新版本…', { id: 'pwa-check-update', type: 'info' });
+        } else {
+          showBrewNotice(`目前已是最新版本 (v${APP_VERSION})`, { id: 'pwa-check-update', type: 'success' });
+        }
+      } catch (_) {
+        showBrewNotice('無法檢查更新，請稍後再試', { id: 'pwa-check-update', type: 'error' });
+      } finally {
+        if (btn) btn.disabled = false;
+      }
     }
 
     function restoreSavedParamsFromStorage() {
@@ -11528,6 +12435,8 @@
       initDoseRulerScrubber();
       initHoldToRoast();
       initMethodCutawayCarousel();
+      syncHapticsUI();
+      syncSettingsModalUI();
       updateDripperUI();
       updateBrewModeUI();
       calculateAndRender();
@@ -11635,10 +12544,10 @@
               </div>
               <div class="flex items-center gap-1.5 flex-shrink-0">
                 <button type="button" onclick="nudgeHonestRangeParam('${p.id}', -1)" aria-label="調低${p.name}"
-                        class="w-7 h-7 rounded-[8px] bg-[var(--surface)] border border-[var(--line)] text-[var(--ink)] text-[13px] font-bold leading-none cursor-pointer">-</button>
+                        class="honest-nudge-btn w-7 h-7 rounded-[8px] bg-[var(--surface)] border border-[var(--line)] text-[var(--ink)] text-[13px] font-bold leading-none cursor-pointer">-</button>
                 <span class="font-mono-num font-bold text-[13px] text-[var(--ink)] min-w-[44px] text-right">${p.fmt(p.val)}</span>
                 <button type="button" onclick="nudgeHonestRangeParam('${p.id}', 1)" aria-label="調高${p.name}"
-                        class="w-7 h-7 rounded-[8px] bg-[var(--surface)] border border-[var(--line)] text-[var(--ink)] text-[13px] font-bold leading-none cursor-pointer">+</button>
+                        class="honest-nudge-btn w-7 h-7 rounded-[8px] bg-[var(--surface)] border border-[var(--line)] text-[var(--ink)] text-[13px] font-bold leading-none cursor-pointer">+</button>
               </div>
             </div>
             <div class="honest-range-track" data-range-id="${p.id}" data-min="${p.min}" data-max="${p.max}" data-step="${p.step}">
@@ -11654,34 +12563,47 @@
         `;
       }).join('');
 
-      // 綁定指標拖曳與點擊跳轉
+      // 綁定指標拖曳與點擊跳轉（研磨滑輪拖曳中顯示上方跟隨數值泡泡）
+      const grindBubble = document.getElementById('grind-drag-bubble');
+      const rangeWrap = host.parentElement;
       host.querySelectorAll('.honest-range-track').forEach(track => {
         const rangeId = track.dataset.rangeId;
         const min = parseFloat(track.dataset.min);
         const max = parseFloat(track.dataset.max);
         const step = parseFloat(track.dataset.step);
 
-        const applyFromClientX = (clientX) => {
-          if (document.body && document.body.classList.contains('timer-params-locked')) return;
-          const rect = track.getBoundingClientRect();
-          if (rect.width <= 0) return;
-          const ratio = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
-          let raw = min + ratio * (max - min);
-          raw = Math.round(raw / step) * step;
-          raw = Math.max(min, Math.min(max, Math.round(raw * 10) / 10));
-          setHonestRangeParam(rangeId, raw);
-        };
-
         track.addEventListener('pointerdown', (e) => {
           if (document.body && document.body.classList.contains('timer-params-locked')) return;
           const dragRect = track.getBoundingClientRect();
           if (dragRect.width <= 0) return;
+          const wrapRect = rangeWrap ? rangeWrap.getBoundingClientRect() : dragRect;
+          const bubbleTopPx = Math.round(dragRect.top - wrapRect.top - 10);
+          let lastSnapped = null;
+
+          const updateGrindBubble = (clientX, rawVal) => {
+            if (rangeId !== 'grind' || !grindBubble) return;
+            const idx = Math.max(0, Math.min(GRIND_LADDER.length - 1, Math.round(rawVal)));
+            const gName = GRIND_LADDER[idx] || '';
+            const band = (GRIND_REFERENCE_BANDS[gName] || '').replace(/^約\s*/, '');
+            grindBubble.textContent = band ? `${gName} · ${band}` : gName;
+            const padX = Math.min(72, wrapRect.width * 0.25);
+            const clampedX = Math.max(padX, Math.min(wrapRect.width - padX, clientX - wrapRect.left));
+            grindBubble.style.top = `${bubbleTopPx}px`;
+            grindBubble.style.left = `${clampedX}px`;
+            grindBubble.classList.add('is-visible');
+          };
+
           const applyDragClientX = (clientX) => {
             if (document.body && document.body.classList.contains('timer-params-locked')) return;
             const ratio = Math.max(0, Math.min(1, (clientX - dragRect.left) / dragRect.width));
             let raw = min + ratio * (max - min);
             raw = Math.round(raw / step) * step;
             raw = Math.max(min, Math.min(max, Math.round(raw * 10) / 10));
+            updateGrindBubble(clientX, raw);
+            if (lastSnapped !== null && raw !== lastSnapped) {
+              haptic('micro');
+            }
+            lastSnapped = raw;
             setHonestRangeParam(rangeId, raw);
           };
           applyDragClientX(e.clientX);
@@ -11690,6 +12612,9 @@
             window.removeEventListener('pointermove', onMove);
             window.removeEventListener('pointerup', onUp);
             window.removeEventListener('pointercancel', onUp);
+            if (rangeId === 'grind' && grindBubble) {
+              grindBubble.classList.remove('is-visible');
+            }
           };
           window.addEventListener('pointermove', onMove);
           window.addEventListener('pointerup', onUp);
@@ -12156,7 +13081,7 @@
             <div class="flex items-center gap-2 flex-shrink-0">
               <span class="font-mono-num font-bold text-amber-700">★${Number(r.rating || 4).toFixed(1)}</span>
               <button type="button" onclick="applyMethodRatingParams('${escapeHtml(bean.id)}', '${escapeHtml(r.id)}')"
-                      class="px-2.5 py-1 rounded-[8px] bg-[var(--bg)] hover:bg-[#EFE6DB] border border-[var(--line)] text-[11px] font-semibold text-[var(--ink)] cursor-pointer">
+                      class="min-w-[44px] min-h-[44px] px-2.5 py-1 rounded-[8px] bg-[var(--bg)] hover:bg-[#EFE6DB] border border-[var(--line)] text-[11px] font-semibold text-[var(--ink)] cursor-pointer">
                 套用
               </button>
             </div>
