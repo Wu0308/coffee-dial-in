@@ -2,10 +2,12 @@
   "name": "BrewCraft 手沖參數調配器",
   "short_name": "BrewCraft",
   "description": "專業精品手沖咖啡參數調配系統、注水流速指引與萃取筆記庫",
+  "id": "./",
   "start_url": "./",
+  "scope": "./",
   "display": "standalone",
-  "background_color": "#17110E",
-  "theme_color": "#241B16",
+  "background_color": "#FAF6F0",
+  "theme_color": "#FAF6F0",
   "orientation": "portrait-primary",
   "icons": [
     {
