@@ -578,6 +578,179 @@ results.push(
   })
 );
 
+// ---------------------------------------------------------------------------
+// 7. Inspire flip card back face keeps rotateY(180deg) & auto-height equal faces
+// ---------------------------------------------------------------------------
+results.push(
+  runSuite('7. Inspire flip card pop runs on inner wrapper (back face keeps rotateY(180deg) & equal height)', () => {
+    const html = fs.readFileSync(path.join(REPO_ROOT, 'index.html'), 'utf8');
+    assert.match(
+      html,
+      /\.inspire-face-back\s*\{[^}]*transform:\s*rotateY\(180deg\)/,
+      '.inspire-face-back must keep transform: rotateY(180deg)'
+    );
+    assert.match(
+      html,
+      /\.inspire-flip-card\s*\{[^}]*display:\s*grid;/,
+      '.inspire-flip-card must use CSS grid so both faces share equal auto-expanding height'
+    );
+    assert.match(
+      html,
+      /\.inspire-face\s*\{[^}]*grid-area:\s*1\s*\/\s*1;/,
+      '.inspire-face must use grid-area: 1 / 1 instead of position: absolute clipping'
+    );
+    assert.match(
+      html,
+      /\.mood-result-inner\s*\{[^}]*display:\s*flex;/,
+      '.mood-result-inner must exist as flex wrapper for anim-mood-pop'
+    );
+
+    const clock = createVirtualClock(1000);
+    const app = loadBrewCraftApp({ clock, reducedMotion: false });
+    try {
+      const { ctx, document } = app;
+      const flipEl = document.getElementById('inspire-flip-card');
+      const backEl = document.getElementById('mood-result-card');
+      assert.ok(flipEl && backEl, 'flip card & back face must exist');
+
+      // 1) Open modal: front face visible, back face pre-rendered without anim-mood-pop on back face itself
+      vm.runInContext('openMoodMatcherModal()', ctx);
+      assert.equal(flipEl.classList.contains('is-flipped'), false);
+      assert.equal(backEl.classList.contains('anim-mood-pop'), false, '#mood-result-card must never carry anim-mood-pop');
+      assert.match(backEl.innerHTML, /class="mood-result-inner anim-mood-pop"/, 'pop animation must be on inner wrapper');
+
+      // 2) First draw
+      vm.runInContext('rollMoodMatch()', ctx);
+      assert.equal(flipEl.classList.contains('is-flipped'), true, 'first draw must flip to back face');
+      assert.equal(backEl.classList.contains('anim-mood-pop'), false, 'back face must not have anim-mood-pop after first draw');
+      assert.match(backEl.innerHTML, /id="mood-result-note"/);
+
+      // 3) Re-draw (wasFlipped path)
+      vm.runInContext('rollMoodMatch()', ctx);
+      assert.equal(flipEl.classList.contains('is-flipped'), false, 're-draw starts by flipping back to front');
+      clock.advance(320);
+      assert.equal(flipEl.classList.contains('is-flipped'), true, 're-draw flips back to reveal new card');
+      assert.equal(backEl.classList.contains('anim-mood-pop'), false, 'back face must not have anim-mood-pop after re-draw');
+      assert.match(backEl.innerHTML, /class="mood-result-inner anim-mood-pop"/);
+
+      // 4) Select mood preset
+      vm.runInContext("selectMoodPreset('afternoon_iced')", ctx);
+      clock.advance(320);
+      assert.equal(flipEl.classList.contains('is-flipped'), true, 'selecting mood must reveal card');
+      assert.equal(backEl.classList.contains('anim-mood-pop'), false);
+      assert.match(backEl.innerHTML, /冰手沖/);
+
+      // 5) Reduced-motion path
+      app.setReducedMotion(true);
+      vm.runInContext('rollMoodMatch()', ctx);
+      assert.equal(flipEl.classList.contains('is-flipped'), true, 'reduced-motion draw must reveal immediately');
+      assert.equal(backEl.classList.contains('anim-mood-pop'), false);
+      app.setReducedMotion(false);
+
+      // 6) Close & reopen modal then draw
+      vm.runInContext('closeMoodMatcherModal(); openMoodMatcherModal();', ctx);
+      assert.equal(flipEl.classList.contains('is-flipped'), false, 'reopen resets to front face');
+      vm.runInContext('rollMoodMatch()', ctx);
+      assert.equal(flipEl.classList.contains('is-flipped'), true, 'draw after reopen flips cleanly');
+      assert.equal(backEl.classList.contains('anim-mood-pop'), false);
+
+      assert.equal(app.errors.length, 0, `unexpected app errors: ${app.errors.join('; ')}`);
+    } finally {
+      app.destroy();
+    }
+  })
+);
+
+// ---------------------------------------------------------------------------
+// 8. Honest range bars fixed header columns, stable +/- buttons & 360px fit
+// ---------------------------------------------------------------------------
+results.push(
+  runSuite('8. Honest range bars use fixed value column, keep custom tag intact & preserve grind um band', () => {
+    const html = fs.readFileSync(path.join(REPO_ROOT, 'index.html'), 'utf8');
+
+    assert.match(
+      html,
+      /\.honest-range-header\s*\{[^}]*display:\s*grid;[^}]*grid-template-columns:\s*minmax\(0,\s*1fr\)\s+auto;/,
+      '.honest-range-header must use fixed 2-column grid'
+    );
+    const ctrlMatch = html.match(/\.honest-range-controls\s*\{[^}]*grid-template-columns:\s*(\d+)px\s+(\d+)px\s+(\d+)px;/);
+    assert.ok(ctrlMatch, '.honest-range-controls must define explicit fixed 3-track grid (btn, value, btn)');
+    const [, leftBtnW, valW, rightBtnW] = ctrlMatch.map(Number);
+    assert.equal(leftBtnW, 28, 'minus button track must be fixed 28px');
+    assert.equal(rightBtnW, 28, 'plus button track must be fixed 28px');
+    assert.ok(valW >= 68 && valW <= 84, `fixed value width (${valW}px) must fit 4 CJK chars & 360px budget`);
+
+    // 360px viewport budget: 266px inner host - controls (leftBtnW + valW + rightBtnW + 12px gaps) - 8px header gap >= 90px for label + 自訂
+    const controlsTotalW = leftBtnW + valW + rightBtnW + 12;
+    const labelAvailableAt360 = 266 - controlsTotalW - 8;
+    assert.ok(
+      labelAvailableAt360 >= 90,
+      `360px label budget (${labelAvailableAt360}px) must comfortably fit name + 自訂 tag without squeeze`
+    );
+    assert.match(
+      html,
+      /\.honest-range-value\s*\{[^}]*width:\s*76px;[^}]*white-space:\s*nowrap;/,
+      '.honest-range-value must have fixed width & nowrap'
+    );
+    assert.match(
+      html,
+      /\.honest-custom-tag\s*\{[^}]*flex-shrink:\s*0;[^}]*white-space:\s*nowrap;/,
+      '.honest-custom-tag must not shrink or wrap'
+    );
+
+    const app = loadBrewCraftApp();
+    try {
+      const { ctx, document } = app;
+      const host = document.getElementById('honest-range-bars-host');
+      assert.ok(host, '#honest-range-bars-host must exist');
+
+      // Exercise extreme values across all 4 rows with custom tags active
+      vm.runInContext(`(() => {
+        selectMethod('four_six');
+        state.tempAdjust = 10;       // drives temp to upper bound (100°C)
+        state.ratioAdjust = 0.5;     // 1:15.5
+        state.customGrind = '中粗研磨';
+        state.customTotalTimeSec = 245;
+        calculateAndRender();
+      })()`, ctx);
+
+      const rendered = host.innerHTML;
+      assert.equal(rendered.includes('min-w-[44px]'), false, 'must not use variable-width min-w-[44px] on range values');
+
+      const headerMatches = rendered.match(/class="honest-range-header"/g) || [];
+      const controlMatches = rendered.match(/class="honest-range-controls"/g) || [];
+      const customTags = rendered.match(/class="honest-custom-tag">自訂<\/span>/g) || [];
+      assert.equal(headerMatches.length, 4, 'all 4 rows must use .honest-range-header');
+      assert.equal(controlMatches.length, 4, 'all 4 rows must use .honest-range-controls');
+      assert.equal(customTags.length, 4, 'all 4 customized rows must render intact 自訂 tag');
+
+      // Extract all 4 header values
+      const values = [...rendered.matchAll(/class="honest-range-value[^"]*">([^<]+)<\/span>/g)].map((m) => m[1]);
+      assert.equal(values.length, 4, 'must render 4 fixed-width .honest-range-value slots');
+      for (const v of values) {
+        assert.equal(v.includes('µm'), false, `header value "${v}" must not contain long µm band`);
+      }
+      assert.equal(values[2], '中粗研磨', 'grind header value should show concise grind name only');
+      assert.match(rendered, /約 750–1000µm/, 'grind µm reference band must still be displayed in the source line');
+
+      // Sweep every GRIND_LADDER level and verify concise header value + µm band preserved in source line
+      const ladder = vm.runInContext('GRIND_LADDER', ctx);
+      const bands = vm.runInContext('GRIND_REFERENCE_BANDS', ctx);
+      for (const g of ladder) {
+        vm.runInContext(`state.customGrind = ${JSON.stringify(g)}; calculateAndRender();`, ctx);
+        const curHtml = host.innerHTML;
+        const curVals = [...curHtml.matchAll(/class="honest-range-value[^"]*">([^<]+)<\/span>/g)].map((m) => m[1]);
+        assert.equal(curVals[2], g, `grind header value should equal "${g}"`);
+        assert.ok(curHtml.includes(bands[g]), `grind source line must preserve band "${bands[g]}" for "${g}"`);
+      }
+
+      assert.equal(app.errors.length, 0, `unexpected app errors: ${app.errors.join('; ')}`);
+    } finally {
+      app.destroy();
+    }
+  })
+);
+
 const failed = results.filter((ok) => !ok).length;
 console.log('');
 if (failed > 0) {

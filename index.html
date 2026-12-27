@@ -2158,7 +2158,8 @@
     }
     .inspire-flip-card {
       position: relative;
-      min-height: 210px;
+      display: grid;
+      min-height: 230px;
       transform-style: preserve-3d;
       transition: transform 0.68s cubic-bezier(0.2, 0.82, 0.28, 1.15);
       cursor: pointer;
@@ -2167,8 +2168,8 @@
       transform: rotateY(180deg);
     }
     .inspire-face {
-      position: absolute;
-      inset: 0;
+      grid-area: 1 / 1;
+      min-width: 0;
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
       border-radius: 18px;
@@ -2192,6 +2193,12 @@
       transform: rotateY(180deg);
       display: flex;
       box-shadow: 0 8px 20px rgba(43, 29, 20, 0.12);
+    }
+    .mood-result-inner {
+      display: flex;
+      flex: 1;
+      width: 100%;
+      min-width: 0;
     }
     @keyframes heroWaterPop {
       0% { transform: scale(1); }
@@ -2222,6 +2229,33 @@
     .honest-range-item:last-child {
       border-bottom: 0;
       padding-bottom: 2px;
+    }
+    .honest-range-header {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 8px;
+    }
+    .honest-range-label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+      white-space: nowrap;
+    }
+    .honest-range-controls {
+      display: grid;
+      grid-template-columns: 28px 76px 28px;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .honest-range-value {
+      width: 76px;
+      text-align: center;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+      overflow: hidden;
     }
     .honest-range-track {
       position: relative;
@@ -2288,6 +2322,8 @@
     .honest-custom-tag {
       display: inline-flex;
       align-items: center;
+      flex-shrink: 0;
+      white-space: nowrap;
       padding: 1px 7px;
       border-radius: 999px;
       font-size: 11px;
@@ -11950,49 +11986,49 @@
       const swatch = getBeanFlavorSwatch(match.bean);
 
       card.classList.remove('anim-mood-pop');
-      void card.offsetWidth;
-      card.classList.add('anim-mood-pop');
 
       card.innerHTML = `
-        <div class="w-2.5 flex-shrink-0" style="background-color: ${stripeColor}"></div>
-        <div class="flex-1 p-4 space-y-2.5 min-w-0">
-          <div class="flex items-start justify-between gap-2">
-            <div class="min-w-0">
-              <h3 class="text-base font-bold text-[var(--ink)] truncate">${escapeHtml(match.bean.name)}</h3>
+        <div class="mood-result-inner anim-mood-pop">
+          <div class="w-2.5 flex-shrink-0" style="background-color: ${stripeColor}"></div>
+          <div class="flex-1 p-4 space-y-2.5 min-w-0">
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0">
+                <h3 class="text-base font-bold text-[var(--ink)] truncate">${escapeHtml(match.bean.name)}</h3>
+              </div>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold flex-shrink-0 ${match.brewMode === 'iced' ? 'bg-sky-50 text-sky-800 border border-sky-200' : 'bg-amber-100 text-amber-900'}">
+                ${modeName}
+              </span>
             </div>
-            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold flex-shrink-0 ${match.brewMode === 'iced' ? 'bg-sky-50 text-sky-800 border border-sky-200' : 'bg-amber-100 text-amber-900'}">
-              ${modeName}
-            </span>
+
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="px-2 py-0.5 rounded-full border border-[#CFC2B7] bg-white text-[10px] font-medium text-[var(--ink-soft)]">${escapeHtml(match.bean.country || '精選產區')}</span>
+              <span class="px-2 py-0.5 rounded-full border border-[#CFC2B7] bg-white text-[10px] font-medium text-[var(--ink-soft)]">${escapeHtml(match.bean.process || '水洗')}</span>
+              <span class="px-2 py-0.5 rounded-full border border-[#CFC2B7] bg-white text-[10px] font-medium text-[var(--ink-soft)]">${escapeHtml(roastName)}</span>
+            </div>
+
+            ${swatch.colors.length > 0 ? `
+              <div class="flavor-swatch-strip" style="background: ${swatch.gradient};" title="${escapeHtml(swatch.labels.join(' · '))}"></div>
+            ` : ''}
+
+            <div class="grid grid-cols-3 gap-1.5 pt-0.5 text-center">
+              <div class="px-2 py-1.5 rounded-xl bg-[var(--bg)] border border-[var(--line)]">
+                <div class="text-[10px] text-[#75665C]">手法</div>
+                <div class="text-xs font-bold text-[var(--ink)] truncate">${escapeHtml(methodName)}</div>
+              </div>
+              <div class="px-2 py-1.5 rounded-xl bg-[var(--bg)] border border-[var(--line)]">
+                <div class="text-[10px] text-[#75665C]">濾杯</div>
+                <div class="text-xs font-bold text-[var(--ink)] truncate">${escapeHtml(dripperName)}</div>
+              </div>
+              <div class="px-2 py-1.5 rounded-xl bg-[var(--bg)] border border-[var(--line)]">
+                <div class="text-[10px] text-[#75665C]">粉量 / 水溫</div>
+                <div class="text-xs font-bold text-[var(--ink)] font-mono-num">${match.dose}g · ${match.estTemp}°C</div>
+              </div>
+            </div>
+
+            <p id="mood-result-note" class="text-xs text-[var(--accent-deep)] leading-relaxed text-pretty border-t border-[var(--line)] pt-2">
+              ${escapeHtml(match.note)}
+            </p>
           </div>
-
-          <div class="flex flex-wrap items-center gap-1.5">
-            <span class="px-2 py-0.5 rounded-full border border-[#CFC2B7] bg-white text-[10px] font-medium text-[var(--ink-soft)]">${escapeHtml(match.bean.country || '精選產區')}</span>
-            <span class="px-2 py-0.5 rounded-full border border-[#CFC2B7] bg-white text-[10px] font-medium text-[var(--ink-soft)]">${escapeHtml(match.bean.process || '水洗')}</span>
-            <span class="px-2 py-0.5 rounded-full border border-[#CFC2B7] bg-white text-[10px] font-medium text-[var(--ink-soft)]">${escapeHtml(roastName)}</span>
-          </div>
-
-          ${swatch.colors.length > 0 ? `
-            <div class="flavor-swatch-strip" style="background: ${swatch.gradient};" title="${escapeHtml(swatch.labels.join(' · '))}"></div>
-          ` : ''}
-
-          <div class="grid grid-cols-3 gap-1.5 pt-0.5 text-center">
-            <div class="px-2 py-1.5 rounded-xl bg-[var(--bg)] border border-[var(--line)]">
-              <div class="text-[10px] text-[#75665C]">手法</div>
-              <div class="text-xs font-bold text-[var(--ink)] truncate">${escapeHtml(methodName)}</div>
-            </div>
-            <div class="px-2 py-1.5 rounded-xl bg-[var(--bg)] border border-[var(--line)]">
-              <div class="text-[10px] text-[#75665C]">濾杯</div>
-              <div class="text-xs font-bold text-[var(--ink)] truncate">${escapeHtml(dripperName)}</div>
-            </div>
-            <div class="px-2 py-1.5 rounded-xl bg-[var(--bg)] border border-[var(--line)]">
-              <div class="text-[10px] text-[#75665C]">粉量 / 水溫</div>
-              <div class="text-xs font-bold text-[var(--ink)] font-mono-num">${match.dose}g · ${match.estTemp}°C</div>
-            </div>
-          </div>
-
-          <p id="mood-result-note" class="text-xs text-[var(--accent-deep)] leading-relaxed text-pretty border-t border-[var(--line)] pt-2">
-            ${escapeHtml(match.note)}
-          </p>
         </div>
       `;
     }
@@ -14208,6 +14244,7 @@
       if (!host) return;
 
       const grindIdx = Math.max(0, GRIND_LADDER.indexOf(finalGrind));
+      const grindBand = GRIND_REFERENCE_BANDS[GRIND_LADDER[grindIdx]] || '';
       const timeMin = state.method === 'matsuya' ? 210 : 90;
       const timeMax = state.method === 'matsuya' ? 360 : 270;
 
@@ -14250,8 +14287,8 @@
           hi: anchor.grindRangeIdx[1],
           val: grindIdx,
           custom: state.customGrind !== null,
-          src: isIced ? `${anchor.grindSource}（冰沖可依口味略細）` : anchor.grindSource,
-          fmt: idx => `${GRIND_LADDER[idx]} · ${GRIND_REFERENCE_BANDS[GRIND_LADDER[idx]] || ''}`,
+          src: `${grindBand ? `${grindBand} · ` : ''}${isIced ? `${anchor.grindSource}（冰沖可依口味略細）` : anchor.grindSource}`,
+          fmt: idx => GRIND_LADDER[idx],
           rangeFmt: (a, b) => `${GRIND_LADDER[a]}–${GRIND_LADDER[b]}`
         },
         {
@@ -14278,15 +14315,15 @@
         const isOut = p.val < p.lo || p.val > p.hi;
         return `
           <div class="honest-range-item">
-            <div class="flex items-center justify-between gap-2">
-              <div class="flex items-center gap-1.5 min-w-0">
+            <div class="honest-range-header">
+              <div class="honest-range-label">
                 <span class="text-[13px] font-bold text-[var(--ink)]">${p.name}</span>
                 ${p.custom ? '<span class="honest-custom-tag">自訂</span>' : ''}
               </div>
-              <div class="flex items-center gap-1.5 flex-shrink-0">
+              <div class="honest-range-controls">
                 <button type="button" onclick="nudgeHonestRangeParam('${p.id}', -1)" aria-label="調低${p.name}"
                         class="honest-nudge-btn w-7 h-7 rounded-[8px] bg-[var(--surface)] border border-[var(--line)] text-[var(--ink)] text-[13px] font-bold leading-none cursor-pointer">-</button>
-                <span class="font-mono-num font-bold text-[13px] text-[var(--ink)] min-w-[44px] text-right">${p.fmt(p.val)}</span>
+                <span class="honest-range-value font-mono-num font-bold text-[13px] text-[var(--ink)]">${p.fmt(p.val)}</span>
                 <button type="button" onclick="nudgeHonestRangeParam('${p.id}', 1)" aria-label="調高${p.name}"
                         class="honest-nudge-btn w-7 h-7 rounded-[8px] bg-[var(--surface)] border border-[var(--line)] text-[var(--ink)] text-[13px] font-bold leading-none cursor-pointer">+</button>
               </div>
