@@ -2993,6 +2993,10 @@
     .vault-icon-btn:hover {
       background: var(--surface-subtle);
     }
+    /* Ensure Tailwind .hidden utility wins over custom component display rules in <style> */
+    .hidden {
+      display: none !important;
+    }
     .vault-menu-wrap {
       position: relative;
       flex-shrink: 0;
@@ -4777,15 +4781,15 @@
 
             <div class="shelf-filter-row">
               <div id="vault-process-pills" class="shelf-pills-scroll" role="group" aria-label="處理法篩選">
-                <button type="button" data-proc="" onclick="selectVaultProcessFilter('')" class="process-pill active min-h-[44px] px-3 py-1 rounded-full text-xs font-semibold cursor-pointer whitespace-nowrap flex-shrink-0">全部</button>
-                <button type="button" data-proc="水洗" onclick="selectVaultProcessFilter('水洗')" class="process-pill min-h-[44px] px-3 py-1 rounded-full text-xs font-medium cursor-pointer whitespace-nowrap flex-shrink-0">水洗</button>
-                <button type="button" data-proc="日曬" onclick="selectVaultProcessFilter('日曬')" class="process-pill min-h-[44px] px-3 py-1 rounded-full text-xs font-medium cursor-pointer whitespace-nowrap flex-shrink-0">日曬</button>
-                <button type="button" data-proc="蜜處理" onclick="selectVaultProcessFilter('蜜處理')" class="process-pill min-h-[44px] px-3 py-1 rounded-full text-xs font-medium cursor-pointer whitespace-nowrap flex-shrink-0">蜜處理</button>
-                <button type="button" data-proc="厭氧處理" onclick="selectVaultProcessFilter('厭氧處理')" class="process-pill min-h-[44px] px-3 py-1 rounded-full text-xs font-medium cursor-pointer whitespace-nowrap flex-shrink-0">厭氧</button>
-                <button type="button" data-proc="濕刨法" onclick="selectVaultProcessFilter('濕刨法')" class="process-pill min-h-[44px] px-3 py-1 rounded-full text-xs font-medium cursor-pointer whitespace-nowrap flex-shrink-0">濕刨</button>
-                <button type="button" data-proc="其他" onclick="selectVaultProcessFilter('其他')" class="process-pill min-h-[44px] px-3 py-1 rounded-full text-xs font-medium cursor-pointer whitespace-nowrap flex-shrink-0">其他</button>
+                <button type="button" data-proc="" aria-pressed="true" onclick="selectVaultProcessFilter('')" class="process-pill active min-h-[44px] px-3 py-1 rounded-full text-xs font-semibold cursor-pointer whitespace-nowrap flex-shrink-0">全部</button>
+                <button type="button" data-proc="水洗" aria-pressed="false" onclick="selectVaultProcessFilter('水洗')" class="process-pill min-h-[44px] px-3 py-1 rounded-full text-xs font-medium cursor-pointer whitespace-nowrap flex-shrink-0">水洗</button>
+                <button type="button" data-proc="日曬" aria-pressed="false" onclick="selectVaultProcessFilter('日曬')" class="process-pill min-h-[44px] px-3 py-1 rounded-full text-xs font-medium cursor-pointer whitespace-nowrap flex-shrink-0">日曬</button>
+                <button type="button" data-proc="蜜處理" aria-pressed="false" onclick="selectVaultProcessFilter('蜜處理')" class="process-pill min-h-[44px] px-3 py-1 rounded-full text-xs font-medium cursor-pointer whitespace-nowrap flex-shrink-0">蜜處理</button>
+                <button type="button" data-proc="厭氧處理" aria-pressed="false" onclick="selectVaultProcessFilter('厭氧處理')" class="process-pill min-h-[44px] px-3 py-1 rounded-full text-xs font-medium cursor-pointer whitespace-nowrap flex-shrink-0">厭氧</button>
+                <button type="button" data-proc="濕刨法" aria-pressed="false" onclick="selectVaultProcessFilter('濕刨法')" class="process-pill min-h-[44px] px-3 py-1 rounded-full text-xs font-medium cursor-pointer whitespace-nowrap flex-shrink-0">濕刨</button>
+                <button type="button" data-proc="其他" aria-pressed="false" onclick="selectVaultProcessFilter('其他')" class="process-pill min-h-[44px] px-3 py-1 rounded-full text-xs font-medium cursor-pointer whitespace-nowrap flex-shrink-0">其他</button>
               </div>
-              <select id="vault-filter-process" name="vaultFilterProcess" aria-label="篩選處理法" onchange="selectVaultProcessFilter(this.value)" class="hidden">
+              <select id="vault-filter-process" name="vaultFilterProcess" aria-label="篩選處理法" onchange="selectVaultProcessFilter(this.value, { allowToggle: false })" class="hidden">
                 <option value="">全部處理法</option>
                 <option value="水洗">水洗</option>
                 <option value="日曬">日曬</option>
@@ -12548,7 +12552,7 @@
       const creatorCard = document.getElementById('bean-creator-card');
       if (creatorCard && !creatorCard.classList.contains('hidden')) {
         cancelEditBeanProfile();
-        return;
+        return true;
       }
       if (vaultNavStack.length > 1) {
         const leaving = vaultNavStack.pop();
@@ -12556,9 +12560,9 @@
           clearRecordFormDraft();
         }
         renderVaultChromeAndViews();
-      } else {
-        closeRecipeVaultModal();
+        return true;
       }
+      return false;
     }
 
     function handleVaultEscape() {
@@ -12567,12 +12571,10 @@
         closeVaultMoreMenu();
         return;
       }
-      const creatorCard = document.getElementById('bean-creator-card');
-      if (creatorCard && !creatorCard.classList.contains('hidden')) {
-        cancelEditBeanProfile();
+      if (navigateVaultBack()) {
         return;
       }
-      navigateVaultBack();
+      closeRecipeVaultModal();
     }
 
     function closeRecipeVaultModal() {
@@ -12681,11 +12683,19 @@
       }
     }
 
-    function selectVaultProcessFilter(procVal) {
+    let vaultActiveProcessFilter = '';
+
+    function selectVaultProcessFilter(procVal, options = {}) {
+      const requested = procVal || '';
+      const allowToggle = options.allowToggle !== false;
+      const nextVal = (allowToggle && requested && vaultActiveProcessFilter === requested)
+        ? ''
+        : requested;
+      vaultActiveProcessFilter = nextVal;
       const sel = document.getElementById('vault-filter-process');
-      if (sel) sel.value = procVal || '';
+      if (sel) sel.value = nextVal;
       document.querySelectorAll('#vault-process-pills .process-pill').forEach(btn => {
-        const isMatch = (btn.dataset.proc || '') === (procVal || '');
+        const isMatch = (btn.dataset.proc || '') === nextVal;
         btn.classList.toggle('active', isMatch);
         btn.classList.toggle('font-semibold', isMatch);
         btn.classList.toggle('font-medium', !isMatch);
@@ -12876,7 +12886,7 @@
       const sortEl = document.getElementById('vault-sort-select');
       if (searchEl) searchEl.value = '';
       if (sortEl) sortEl.value = 'newest';
-      selectVaultProcessFilter('');
+      selectVaultProcessFilter('', { allowToggle: false });
     }
 
     // ========================================================
@@ -13569,16 +13579,20 @@
       if (!cleanTag) return;
       if (recordFormState.flavorTags.includes(cleanTag)) {
         recordFormState.flavorTags = recordFormState.flavorTags.filter(t => t !== cleanTag);
-        if (btn) {
-          btn.classList.remove('active');
-          btn.setAttribute('aria-pressed', 'false');
-        }
       } else {
         recordFormState.flavorTags.push(cleanTag);
-        if (btn) {
-          btn.classList.add('active');
-          btn.setAttribute('aria-pressed', 'true');
-        }
+      }
+      const isActive = recordFormState.flavorTags.includes(cleanTag);
+      if (btn) {
+        btn.classList.toggle('active', isActive);
+        btn.setAttribute('aria-pressed', String(isActive));
+      } else {
+        document.querySelectorAll('#record-flavor-picker button').forEach(el => {
+          if (cleanTagText(el.dataset.flavorTag) === cleanTag) {
+            el.classList.toggle('active', isActive);
+            el.setAttribute('aria-pressed', String(isActive));
+          }
+        });
       }
     }
 
@@ -13587,16 +13601,20 @@
       if (!cleanTag) return;
       if (recordFormState.mouthfeelTags.includes(cleanTag)) {
         recordFormState.mouthfeelTags = recordFormState.mouthfeelTags.filter(t => t !== cleanTag);
-        if (btn) {
-          btn.classList.remove('active');
-          btn.setAttribute('aria-pressed', 'false');
-        }
       } else {
         recordFormState.mouthfeelTags.push(cleanTag);
-        if (btn) {
-          btn.classList.add('active');
-          btn.setAttribute('aria-pressed', 'true');
-        }
+      }
+      const isActive = recordFormState.mouthfeelTags.includes(cleanTag);
+      if (btn) {
+        btn.classList.toggle('active', isActive);
+        btn.setAttribute('aria-pressed', String(isActive));
+      } else {
+        document.querySelectorAll('#record-mouthfeel-picker button').forEach(el => {
+          if (String(el.dataset.mouthfeel || '').trim() === cleanTag) {
+            el.classList.toggle('active', isActive);
+            el.setAttribute('aria-pressed', String(isActive));
+          }
+        });
       }
     }
 

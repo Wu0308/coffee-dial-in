@@ -1038,6 +1038,336 @@ results.push(
   })
 );
 
+// ---------------------------------------------------------------------------
+// 10. Back vs Close navigation (all entry paths + CSS .hidden cascade) & option cancel toggles
+// ---------------------------------------------------------------------------
+results.push(
+  runSuite('10. Back vs Close navigation (all entry paths + .hidden CSS) & option cancel toggles', () => {
+    // Static CSS cascade check: inline <style> must enforce .hidden { display: none !important; }
+    // after .vault-icon-btn / .vault-topbar / .vault-count-badge / .vault-menu-pop
+    const htmlRaw = fs.readFileSync(path.join(REPO_ROOT, 'index.html'), 'utf8');
+    const styleMatch = htmlRaw.match(/<style>([\s\S]*?)<\/style>/);
+    assert.ok(styleMatch, 'inline <style> must exist');
+    const styleCss = styleMatch[1];
+    const iconBtnIdx = styleCss.indexOf('.vault-icon-btn {');
+    const hiddenRuleIdx = styleCss.indexOf('.hidden {\n      display: none !important;');
+    assert.ok(iconBtnIdx > -1, '.vault-icon-btn rule must exist');
+    assert.ok(hiddenRuleIdx > iconBtnIdx, '.hidden { display: none !important; } must appear after .vault-icon-btn in <style>');
+
+    const app = loadBrewCraftApp();
+    try {
+      const { ctx, document } = app;
+      const modal = document.getElementById('recipe-vault-modal');
+      const backBtn = document.getElementById('vault-back-btn');
+
+      // A. List view: back button hidden, navigateVaultBack() must NOT close dialog; closeRecipeVaultModal() closes it
+      vm.runInContext(`openRecipeVaultModal()`, ctx);
+      assert.equal(modal.open, true);
+      assert.equal(modal.dataset.view, 'list');
+      assert.equal(backBtn.classList.contains('hidden'), true, 'list view must hide back button');
+
+      // A2. Process filter pill toggle-off: initial aria-pressed, click 水洗 -> active & filtered; click 水洗 again -> back to 全部
+      const pills = document.querySelectorAll('#vault-process-pills .process-pill');
+      const allPill = pills[0];
+      const washedPill = pills[1];
+      assert.equal(allPill.getAttribute('aria-pressed'), 'true', '全部 pill starts aria-pressed=true');
+      assert.equal(washedPill.getAttribute('aria-pressed'), 'false', '水洗 pill starts aria-pressed=false');
+
+      const totalCardsBefore = document.querySelectorAll('#beans-list-container [data-bean-card]').length;
+      vm.runInContext(`selectVaultProcessFilter('水洗')`, ctx);
+      assert.equal(document.getElementById('vault-filter-process').value, '水洗');
+      assert.equal(washedPill.classList.contains('active'), true);
+      assert.equal(washedPill.getAttribute('aria-pressed'), 'true');
+      assert.equal(allPill.classList.contains('active'), false);
+      assert.equal(allPill.getAttribute('aria-pressed'), 'false');
+      const washedCardsCount = document.querySelectorAll('#beans-list-container [data-bean-card]').length;
+      assert.ok(washedCardsCount > 0 && washedCardsCount < totalCardsBefore, '水洗 filter must narrow list');
+
+      // Click 水洗 a second time -> cancels back to 全部
+      vm.runInContext(`selectVaultProcessFilter('水洗')`, ctx);
+      assert.equal(document.getElementById('vault-filter-process').value, '', '2nd click on 水洗 must reset filter value to empty');
+      assert.equal(washedPill.classList.contains('active'), false, '2nd click on 水洗 must remove active class');
+      assert.equal(washedPill.getAttribute('aria-pressed'), 'false', '2nd click on 水洗 must set aria-pressed=false');
+      assert.equal(allPill.classList.contains('active'), true, '2nd click on 水洗 must reactivate 全部');
+      assert.equal(allPill.getAttribute('aria-pressed'), 'true', '2nd click on 水洗 must set 全部 aria-pressed=true');
+      assert.equal(document.querySelectorAll('#beans-list-container [data-bean-card]').length, totalCardsBefore, '2nd click on 水洗 must restore full bean list');
+
+      vm.runInContext(`navigateVaultBack()`, ctx);
+      assert.equal(modal.open, true, 'navigateVaultBack() on list view must NOT close dialog');
+      assert.equal(modal.dataset.view, 'list');
+
+      // List view with add-bean drawer open -> navigateVaultBack() closes drawer, keeps dialog open
+      vm.runInContext(`toggleBeanCreatorDrawer(true)`, ctx);
+      assert.equal(document.getElementById('bean-creator-card').classList.contains('hidden'), false);
+      vm.runInContext(`navigateVaultBack()`, ctx);
+      assert.equal(document.getElementById('bean-creator-card').classList.contains('hidden'), true, 'back must close open creator drawer');
+      assert.equal(modal.open, true);
+      assert.equal(modal.dataset.view, 'list');
+
+      // B. List -> Detail -> Back returns to list & dialog stays open
+      vm.runInContext(`openBeanDetail('bean_default_pink_bomb')`, ctx);
+      assert.equal(modal.dataset.view, 'detail');
+      assert.equal(backBtn.classList.contains('hidden'), false, 'detail view must show back button');
+
+      // Detail with edit drawer open -> 1st back closes drawer (stays detail), 2nd back returns to list
+      vm.runInContext(`editBeanProfile('bean_default_pink_bomb')`, ctx);
+      assert.equal(document.getElementById('bean-creator-card').classList.contains('hidden'), false);
+      vm.runInContext(`navigateVaultBack()`, ctx);
+      assert.equal(document.getElementById('bean-creator-card').classList.contains('hidden'), true);
+      assert.equal(modal.dataset.view, 'detail', '1st back from detail with edit drawer stays on detail');
+      assert.equal(modal.open, true);
+
+      vm.runInContext(`navigateVaultBack()`, ctx);
+      assert.equal(modal.dataset.view, 'list', 'back from detail must return to list');
+      assert.equal(modal.open, true, 'back from detail must keep dialog open');
+      assert.equal(backBtn.classList.contains('hidden'), true, 'back button hidden again on list');
+
+      // C. Detail -> Record -> Back returns to detail -> Back returns to list -> Close closes dialog
+      vm.runInContext(`openBeanDetail('bean_default_pink_bomb'); openRecordViewForCurrentBean();`, ctx);
+      assert.equal(modal.dataset.view, 'record');
+      assert.equal(backBtn.classList.contains('hidden'), false);
+      vm.runInContext(`navigateVaultBack()`, ctx);
+      assert.equal(modal.dataset.view, 'detail', 'back from record must return to detail');
+      assert.equal(modal.open, true, 'back from record must keep dialog open');
+      vm.runInContext(`navigateVaultBack()`, ctx);
+      assert.equal(modal.dataset.view, 'list');
+      assert.equal(modal.open, true);
+      vm.runInContext(`closeRecipeVaultModal()`, ctx);
+      assert.equal(modal.open, false, 'close button must close dialog');
+
+      // D. L1 direct entry -> detail -> back returns to list (dialog stays open) -> close closes dialog
+      vm.runInContext(`openBeanDetail('bean_default_alishan')`, ctx);
+      assert.equal(modal.open, true);
+      assert.equal(modal.dataset.view, 'detail');
+      vm.runInContext(`navigateVaultBack()`, ctx);
+      assert.equal(modal.open, true, 'back from L1-opened detail must return to list without closing');
+      assert.equal(modal.dataset.view, 'list');
+      vm.runInContext(`closeRecipeVaultModal()`, ctx);
+      assert.equal(modal.open, false);
+
+      // E. Post-brew sheet: cancel closes entire sheet; submit -> detail -> back returns to list
+      vm.runInContext(`openPostBrewRecordSheet(200)`, ctx);
+      assert.equal(modal.open, true);
+      assert.equal(modal.dataset.posture, 'postbrew-sheet');
+      assert.equal(document.getElementById('vault-topbar').classList.contains('hidden'), true);
+      vm.runInContext(`cancelRecordForm()`, ctx);
+      assert.equal(modal.open, false, 'post-brew sheet close must close entire sheet');
+
+      vm.runInContext(`openPostBrewRecordSheet(205); toggleRecordTaste('剛好'); submitUnifiedBrewRecord();`, ctx);
+      assert.equal(modal.open, true);
+      assert.equal(modal.dataset.posture, 'vault');
+      assert.equal(modal.dataset.view, 'detail');
+      vm.runInContext(`navigateVaultBack()`, ctx);
+      assert.equal(modal.open, true, 'back after post-brew submit must return to list without closing');
+      assert.equal(modal.dataset.view, 'list');
+
+      // Native dialog cancel event (Esc): steps back detail -> list -> close
+      vm.runInContext(`openBeanDetail('bean_default_alishan')`, ctx);
+      const fireCancel = () => {
+        modal.dispatchEvent({ type: 'cancel', cancelable: true, preventDefault() {} });
+      };
+      fireCancel();
+      assert.equal(modal.open, true);
+      assert.equal(modal.dataset.view, 'list', 'native cancel from detail must step back to list');
+      fireCancel();
+      assert.equal(modal.open, false, 'native cancel from list must close dialog');
+
+      // F. Record form taste, flavor & mouthfeel tags: click twice cancels both state and UI/aria-pressed
+      vm.runInContext(`openBeanDetail('bean_default_pink_bomb'); openRecordViewForCurrentBean();`, ctx);
+
+      // Taste tag (太酸)
+      const sourBtn = document.querySelectorAll('#record-taste-grid .record-taste-btn')[0];
+      vm.runInContext(`toggleRecordTaste('太酸')`, ctx);
+      assert.deepEqual([...vm.runInContext(`recordFormState.tasteTags`, ctx)], ['太酸']);
+      assert.equal(sourBtn.classList.contains('active'), true);
+      assert.equal(sourBtn.getAttribute('aria-pressed'), 'true');
+      vm.runInContext(`toggleRecordTaste('太酸')`, ctx);
+      assert.deepEqual([...vm.runInContext(`recordFormState.tasteTags`, ctx)], [], '2nd click on 太酸 must clear tasteTags');
+      assert.equal(sourBtn.classList.contains('active'), false);
+      assert.equal(sourBtn.getAttribute('aria-pressed'), 'false');
+
+      // Taste tag (剛好)
+      const goodBtn = document.querySelectorAll('#record-taste-grid .record-taste-btn')[5];
+      vm.runInContext(`toggleRecordTaste('剛好')`, ctx);
+      assert.deepEqual([...vm.runInContext(`recordFormState.tasteTags`, ctx)], ['剛好']);
+      assert.equal(goodBtn.getAttribute('aria-pressed'), 'true');
+      vm.runInContext(`toggleRecordTaste('剛好')`, ctx);
+      assert.deepEqual([...vm.runInContext(`recordFormState.tasteTags`, ctx)], [], '2nd click on 剛好 must clear tasteTags');
+      assert.equal(goodBtn.classList.contains('active'), false);
+      assert.equal(goodBtn.getAttribute('aria-pressed'), 'false');
+
+      // Flavor tag (明亮果酸)
+      const flavorBtn = document.querySelectorAll('#record-flavor-picker button')[0];
+      vm.runInContext(`toggleRecordFlavorTag(document.querySelectorAll('#record-flavor-picker button')[0], '明亮果酸')`, ctx);
+      assert.deepEqual([...vm.runInContext(`recordFormState.flavorTags`, ctx)], ['明亮果酸']);
+      assert.equal(flavorBtn.classList.contains('active'), true);
+      assert.equal(flavorBtn.getAttribute('aria-pressed'), 'true');
+      vm.runInContext(`toggleRecordFlavorTag(document.querySelectorAll('#record-flavor-picker button')[0], '明亮果酸')`, ctx);
+      assert.deepEqual([...vm.runInContext(`recordFormState.flavorTags`, ctx)], [], '2nd click on 明亮果酸 must clear flavorTags');
+      assert.equal(flavorBtn.classList.contains('active'), false);
+      assert.equal(flavorBtn.getAttribute('aria-pressed'), 'false');
+
+      // Mouthfeel tag (絲滑柔順)
+      const mouthBtn = document.querySelectorAll('#record-mouthfeel-picker button')[0];
+      vm.runInContext(`toggleRecordMouthfeelTag(document.querySelectorAll('#record-mouthfeel-picker button')[0], '絲滑柔順')`, ctx);
+      assert.deepEqual([...vm.runInContext(`recordFormState.mouthfeelTags`, ctx)], ['絲滑柔順']);
+      assert.equal(mouthBtn.classList.contains('active'), true);
+      assert.equal(mouthBtn.getAttribute('aria-pressed'), 'true');
+      vm.runInContext(`toggleRecordMouthfeelTag(document.querySelectorAll('#record-mouthfeel-picker button')[0], '絲滑柔順')`, ctx);
+      assert.deepEqual([...vm.runInContext(`recordFormState.mouthfeelTags`, ctx)], [], '2nd click on 絲滑柔順 must clear mouthfeelTags');
+      assert.equal(mouthBtn.classList.contains('active'), false);
+      assert.equal(mouthBtn.getAttribute('aria-pressed'), 'false');
+
+      // Manual record opened from list (no bean) -> back returns to list & keeps dialog open
+      vm.runInContext(`saveBeansToStorage([]); openUnifiedRecordForm({ mode: 'manual', beanId: null });`, ctx);
+      assert.equal(modal.open, true);
+      assert.equal(modal.dataset.view, 'record');
+      vm.runInContext(`navigateVaultBack()`, ctx);
+      assert.equal(modal.open, true, 'back from list-entered record must return to list without closing');
+      assert.equal(modal.dataset.view, 'list');
+
+      assert.equal(app.errors.length, 0, `unexpected app errors: ${app.errors.join('; ')}`);
+    } finally {
+      app.destroy();
+    }
+  })
+);
+
+// ---------------------------------------------------------------------------
+// 11. Vault top-right ... menu: CSS .hidden precedence, toggle open/close, outside click, Esc & aria-expanded sync
+// ---------------------------------------------------------------------------
+results.push(
+  runSuite('11. Vault top-right ... menu: toggle open/close, outside click, Esc only closes menu & aria-expanded sync', () => {
+    // Static CSS check: .hidden { display: none !important; } must override .vault-menu-pop { display: flex; }
+    const htmlRaw = fs.readFileSync(path.join(REPO_ROOT, 'index.html'), 'utf8');
+    const styleMatch = htmlRaw.match(/<style>([\s\S]*?)<\/style>/);
+    assert.ok(styleMatch, 'inline <style> must exist');
+    const styleCss = styleMatch[1];
+    assert.match(styleCss, /\.hidden\s*\{\s*display:\s*none\s*!important;\s*\}/, '.hidden must enforce display: none !important');
+    const menuPopBlock = styleCss.match(/\.vault-menu-pop\s*\{[^}]*\}/);
+    assert.ok(menuPopBlock, '.vault-menu-pop rule must exist');
+    assert.doesNotMatch(menuPopBlock[0], /display\s*:[^;]*!important/, '.vault-menu-pop must NOT use !important on display');
+    assert.match(
+      htmlRaw,
+      /<div id="vault-more-wrap"[^>]*>[\s\S]*?<button[^>]*id="vault-more-btn"[\s\S]*?<div id="vault-more-menu"[^>]*><\/div>\s*<\/div>/,
+      '#vault-more-wrap must wrap both #vault-more-btn and #vault-more-menu'
+    );
+
+    const app = loadBrewCraftApp();
+    try {
+      const { ctx, document } = app;
+      const modal = document.getElementById('recipe-vault-modal');
+      const moreWrap = document.getElementById('vault-more-wrap');
+      const moreBtn = document.getElementById('vault-more-btn');
+      const moreMenu = document.getElementById('vault-more-menu');
+      const scrollBody = document.getElementById('vault-scroll-body');
+      assert.ok(modal && moreWrap && moreBtn && moreMenu && scrollBody, 'vault menu elements must exist');
+      // _seedFromHtml indexes flat nodes; mirror real HTML nesting for contains() checks
+      moreWrap.appendChild(moreBtn);
+      moreWrap.appendChild(moreMenu);
+
+      const clickMoreBtn = () => {
+        vm.runInContext(`toggleVaultMoreMenu({ stopPropagation() {} })`, ctx);
+      };
+      const pressEsc = () => {
+        document.dispatchEvent({
+          type: 'keydown',
+          key: 'Escape',
+          defaultPrevented: false,
+          preventDefault() { this.defaultPrevented = true; },
+        });
+      };
+      const fireCancel = () => {
+        modal.dispatchEvent({ type: 'cancel', cancelable: true, preventDefault() {} });
+      };
+
+      // Open bean detail view -> initial state: menu hidden, aria-expanded="false"
+      vm.runInContext(`openBeanDetail('bean_default_pink_bomb')`, ctx);
+      assert.equal(modal.open, true);
+      assert.equal(modal.dataset.view, 'detail');
+      assert.equal(moreMenu.classList.contains('hidden'), true, 'menu must start hidden');
+      assert.equal(moreBtn.getAttribute('aria-expanded'), 'false', 'aria-expanded must start false');
+
+      // 1) Click ... to open -> menu visible, aria-expanded="true", detail actions rendered
+      clickMoreBtn();
+      assert.equal(moreMenu.classList.contains('hidden'), false, 'clicking ... must open menu');
+      assert.equal(moreBtn.getAttribute('aria-expanded'), 'true', 'opening menu must set aria-expanded=true');
+      assert.match(moreMenu.innerHTML, /編輯豆款資料/, 'detail menu must include 編輯豆款資料');
+      assert.match(moreMenu.innerHTML, /匯出豆架備份/, 'detail menu must include 匯出豆架備份');
+      assert.match(moreMenu.innerHTML, /刪除這支豆款/, 'detail menu must include 刪除這支豆款');
+
+      // 2) Click ... again to close -> menu hidden, aria-expanded="false"
+      clickMoreBtn();
+      assert.equal(moreMenu.classList.contains('hidden'), true, 'clicking ... again must close menu');
+      assert.equal(moreBtn.getAttribute('aria-expanded'), 'false', 'closing menu must set aria-expanded=false');
+
+      // 3) Click inside menu container keeps it open; click outside closes menu & syncs aria-expanded
+      clickMoreBtn();
+      assert.equal(moreMenu.classList.contains('hidden'), false);
+      assert.equal(moreBtn.getAttribute('aria-expanded'), 'true');
+      document.dispatchEvent({ type: 'click', target: moreMenu });
+      assert.equal(moreMenu.classList.contains('hidden'), false, 'clicking inside menu wrapper must not dismiss menu');
+      assert.equal(moreBtn.getAttribute('aria-expanded'), 'true');
+
+      document.dispatchEvent({ type: 'click', target: scrollBody });
+      assert.equal(moreMenu.classList.contains('hidden'), true, 'clicking outside menu must close menu');
+      assert.equal(moreBtn.getAttribute('aria-expanded'), 'false', 'outside click must sync aria-expanded=false');
+      assert.equal(modal.open, true, 'outside click inside modal must keep Bean Shelf open');
+      assert.equal(modal.dataset.view, 'detail', 'outside click must keep current detail view');
+
+      // 4) Native dialog cancel (Esc) while menu open on detail -> closes ONLY menu, keeps detail & dialog open
+      clickMoreBtn();
+      assert.equal(moreMenu.classList.contains('hidden'), false);
+      fireCancel();
+      assert.equal(moreMenu.classList.contains('hidden'), true, 'native cancel must close menu');
+      assert.equal(moreBtn.getAttribute('aria-expanded'), 'false', 'native cancel must sync aria-expanded=false');
+      assert.equal(modal.open, true, 'native cancel with menu open must NOT close Bean Shelf');
+      assert.equal(modal.dataset.view, 'detail', 'native cancel with menu open must stay on detail view');
+
+      // 5) Keydown Escape while menu open on detail -> closes ONLY menu (and synchronous cancel must not double-step)
+      clickMoreBtn();
+      assert.equal(moreMenu.classList.contains('hidden'), false);
+      pressEsc();
+      fireCancel();
+      assert.equal(moreMenu.classList.contains('hidden'), true, 'Esc must close menu');
+      assert.equal(moreBtn.getAttribute('aria-expanded'), 'false', 'Esc must sync aria-expanded=false');
+      assert.equal(modal.open, true, 'Esc with menu open must NOT close Bean Shelf');
+      assert.equal(modal.dataset.view, 'detail', 'Esc with menu open must NOT leave detail view');
+
+      // 6) Selecting a menu item (editBeanProfile) closes menu & syncs aria-expanded
+      clickMoreBtn();
+      assert.equal(moreMenu.classList.contains('hidden'), false);
+      vm.runInContext(`editBeanProfile('bean_default_pink_bomb')`, ctx);
+      assert.equal(moreMenu.classList.contains('hidden'), true, 'choosing menu item must close menu');
+      assert.equal(moreBtn.getAttribute('aria-expanded'), 'false', 'choosing menu item must sync aria-expanded=false');
+      vm.runInContext(`cancelEditBeanProfile()`, ctx);
+
+      // 7) List view: Esc with menu open closes ONLY menu (does NOT close Bean Shelf); 2nd Esc closes Bean Shelf
+      vm.runInContext(`navigateVaultBack()`, ctx);
+      assert.equal(modal.dataset.view, 'list');
+      clickMoreBtn();
+      assert.equal(moreMenu.classList.contains('hidden'), false);
+      assert.equal(moreBtn.getAttribute('aria-expanded'), 'true');
+      assert.match(moreMenu.innerHTML, /匯出豆架備份/);
+      assert.match(moreMenu.innerHTML, /匯入豆架備份/);
+      assert.match(moreMenu.innerHTML, /顯示全部咖啡豆/);
+
+      pressEsc();
+      assert.equal(moreMenu.classList.contains('hidden'), true, 'Esc on list view must close menu');
+      assert.equal(moreBtn.getAttribute('aria-expanded'), 'false', 'Esc on list view must sync aria-expanded=false');
+      assert.equal(modal.open, true, 'Esc with menu open on list view must NOT close Bean Shelf');
+      assert.equal(modal.dataset.view, 'list');
+
+      pressEsc();
+      assert.equal(modal.open, false, '2nd Esc on list view after menu closed must close Bean Shelf');
+
+      assert.equal(app.errors.length, 0, `unexpected app errors: ${app.errors.join('; ')}`);
+    } finally {
+      app.destroy();
+    }
+  })
+);
+
 const failed = results.filter((ok) => !ok).length;
 console.log('');
 if (failed > 0) {
