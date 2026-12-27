@@ -253,10 +253,10 @@ results.push(
     try {
       const { ctx, document } = app;
 
-      // Verify dripper select options: conical / flat_wave / trapezoid / switch + optional blank; NO AeroPress or Espresso
+      // Verify unified dripper select options: conical / flat_wave / trapezoid / switch + optional blank; NO AeroPress or Espresso
       const htmlRaw = fs.readFileSync(path.join(REPO_ROOT, 'index.html'), 'utf8');
-      const selectMatch = htmlRaw.match(/<select id="rate-target-dripper-select"[\s\S]*?<\/select>/);
-      assert.ok(selectMatch, '#rate-target-dripper-select must exist in index.html');
+      const selectMatch = htmlRaw.match(/<select id="record-dripper-select"[\s\S]*?<\/select>/);
+      assert.ok(selectMatch, '#record-dripper-select must exist in index.html');
       const selectBlock = selectMatch[0];
       assert.match(selectBlock, /value=""/, 'must allow optional blank selection');
       assert.match(selectBlock, /value="conical"/, 'must include conical dripper');
@@ -286,19 +286,18 @@ results.push(
         steps: currentStepsCache,
       })`, ctx);
 
-      // Open rating form, pick a DIFFERENT dripper ('flat_wave') and 2 mouthfeel tags, and submit
+      // Open unified record form (manual posture), pick a DIFFERENT dripper ('flat_wave') and 2 mouthfeel tags, and submit
       vm.runInContext(`(() => {
-        populateBeanDropdown();
-        syncRateFormWithCurrentState();
-        const dripSel = document.getElementById('rate-target-dripper-select');
+        openRatingModalForCurrentBrew();
+        const dripSel = document.getElementById('record-dripper-select');
         dripSel.value = 'flat_wave';
-        const mfBtns = document.querySelectorAll('#mouthfeel-tag-picker button');
-        toggleLogMouthfeelTag(mfBtns[0], '絲滑柔順');
-        toggleLogMouthfeelTag(mfBtns[5], '尾韻回甘');
-        setLogRating(4.7);
-        const commentEl = document.getElementById('rate-comment-input');
+        const mfBtns = document.querySelectorAll('#record-mouthfeel-picker button');
+        toggleRecordMouthfeelTag(mfBtns[0], '絲滑柔順');
+        toggleRecordMouthfeelTag(mfBtns[5], '尾韻回甘');
+        setRecordRating(4.7);
+        const commentEl = document.getElementById('record-comment-input');
         commentEl.value = '平底濾杯測試心得';
-        submitMethodRating();
+        submitUnifiedBrewRecord();
       })()`, ctx);
 
       // Snapshot AFTER rating submit: brewing state & params MUST be 100% unchanged
@@ -323,32 +322,29 @@ results.push(
       assert.equal(savedRating.dripper, 'flat_wave');
       assert.deepEqual([...savedRating.mouthfeelTags], ['絲滑柔順', '尾韻回甘']);
 
-      // Verify displayed in rating list (#beans-list-container) and Dial-in timeline (#bean-timeline-list)
-      const beansHtml = document.getElementById('beans-list-container')?.innerHTML || '';
-      assert.match(beansHtml, /濾杯：平底蛋糕/, 'rating list must display recorded dripper label');
-      assert.match(beansHtml, /絲滑柔順/, 'rating list must display first mouthfeel tag');
-      assert.match(beansHtml, /尾韻回甘/, 'rating list must display second mouthfeel tag');
-
-      vm.runInContext(`renderBeanDialInTimeline()`, ctx);
-      const timelineHtml = document.getElementById('bean-timeline-list')?.innerHTML || '';
-      assert.match(timelineHtml, /平底蛋糕/, 'timeline list must display recorded dripper');
-      assert.match(timelineHtml, /絲滑柔順/, 'timeline list must display mouthfeel tags');
+      // Verify displayed in Bean Detail unified timeline (collapsed & expanded)
+      vm.runInContext(`toggleTimelineRoundExpand(getSavedBeans()[0].methodRatings[0].id)`, ctx);
+      const detailHtml = document.getElementById('bean-detail-content')?.innerHTML || '';
+      assert.match(detailHtml, /濾杯：平底蛋糕/, 'detail timeline must display recorded dripper label');
+      assert.match(detailHtml, /絲滑柔順/, 'detail timeline must display first mouthfeel tag');
+      assert.match(detailHtml, /尾韻回甘/, 'detail timeline must display second mouthfeel tag');
 
       // Verify optional blank dripper ('') + empty mouthfeelTags works cleanly
       vm.runInContext(`(() => {
-        populateBeanDropdown();
-        const dripSel = document.getElementById('rate-target-dripper-select');
+        openRecordViewForCurrentBean();
+        const dripSel = document.getElementById('record-dripper-select');
         dripSel.value = '';
-        setLogRating(4.2);
-        submitMethodRating();
+        setRecordRating(4.2);
+        submitUnifiedBrewRecord();
       })()`, ctx);
       const blankRating = vm.runInContext(`getSavedBeans()[0].methodRatings[0]`, ctx);
       assert.equal(blankRating.dripper, '');
       assert.deepEqual([...blankRating.mouthfeelTags], []);
       assert.equal(vm.runInContext(`getRatingDripperLabel(getSavedBeans()[0].methodRatings[0])`, ctx), '');
 
-      // Verify search by mouthfeel tag works in vault
+      // Verify search by mouthfeel tag works in Bean Shelf list
       vm.runInContext(`
+        openRecipeVaultModal();
         document.getElementById('vault-search-input').value = '尾韻回甘';
         renderBeansList();
       `, ctx);
@@ -369,7 +365,7 @@ results.push(
   runSuite('3. Post-brew feedback persists optional dripper & mouthfeel without affecting suggestion or params', () => {
     const app = loadBrewCraftApp();
     try {
-      const { ctx } = app;
+      const { ctx, document } = app;
 
       vm.runInContext(`
         selectRoast('medium');
@@ -385,13 +381,12 @@ results.push(
       })`, ctx);
 
       vm.runInContext(`(() => {
-        renderDialInBeanSelector();
-        syncPostBrewFeedbackDefaults();
-        document.getElementById('fb-record-dripper-select').value = 'trapezoid';
-        const fbMf = document.querySelectorAll('#fb-mouthfeel-tag-picker button');
-        togglePostBrewMouthfeelTag(fbMf[2], '清透茶感');
-        togglePostBrewTaste('太酸');
-        submitPostBrewFeedback();
+        openPostBrewRecordSheet();
+        document.getElementById('record-dripper-select').value = 'trapezoid';
+        const fbMf = document.querySelectorAll('#record-mouthfeel-picker button');
+        toggleRecordMouthfeelTag(fbMf[2], '清透茶感');
+        toggleRecordTaste('太酸');
+        submitUnifiedBrewRecord();
       })()`, ctx);
 
       const afterParams = vm.runInContext(`JSON.stringify({
@@ -404,7 +399,8 @@ results.push(
       const latest = vm.runInContext(`getSavedBeans()[0].methodRatings[0]`, ctx);
       assert.equal(latest.dripper, 'trapezoid');
       assert.deepEqual([...latest.mouthfeelTags], ['清透茶感']);
-      assert.equal(vm.runInContext(`pendingNextCupSuggestion?.action`, ctx), 'grind_finer');
+      assert.equal(vm.runInContext(`getBeanNextCupSuggestion(getSavedBeans()[0])?.action`, ctx), 'grind_finer');
+      assert.match(document.getElementById('bean-detail-content')?.innerHTML || '', /下一杯：研磨細一格/);
 
       assert.equal(app.errors.length, 0, `unexpected app errors: ${app.errors.join('; ')}`);
     } finally {
@@ -452,10 +448,10 @@ results.push(
 
       vm.runInContext(`
         localStorage.setItem(STORAGE_KEY_BEANS, ${JSON.stringify(JSON.stringify(legacyBeans))});
-        expandedBeanIds.add('bean_legacy_1');
         state.selectedBeanId = 'bean_legacy_1';
         renderBeansList();
-        renderBeanDialInTimeline();
+        openBeanDetail('bean_legacy_1');
+        toggleTimelineRoundExpand('rate_old_with_params');
       `, ctx);
 
       const beans = vm.runInContext(`getSavedBeans()`, ctx);
@@ -475,8 +471,9 @@ results.push(
 
       const listHtml = document.getElementById('beans-list-container')?.innerHTML || '';
       assert.match(listHtml, /舊版測試豆 A/);
-      assert.match(listHtml, /濾杯：錐形 V60/);
-      assert.match(listHtml, /一刀流/);
+      const detailHtml = document.getElementById('bean-detail-content')?.innerHTML || '';
+      assert.match(detailHtml, /濾杯：錐形 V60/);
+      assert.match(detailHtml, /一刀流/);
 
       // Applying a legacy record without params must not throw
       vm.runInContext(`applyMethodRatingParams('bean_legacy_1', 'rate_old_minimal')`, ctx);
@@ -488,30 +485,30 @@ results.push(
 );
 
 // ---------------------------------------------------------------------------
-// 5. Version 2.14.0 full synchronization check
+// 5. Version 2.15.0 full synchronization check
 // ---------------------------------------------------------------------------
 results.push(
-  runSuite('5. Version 2.14.0 synchronized across index.html, package.json, sw.js & README.md', () => {
+  runSuite('5. Version 2.15.0 synchronized across index.html, package.json, sw.js & README.md', () => {
     const html = fs.readFileSync(path.join(REPO_ROOT, 'index.html'), 'utf8');
     const pkg = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, 'package.json'), 'utf8'));
     const sw = fs.readFileSync(path.join(REPO_ROOT, 'sw.js'), 'utf8');
     const readme = fs.readFileSync(path.join(REPO_ROOT, 'README.md'), 'utf8');
 
-    assert.equal(pkg.version, '2.14.0', 'package.json version must be 2.14.0');
-    assert.match(sw, /const APP_VERSION = '2\.14\.0';/, 'sw.js APP_VERSION must be 2.14.0');
-    assert.match(readme, /^# BrewCraft · 手沖調配器 \(v2\.14\.0\)/m, 'README.md title must be v2.14.0');
+    assert.equal(pkg.version, '2.15.0', 'package.json version must be 2.15.0');
+    assert.match(sw, /const APP_VERSION = '2\.15\.0';/, 'sw.js APP_VERSION must be 2.15.0');
+    assert.match(readme, /^# BrewCraft · 手沖調配器 \(v2\.15\.0\)/m, 'README.md title must be v2.15.0');
 
-    const v214Badges = html.match(/>v2\.14\.0</g) || [];
-    assert.equal(v214Badges.length, 3, `index.html must have 3 active v2.14.0 badges, found ${v214Badges.length}`);
+    const v215Badges = html.match(/>v2\.15\.0</g) || [];
+    assert.equal(v215Badges.length, 3, `index.html must have 3 active v2.15.0 badges, found ${v215Badges.length}`);
 
-    const stale2134Badges = html.match(/>v2\.13\.4</g) || [];
-    assert.equal(stale2134Badges.length, 0, 'index.html must have zero active v2.13.4 badges');
-    assert.match(html, /const APP_VERSION = '2\.14\.0';/, 'index.html APP_VERSION must be 2.14.0');
+    const stale214Badges = html.match(/>v2\.14\.0</g) || [];
+    assert.equal(stale214Badges.length, 0, 'index.html must have zero active v2.14.0 badges');
+    assert.match(html, /const APP_VERSION = '2\.15\.0';/, 'index.html APP_VERSION must be 2.15.0');
 
     const app = loadBrewCraftApp();
     try {
-      assert.equal(app.getAppVersion(), '2.14.0');
-      assert.equal(app.document.getElementById('settings-app-version')?.textContent, 'v2.14.0');
+      assert.equal(app.getAppVersion(), '2.15.0');
+      assert.equal(app.document.getElementById('settings-app-version')?.textContent, 'v2.15.0');
       assert.equal(app.errors.length, 0);
     } finally {
       app.destroy();

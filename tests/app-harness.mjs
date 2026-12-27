@@ -117,6 +117,10 @@ class MockElement {
     this.clientHeight = 640;
     this.offsetWidth = 360;
     this.offsetHeight = 44;
+    if (this.tagName === 'DIALOG') {
+      this._open = false;
+      this.returnValue = '';
+    }
 
     for (const [k, v] of Object.entries(attrs)) {
       this.setAttribute(k, v);
@@ -276,6 +280,61 @@ class MockElement {
 
   get lastChild() {
     return this.children[this.children.length - 1] || null;
+  }
+
+  get firstElementChild() {
+    return this.children[0] || null;
+  }
+
+  get lastElementChild() {
+    return this.children[this.children.length - 1] || null;
+  }
+
+  get open() {
+    if (this.tagName === 'DIALOG' || this.tagName === 'DETAILS') {
+      return Boolean(this._open || this._attrs.has('open'));
+    }
+    return undefined;
+  }
+
+  set open(val) {
+    if (this.tagName === 'DIALOG' || this.tagName === 'DETAILS') {
+      this._open = Boolean(val);
+      if (this._open) this._attrs.set('open', '');
+      else this._attrs.delete('open');
+    }
+  }
+
+  showModal() {
+    if (this.tagName === 'DIALOG') {
+      this._open = true;
+      this._attrs.set('open', '');
+    }
+  }
+
+  show() {
+    if (this.tagName === 'DIALOG') {
+      this._open = true;
+      this._attrs.set('open', '');
+    }
+  }
+
+  close(returnValue) {
+    if (this.tagName === 'DIALOG') {
+      this._open = false;
+      this._attrs.delete('open');
+      if (returnValue !== undefined) this.returnValue = String(returnValue);
+      this.dispatchEvent({ type: 'close', target: this, currentTarget: this });
+    }
+  }
+
+  contains(node) {
+    let cur = node;
+    while (cur) {
+      if (cur === this) return true;
+      cur = cur.parentNode || cur.parentElement;
+    }
+    return false;
   }
 
   setAttribute(name, value) {

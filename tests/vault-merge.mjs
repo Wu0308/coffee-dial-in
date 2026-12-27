@@ -1,0 +1,1047 @@
+#!/usr/bin/env node
+/**
+ * BrewCraft v2.15.0 Bean Shelf / Vault Merge Test Suite
+ *
+ * Covers Batch A IA merge & zero-migration invariants:
+ *   1. Three-generation fixtures (v2.12 legacy / v2.13-2.14 post-brew / v2.15 unified),
+ *      read-time tag & auto-comment separation without write-back, unknown field preservation,
+ *      and corrupt/non-array JSON quarantine backup.
+ *   2. Backup export/import roundtrip (v1 wrapper + bare array + cancel safety + ghost selectedBeanId fix).
+ *   3. IA structure (L2 cards removed, Bean Shelf naming, 3-view navigation, Esc stack, focus restore, L1 bean bar).
+ *   4. Unified record form (postbrew sheet & detail manual postures, taste mutual exclusivity & validation,
+ *      0.1 star spinbutton, 30-600s time clamp, mini bean creator, wrong-bean fix, idempotency, unique IDs).
+ *   5. List search (incl. tasteTags), process filter, 3 sorts (newest / recent_brew / highest_rating),
+ *      card/detail best consistency, apply params + fourSixBackPours residue fix, delete selected bean fallback.
+ *   6. Next-cup suggestion priority order (F6), derived persistence across reload, clamping, dismiss/new-cup reset,
+ *      and Mood Matcher (F13) regression.
+ *   7. Hard red-line static audit (zero alert/confirm/prompt, zero forbidden copy, v2.14 token compliance).
+ *
+ * Zero external dependencies. Exit code 0 on pass, 1 on failure.
+ */
+
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import vm from 'node:vm';
+import { fileURLToPath } from 'node:url';
+import { loadBrewCraftApp } from './app-harness.mjs';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const REPO_ROOT = path.resolve(__dirname, '..');
+
+function runSuite(name, fn) {
+  try {
+    fn();
+    console.log(`  PASS  ${name}`);
+    return true;
+  } catch (err) {
+    console.error(`  FAIL  ${name}`);
+    console.error(`        ${err && err.stack ? err.stack : String(err)}`);
+    return false;
+  }
+}
+
+console.log('Running BrewCraft v2.15.0 Bean Shelf / Vault Merge test suite...\n');
+
+const results = [];
+
+// ---------------------------------------------------------------------------
+// 1. Three-generation fixtures, read-time separation (no write-back) & corrupt JSON quarantine
+// ---------------------------------------------------------------------------
+results.push(
+  runSuite('1. Three-generation fixtures load, separate tags/comments on read (no write-back) & quarantine corrupt JSON', () => {
+    const app = loadBrewCraftApp();
+    try {
+      const { ctx, document } = app;
+
+      const threeGenFixture = [
+        {
+          id: 'bean_gen1',
+          name: '第一代舊豆',
+          origin: '衣索比亞 · 日曬 · 淺焙',
+          customBeanFlag: 'preserve-me',
+          methodRatings: [
+            {
+              id: 'rate_gen1_old',
+              methodKey: 'four_six',
+              methodName: '四六法 (粕谷哲)',
+              rating: 4,
+              date: '2025/05/01 08:30',
+              tags: ['🍊 柑橘清香', '明亮果酸'],
+              comment: '第一代手寫心得',
+              params: { dripper: 'conical', dose: 15, temp: '93°C', ratio: '1:15', water: '225g', grind: '粗研磨' },
+              unknownRatingExtra: { foo: 'bar' },
+            },
+          ],
+        },
+        {
+          id: 'bean_gen2',
+          name: '第二代沖後豆',
+          country: '肯亞',
+          process: '水洗',
+          roastLevel: 'light',
+          origin: '肯亞 · 水洗 · 淺焙',
+          methodRatings: [
+            {
+              id: 'rate_gen2_postbrew',
+              methodKey: 'three_stage',
+              methodName: '經典三段式',
+              rating: 4.1,
+              date: '2026/02/10 09:15',
+              dripper: '', // explicit blank must NOT fallback to params.dripper
+              tasteTags: ['太酸'],
+              tags: ['太酸'], // legacy v2.13/v2.14 polluted tags with taste
+              mouthfeelTags: ['清透茶感'],
+              actualTimeSec: 225,
+              targetTimeSec: 210,
+              comment: '味道：太酸 · 實際時間 3:45', // legacy auto-generated comment
+              params: { dripper: 'conical', dose: 15, temp: '92°C', ratio: '1:15', water: '225g', grind: '中度研磨' },
+            },
+          ],
+        },
+        {
+          id: 'bean_gen3',
+          name: '第三代豆架豆',
+          country: '台灣',
+          process: '蜜處理',
+          roastLevel: 'medium_light',
+          origin: '台灣 · 蜜處理 · 中淺焙',
+          methodRatings: [
+            {
+              id: 'rate_gen3_unified',
+              methodKey: 'hoffmann',
+              methodName: 'James Hoffmann 旋轉攪拌法',
+              rating: 4.6,
+              date: '2026/12/27 10:00',
+              createdAtMs: 1798365600000,
+              source: 'postbrew',
+              dripper: 'switch',
+              tasteTags: ['太淡'],
+              tags: ['茉莉花香', '焦糖甜感'],
+              mouthfeelTags: ['絲滑柔順'],
+              actualTimeSec: 195,
+              targetTimeSec: 200,
+              comment: '花香清楚但稍淡',
+              params: { dripper: 'conical', dose: 15, temp: '94°C', ratio: '1:16.7', water: '250g', grind: '細研磨' },
+            },
+          ],
+        },
+      ];
+
+      const rawJson = JSON.stringify(threeGenFixture);
+      vm.runInContext(`localStorage.setItem(STORAGE_KEY_BEANS, ${JSON.stringify(rawJson)});`, ctx);
+
+      const loaded = vm.runInContext(`getSavedBeans()`, ctx);
+      assert.equal(loaded.length, 3);
+
+      // Zero write-back on read
+      const rawAfterRead = vm.runInContext(`localStorage.getItem(STORAGE_KEY_BEANS)`, ctx);
+      assert.equal(rawAfterRead, rawJson, 'getSavedBeans() must NOT rewrite localStorage on read');
+
+      // Unknown fields preserved
+      assert.equal(loaded[0].customBeanFlag, 'preserve-me', 'unknown bean fields must be preserved');
+      assert.equal(loaded[0].methodRatings[0].unknownRatingExtra.foo, 'bar', 'unknown rating fields must be preserved');
+
+      // Gen 1 normalized country/process/roastLevel + legacy dripper fallback
+      assert.equal(loaded[0].country, '衣索比亞');
+      assert.equal(loaded[0].process, '日曬');
+      assert.equal(loaded[0].roastLevel, 'light');
+      assert.equal(vm.runInContext(`getRatingDripperLabel(getSavedBeans()[0].methodRatings[0])`, ctx), '錐形 V60');
+      assert.deepEqual([...vm.runInContext(`getRatingFlavorTags(getSavedBeans()[0].methodRatings[0])`, ctx)], ['柑橘清香', '明亮果酸']);
+
+      // Gen 2 read-time separation: taste not in flavor/swatch, auto-comment hidden, explicit blank dripper stays ''
+      assert.deepEqual([...vm.runInContext(`getRatingTasteTags(getSavedBeans()[1].methodRatings[0])`, ctx)], ['太酸']);
+      assert.deepEqual([...vm.runInContext(`getRatingFlavorTags(getSavedBeans()[1].methodRatings[0])`, ctx)], []);
+      assert.deepEqual([...vm.runInContext(`getBeanFlavorSwatch(getSavedBeans()[1]).labels`, ctx)], []);
+      assert.equal(vm.runInContext(`getRatingDisplayComment(getSavedBeans()[1].methodRatings[0])`, ctx), '');
+      assert.equal(vm.runInContext(`getRatingDripperLabel(getSavedBeans()[1].methodRatings[0])`, ctx), '');
+
+      // Render Gen 2 detail & expand round: auto-comment must NOT appear, derived suggestion must appear
+      vm.runInContext(`openBeanDetail('bean_gen2'); toggleTimelineRoundExpand('rate_gen2_postbrew');`, ctx);
+      const gen2Detail = document.getElementById('bean-detail-content')?.innerHTML || '';
+      assert.doesNotMatch(gen2Detail, /心得：味道：太酸/, 'legacy auto-comment must not render in detail');
+      assert.match(gen2Detail, /研磨粗一格/, 'Gen 2 sour + 15s slow must derive grind_coarser suggestion');
+
+      // Gen 3 unified fields
+      assert.equal(vm.runInContext(`getRatingDripperLabel(getSavedBeans()[2].methodRatings[0])`, ctx), '浸泡 Switch');
+      assert.equal(vm.runInContext(`getRatingDisplayComment(getSavedBeans()[2].methodRatings[0])`, ctx), '花香清楚但稍淡');
+      assert.deepEqual([...vm.runInContext(`getBeanFlavorSwatch(getSavedBeans()[2]).labels`, ctx)], ['茉莉花香', '焦糖甜感']);
+
+      // Corrupt JSON quarantine backup
+      vm.runInContext(`localStorage.setItem(STORAGE_KEY_BEANS, '{broken-json');`, ctx);
+      const fallback1 = vm.runInContext(`getSavedBeans()`, ctx);
+      assert.equal(fallback1.length, 4, 'corrupt JSON must safely fall back to default 4 beans');
+      const quarantine1 = JSON.parse(vm.runInContext(`localStorage.getItem(STORAGE_KEY_BEANS_CORRUPT_BACKUP)`, ctx));
+      assert.equal(quarantine1.raw, '{broken-json', 'corrupt raw JSON must be quarantined to backup key');
+
+      // Non-array JSON quarantine backup
+      vm.runInContext(`localStorage.setItem(STORAGE_KEY_BEANS, '{"not":"array"}');`, ctx);
+      const fallback2 = vm.runInContext(`getSavedBeans()`, ctx);
+      assert.equal(fallback2.length, 4, 'non-array JSON must safely fall back to default 4 beans');
+      const quarantine2 = JSON.parse(vm.runInContext(`localStorage.getItem(STORAGE_KEY_BEANS_CORRUPT_BACKUP)`, ctx));
+      assert.equal(quarantine2.raw, '{"not":"array"}', 'non-array raw JSON must be quarantined to backup key');
+
+      assert.equal(app.errors.length, 0, `unexpected app errors: ${app.errors.join('; ')}`);
+    } finally {
+      app.destroy();
+    }
+  })
+);
+
+// ---------------------------------------------------------------------------
+// 2. Backup export & import roundtrip (v1 wrapper, bare array, cancel safety, ghost bean fix)
+// ---------------------------------------------------------------------------
+results.push(
+  runSuite('2. Backup export/import roundtrip preserves v1 format, supports bare array & fixes ghost selectedBeanId', () => {
+    const app = loadBrewCraftApp();
+    try {
+      const { ctx, document } = app;
+
+      // Capture Blob content and filename from exportBeansBackup
+      const exported = vm.runInContext(`(() => {
+        let capturedBlobText = '';
+        let capturedFilename = '';
+        const OrigBlob = globalThis.Blob;
+        const origCreateObj = URL.createObjectURL;
+        const origRevoke = URL.revokeObjectURL;
+        const origCreateEl = document.createElement.bind(document);
+        globalThis.Blob = class MockBlob {
+          constructor(parts) { capturedBlobText = parts.join(''); }
+        };
+        URL.createObjectURL = () => 'blob:mock';
+        URL.revokeObjectURL = () => {};
+        document.createElement = (tag) => {
+          const el = origCreateEl(tag);
+          if (tag === 'a') {
+            el.click = () => { capturedFilename = el.download; };
+          }
+          return el;
+        };
+        try {
+          exportBeansBackup();
+        } finally {
+          globalThis.Blob = OrigBlob;
+          URL.createObjectURL = origCreateObj;
+          URL.revokeObjectURL = origRevoke;
+          document.createElement = origCreateEl;
+        }
+        return { text: capturedBlobText, filename: capturedFilename };
+      })()`, ctx);
+
+      assert.match(exported.filename, /^brewcraft-beans-\d{8}\.json$/);
+      const payload = JSON.parse(exported.text);
+      assert.equal(payload.app, 'brewcraft');
+      assert.equal(payload.type, 'beans-backup');
+      assert.equal(payload.version, 1);
+      assert.ok(Array.isArray(payload.beans) && payload.beans.length === 4);
+
+      // Helper to trigger handleImportBeansFile with mocked FileReader
+      const runImport = (jsonString, confirmChoice) => {
+        vm.runInContext(`(() => {
+          const origConfirm = showBrewConfirm;
+          showBrewConfirm = () => ({ then(cb) { cb(${confirmChoice ? 'true' : 'false'}); } });
+          globalThis.FileReader = class MockReader {
+            readAsText() {
+              this.result = ${JSON.stringify(jsonString)};
+              if (this.onload) this.onload();
+            }
+          };
+          try {
+            handleImportBeansFile({ target: { files: [{}], value: 'mock.json' } });
+          } finally {
+            showBrewConfirm = origConfirm;
+          }
+        })()`, ctx);
+      };
+
+      // Import cancel must NOT touch existing data
+      const importedOne = [{ id: 'bean_imp_1', name: '匯入測試豆', origin: '巴拿馬 · 水洗 · 淺焙', methodRatings: [] }];
+      runImport(JSON.stringify(importedOne), false);
+      assert.equal(vm.runInContext(`getSavedBeans().length`, ctx), 4, 'canceling import must keep original beans untouched');
+
+      // Import bare array + confirm: must fix stale selectedBeanId
+      vm.runInContext(`state.selectedBeanId = 'bean_ghost_999';`, ctx);
+      runImport(JSON.stringify(importedOne), true);
+      assert.equal(vm.runInContext(`getSavedBeans().length`, ctx), 1);
+      assert.equal(vm.runInContext(`getSavedBeans()[0].name`, ctx), '匯入測試豆');
+      assert.equal(vm.runInContext(`state.selectedBeanId`, ctx), 'bean_imp_1', 'invalid selectedBeanId must auto-correct on import');
+      assert.equal(document.getElementById('saved-beans-badge')?.textContent, '1');
+
+      // Re-import exported v1 wrapper -> full roundtrip back to 4 beans
+      runImport(exported.text, true);
+      assert.equal(vm.runInContext(`getSavedBeans().length`, ctx), 4);
+      assert.equal(document.getElementById('saved-beans-badge')?.textContent, '4');
+
+      assert.equal(app.errors.length, 0, `unexpected app errors: ${app.errors.join('; ')}`);
+    } finally {
+      app.destroy();
+    }
+  })
+);
+
+// ---------------------------------------------------------------------------
+// 3. IA structure, L2 removal, 3-view navigation, Esc stack & L1 bean bar
+// ---------------------------------------------------------------------------
+results.push(
+  runSuite('3. IA merge removes L2 cards, renames to Bean Shelf, handles 3-view Esc stack & L1 bean bar', () => {
+    const app = loadBrewCraftApp();
+    try {
+      const { ctx, document } = app;
+
+      // L2 removed cards & abolished tabs
+      assert.equal(document.getElementById('post-brew-feedback-card'), null, 'L2 post-brew card must be removed');
+      assert.equal(document.getElementById('bean-dialin-timeline-card'), null, 'L2 timeline card must be removed');
+      assert.equal(document.getElementById('tab-btn-beans'), null, 'old vault tabs must be abolished');
+      assert.equal(document.getElementById('tab-btn-rate'), null, 'old vault tabs must be abolished');
+      assert.ok(document.getElementById('steps-card'), 'L2 steps card must remain');
+      assert.ok(document.getElementById('sensory-radar-card'), 'L2 sensory radar card must remain');
+
+      // Naming & subtitles
+      const htmlRaw = fs.readFileSync(path.join(REPO_ROOT, 'index.html'), 'utf8');
+      assert.match(htmlRaw, /id="vault-toggle-btn"[\s\S]*?>豆架</, 'entry button must be named 豆架');
+      assert.match(htmlRaw, /豆子 · 沖煮紀錄 · 下一杯建議/, 'subtitle must be present');
+      assert.match(htmlRaw, /豆架備份（原評分庫）/, 'settings backup label must be updated');
+
+      // 3-view stack & Esc order: record -> detail -> list -> close
+      const modal = document.getElementById('recipe-vault-modal');
+      vm.runInContext(`openRecipeVaultModal()`, ctx);
+      assert.equal(modal.dataset.view, 'list');
+      assert.equal(modal.open, true);
+
+      vm.runInContext(`openBeanDetail('bean_default_pink_bomb')`, ctx);
+      assert.equal(modal.dataset.view, 'detail');
+
+      vm.runInContext(`openRecordViewForCurrentBean()`, ctx);
+      assert.equal(modal.dataset.view, 'record');
+      assert.equal(modal.dataset.posture, 'vault');
+
+      const pressEsc = () => {
+        document.dispatchEvent({ type: 'keydown', key: 'Escape', defaultPrevented: false, preventDefault() { this.defaultPrevented = true; } });
+      };
+
+      pressEsc();
+      assert.equal(modal.dataset.view, 'detail', '1st Esc from record must go to detail');
+      assert.equal(modal.open, true);
+
+      pressEsc();
+      assert.equal(modal.dataset.view, 'list', '2nd Esc from detail must go to list');
+      assert.equal(modal.open, true);
+
+      pressEsc();
+      assert.equal(modal.open, false, '3rd Esc from list must close dialog');
+
+      // L1 bean bar: starts unchosen (散沖) -> selecting bean ONLY brings in roastLevel, not method/dose/fine-tune
+      vm.runInContext(`
+        state.selectedBeanId = null;
+        selectMethod('three_stage');
+        onDoseCommit(22);
+        state.tempAdjust = 2;
+        state.ratioAdjust = -0.5;
+        state.customGrind = '細研磨';
+        state.fourSixBackPours = 1;
+        selectRoast('dark');
+        renderL1BeanBar();
+      `, ctx);
+      assert.match(document.getElementById('l1-bean-bar')?.innerHTML || '', /散沖/);
+
+      // Select light-roast bean from L1
+      vm.runInContext(`selectActiveBeanFromL1('bean_default_pink_bomb')`, ctx);
+      assert.equal(vm.runInContext(`state.selectedBeanId`, ctx), 'bean_default_pink_bomb');
+      assert.equal(vm.runInContext(`state.roast`, ctx), 'light', 'L1 bean selection must bring in roastLevel');
+      assert.equal(vm.runInContext(`state.method`, ctx), 'three_stage', 'L1 bean selection must NOT overwrite method');
+      assert.equal(vm.runInContext(`state.dose`, ctx), 22, 'L1 bean selection must NOT overwrite dose');
+      assert.equal(vm.runInContext(`state.tempAdjust`, ctx), 2, 'L1 bean selection must NOT overwrite tempAdjust');
+      assert.equal(vm.runInContext(`state.ratioAdjust`, ctx), -0.5, 'L1 bean selection must NOT overwrite ratioAdjust');
+      assert.equal(vm.runInContext(`state.customGrind`, ctx), '細研磨', 'L1 bean selection must NOT overwrite customGrind');
+      assert.equal(vm.runInContext(`state.fourSixBackPours`, ctx), 1, 'L1 bean selection must NOT overwrite fourSixBackPours');
+      assert.match(document.getElementById('l1-bean-bar')?.innerHTML || '', /耶加雪菲 粉紅炸彈/);
+
+      // Switch back to 散沖
+      vm.runInContext(`selectActiveBeanFromL1(null)`, ctx);
+      assert.equal(vm.runInContext(`state.selectedBeanId`, ctx), null);
+      assert.equal(vm.runInContext(`state.roast`, ctx), 'light', 'switching to 散沖 keeps current roast');
+
+      assert.equal(app.errors.length, 0, `unexpected app errors: ${app.errors.join('; ')}`);
+    } finally {
+      app.destroy();
+    }
+  })
+);
+
+// ---------------------------------------------------------------------------
+// 4. Unified record form (two postures, validation, mutual exclusivity, 0.1 spinbutton, clamp, mini bean, idempotency)
+// ---------------------------------------------------------------------------
+results.push(
+  runSuite('4. Unified record form covers postbrew sheet, manual view, validation, mutual exclusivity, mini bean & idempotency', () => {
+    const app = loadBrewCraftApp();
+    try {
+      const { ctx, document } = app;
+      const modal = document.getElementById('recipe-vault-modal');
+
+      // No method select inside record form (bound to snapshot)
+      assert.equal(document.getElementById('rate-target-method-select'), null, 'method override select must be removed from record form');
+
+      // Open post-brew bottom sheet with actualSec = 222
+      vm.runInContext(`openPostBrewRecordSheet(222)`, ctx);
+      assert.equal(modal.dataset.posture, 'postbrew-sheet');
+      assert.equal(modal.dataset.view, 'record');
+      assert.equal(document.getElementById('record-actual-time-display')?.textContent, '3:42');
+
+      // Empty taste submit blocked with inline hint (post-brew requires taste)
+      const blocked = vm.runInContext(`submitUnifiedBrewRecord()`, ctx);
+      assert.equal(blocked, null, 'post-brew submit without taste tag must be blocked');
+      assert.match(document.getElementById('record-form-hint')?.textContent || '', /味道標籤/);
+
+      // Taste mutual exclusivity: 太酸 + 澀 -> 剛好 clears others -> 太濃 clears 剛好
+      vm.runInContext(`toggleRecordTaste('太酸'); toggleRecordTaste('澀');`, ctx);
+      assert.deepEqual([...vm.runInContext(`recordFormState.tasteTags`, ctx)], ['太酸', '澀']);
+      vm.runInContext(`toggleRecordTaste('剛好');`, ctx);
+      assert.deepEqual([...vm.runInContext(`recordFormState.tasteTags`, ctx)], ['剛好']);
+      vm.runInContext(`toggleRecordTaste('太濃');`, ctx);
+      assert.deepEqual([...vm.runInContext(`recordFormState.tasteTags`, ctx)], ['太濃']);
+
+      // 0.1 star rating spinbutton keyboard + precision check (4.3)
+      vm.runInContext(`setRecordRating(4.0);`, ctx);
+      const spin = document.getElementById('record-rating-control');
+      for (let i = 0; i < 3; i++) {
+        vm.runInContext(`handleRatingKeydown({ key: 'ArrowRight', preventDefault(){} }, 'record')`, ctx);
+      }
+      assert.equal(vm.runInContext(`recordFormState.rating`, ctx), 4.3);
+      assert.equal(spin.getAttribute('aria-valuenow'), '4.3');
+      vm.runInContext(`handleRatingKeydown({ key: 'Home', preventDefault(){} }, 'record')`, ctx);
+      assert.equal(vm.runInContext(`recordFormState.rating`, ctx), 1.0);
+      vm.runInContext(`handleRatingKeydown({ key: 'End', preventDefault(){} }, 'record')`, ctx);
+      assert.equal(vm.runInContext(`recordFormState.rating`, ctx), 5.0);
+      vm.runInContext(`setRecordRating(4.3);`, ctx);
+
+      // Actual time clamp 30..600s
+      vm.runInContext(`adjustRecordActualTime(-999);`, ctx);
+      assert.equal(vm.runInContext(`recordFormState.actualTimeSec`, ctx), 30);
+      vm.runInContext(`adjustRecordActualTime(999);`, ctx);
+      assert.equal(vm.runInContext(`recordFormState.actualTimeSec`, ctx), 600);
+      vm.runInContext(`recordFormState.actualTimeSec = 222; renderRecordActualTimeUI();`, ctx);
+
+      // Skip closes without leaving draft
+      vm.runInContext(`cancelRecordForm()`, ctx);
+      assert.equal(modal.open, false);
+      assert.deepEqual([...vm.runInContext(`recordFormState.tasteTags`, ctx)], []);
+
+      // Re-open postbrew sheet, change bean to Alishan (fixes QA R3 wrong-bean bug), select taste + flavor, double-submit -> ONLY 1 record
+      const beforeAlishanCount = vm.runInContext(`getSavedBeans().find(b => b.id === 'bean_default_alishan').methodRatings.length`, ctx);
+      vm.runInContext(`(() => {
+        openPostBrewRecordSheet(215);
+        const sel = document.getElementById('record-bean-select');
+        sel.value = 'bean_default_alishan';
+        onRecordBeanChange('bean_default_alishan');
+        toggleRecordTaste('太酸');
+        const flBtns = document.querySelectorAll('#record-flavor-picker button');
+        toggleRecordFlavorTag(flBtns[0], '明亮果酸');
+        setRecordRating(4.3);
+        submitUnifiedBrewRecord();
+        submitUnifiedBrewRecord(); // rapid double-click must be ignored!
+      })()`, ctx);
+
+      const afterAlishan = vm.runInContext(`getSavedBeans().find(b => b.id === 'bean_default_alishan')`, ctx);
+      assert.equal(afterAlishan.methodRatings.length, beforeAlishanCount + 1, 'double submit must create only 1 record');
+      const rec = afterAlishan.methodRatings[0];
+      assert.match(rec.id, /^rate_\d+_[a-z0-9]{4}$/, 'rating ID must include random suffix');
+      assert.equal(rec.source, 'postbrew');
+      assert.equal(rec.rating, 4.3);
+      assert.deepEqual([...rec.tasteTags], ['太酸']);
+      assert.deepEqual([...rec.tags], ['明亮果酸'], 'tags must contain flavor ONLY, not taste');
+      assert.equal(rec.comment, '', 'blank comment must stay empty (no auto-generated comment)');
+      assert.equal(vm.runInContext(`state.selectedBeanId`, ctx), 'bean_default_alishan');
+      assert.equal(modal.dataset.posture, 'vault', 'postbrew submit transitions to vault detail posture');
+      assert.equal(modal.dataset.view, 'detail', 'postbrew submit lands on target bean detail view');
+      assert.match(document.getElementById('bean-detail-content')?.innerHTML || '', /剛記錄/);
+      assert.match(document.getElementById('bean-detail-content')?.innerHTML || '', /下一杯單一變因建議/);
+
+      // Manual posture allows submitting without taste tag
+      vm.runInContext(`(() => {
+        openRecordViewForCurrentBean();
+        setRecordRating(4.8);
+        submitUnifiedBrewRecord();
+      })()`, ctx);
+      const recManual = vm.runInContext(`getSavedBeans().find(b => b.id === 'bean_default_alishan').methodRatings[0]`, ctx);
+      assert.equal(recManual.source, 'manual');
+      assert.deepEqual([...recManual.tasteTags], []);
+      assert.notEqual(recManual.id, rec.id, 'sequential records must have distinct IDs');
+
+      // Empty shelf (0 beans) -> mini bean creator unblocks recording (F12)
+      vm.runInContext(`
+        saveBeansToStorage([]);
+        openPostBrewRecordSheet(190);
+      `, ctx);
+      assert.equal(document.getElementById('record-mini-bean-box')?.classList.contains('hidden'), false, 'mini bean box must auto-open when 0 beans');
+      vm.runInContext(`
+        document.getElementById('record-mini-bean-name').value = '迷你新建豆';
+        createMiniBeanInRecordForm();
+        toggleRecordTaste('剛好');
+        submitUnifiedBrewRecord();
+      `, ctx);
+      const miniBeans = vm.runInContext(`getSavedBeans()`, ctx);
+      assert.equal(miniBeans.length, 1);
+      assert.equal(miniBeans[0].name, '迷你新建豆');
+      assert.equal(miniBeans[0].methodRatings.length, 1);
+
+      assert.equal(app.errors.length, 0, `unexpected app errors: ${app.errors.join('; ')}`);
+    } finally {
+      app.destroy();
+    }
+  })
+);
+
+// ---------------------------------------------------------------------------
+// 5. List search (tasteTags), process pills, 3 sorts, best consistency, fourSix apply fix & delete fallback
+// ---------------------------------------------------------------------------
+results.push(
+  runSuite('5. List search (incl. tasteTags), 3 sorts, best consistency, fourSix apply fix & delete fallback', () => {
+    const app = loadBrewCraftApp();
+    try {
+      const { ctx, document } = app;
+
+      const testBeans = [
+        {
+          id: 'b_a',
+          name: '豆 A 日曬',
+          country: '衣索比亞',
+          process: '日曬',
+          roastLevel: 'light',
+          methodRatings: [
+            {
+              id: 'r_a_new_tie',
+              methodKey: 'four_six',
+              methodName: '四六法 (粕谷哲)',
+              rating: 4.5,
+              date: '2026/12/27 11:00',
+              createdAtMs: 3000,
+              tasteTags: ['太酸'],
+              params: { roast: 'light', dose: 15, temp: '93°C', ratio: '1:15', water: '225g', grind: '粗研磨' }, // missing fourSixBackPours
+            },
+            {
+              id: 'r_a_old_tie',
+              methodKey: 'four_six',
+              methodName: '四六法 (粕谷哲)',
+              rating: 4.5,
+              date: '2026/12/20 09:00',
+              createdAtMs: 1000,
+              tasteTags: ['剛好'],
+              params: { roast: 'light', dose: 15, temp: '93°C', ratio: '1:15', water: '225g', grind: '粗研磨' },
+            },
+          ],
+        },
+        {
+          id: 'b_b',
+          name: '豆 B 水洗',
+          country: '肯亞',
+          process: '水洗',
+          roastLevel: 'medium',
+          methodRatings: [
+            {
+              id: 'r_b_1',
+              methodKey: 'single_pour',
+              methodName: '一刀流',
+              rating: 4.9,
+              date: '2026/12/26 08:00',
+              createdAtMs: 2000,
+              tasteTags: ['苦乾'],
+              params: { roast: 'medium', dose: 18, temp: '90°C', ratio: '1:15', water: '270g', grind: '中度研磨' },
+            },
+          ],
+        },
+        {
+          id: 'b_c',
+          name: '豆 C 未沖',
+          country: '巴西',
+          process: '水洗',
+          roastLevel: 'dark',
+          methodRatings: [],
+        },
+      ];
+
+      vm.runInContext(`saveBeansToStorage(${JSON.stringify(testBeans)}); openRecipeVaultModal();`, ctx);
+
+      // Search by tasteTags ('太酸')
+      vm.runInContext(`document.getElementById('vault-search-input').value = '太酸'; renderBeansList();`, ctx);
+      let listHtml = document.getElementById('beans-list-container')?.innerHTML || '';
+      assert.match(listHtml, /豆 A 日曬/);
+      assert.doesNotMatch(listHtml, /豆 B 水洗/);
+
+      // Process filter ('水洗')
+      vm.runInContext(`document.getElementById('vault-search-input').value = ''; selectVaultProcessFilter('水洗');`, ctx);
+      listHtml = document.getElementById('beans-list-container')?.innerHTML || '';
+      assert.doesNotMatch(listHtml, /豆 A 日曬/);
+      assert.match(listHtml, /豆 B 水洗/);
+      assert.match(listHtml, /豆 C 未沖/);
+
+      // Reset filters -> verify 3 sorts
+      const getCardIds = () => {
+        const html = document.getElementById('beans-list-container')?.innerHTML || '';
+        return [...html.matchAll(/data-bean-card="([^"]+)"/g)].map((m) => m[1]);
+      };
+
+      vm.runInContext(`resetVaultFilters();`, ctx);
+      assert.deepEqual(getCardIds(), ['b_a', 'b_b', 'b_c'], 'newest sort preserves array order');
+
+      vm.runInContext(`document.getElementById('vault-sort-select').value = 'recent_brew'; renderBeansList();`, ctx);
+      assert.deepEqual(getCardIds(), ['b_a', 'b_b', 'b_c'], 'recent_brew orders by latest createdAtMs desc, unrated last');
+
+      vm.runInContext(`document.getElementById('vault-sort-select').value = 'highest_rating'; renderBeansList();`, ctx);
+      assert.deepEqual(getCardIds(), ['b_b', 'b_a', 'b_c'], 'highest_rating orders by avg desc, unrated last');
+
+      // Best rating consistency between list card & detail view (tie-break newest -> r_a_new_tie)
+      const listApplyMatch = (document.getElementById('beans-list-container')?.innerHTML || '')
+        .match(/applyMethodRatingParams\('b_a', '([^']+)'\)/);
+      assert.equal(listApplyMatch?.[1], 'r_a_new_tie', 'list card best must tie-break to newest rating');
+      vm.runInContext(`openBeanDetail('b_a')`, ctx);
+      const detailBestId = document.getElementById('detail-best-card')?.dataset.bestRatingId;
+      assert.equal(detailBestId, 'r_a_new_tie', 'detail best must match list card best');
+
+      // fourSixBackPours residue fix: set state.fourSixBackPours = 1, apply legacy record missing fourSixBackPours -> resets to 3
+      vm.runInContext(`
+        state.fourSixBackPours = 1;
+        state.paramSourceTag = '依上杯回饋';
+        applyMethodRatingParams('b_a', 'r_a_new_tie');
+      `, ctx);
+      assert.equal(vm.runInContext(`state.fourSixBackPours`, ctx), 3, 'fourSixBackPours must reset to 3 when missing from applied params');
+      assert.equal(vm.runInContext(`state.paramSourceTag`, ctx), null, 'applyMethodRatingParams must clear paramSourceTag');
+      assert.equal(vm.runInContext(`state.selectedBeanId`, ctx), 'b_a');
+
+      // Deleting currently selected bean falls back to first remaining bean, then null when last bean deleted
+      vm.runInContext(`executeDeleteBean('b_a')`, ctx);
+      assert.equal(vm.runInContext(`state.selectedBeanId`, ctx), 'b_b', 'deleting selected bean falls back to remaining first bean');
+      vm.runInContext(`executeDeleteBean('b_b'); executeDeleteBean('b_c');`, ctx);
+      assert.equal(vm.runInContext(`state.selectedBeanId`, ctx), null, 'deleting last bean sets selectedBeanId to null');
+
+      assert.equal(app.errors.length, 0, `unexpected app errors: ${app.errors.join('; ')}`);
+    } finally {
+      app.destroy();
+    }
+  })
+);
+
+// ---------------------------------------------------------------------------
+// 6. Next-cup suggestion priority order (F6), derived persistence across reload, clamping & Mood Matcher (F13)
+// ---------------------------------------------------------------------------
+results.push(
+  runSuite('6. Next-cup suggestion F6 priority order, derived persistence, clamping & Mood Matcher (F13)', () => {
+    const app1 = loadBrewCraftApp();
+    let persistedRaw = '';
+    try {
+      const { ctx } = app1;
+
+      // Verify strict F6 priority rules
+      const checkSug = (tastes, actual, target) =>
+        vm.runInContext(`buildNextCupSuggestion(${JSON.stringify(tastes)}, ${actual}, ${target})`, ctx);
+
+      assert.equal(checkSug(['澀'], 210, 210).action, 'none');
+      assert.equal(checkSug(['太酸', '澀'], 200, 210).action, 'none', 'astringent must override sour');
+      assert.equal(checkSug(['太酸'], 225, 210).action, 'grind_coarser', 'sour + slow >= 15s -> coarser');
+      assert.equal(checkSug(['太酸'], 224, 210).action, 'grind_finer', 'sour + slow < 15s -> finer');
+      assert.equal(checkSug(['苦乾'], 210, 210).action, 'grind_coarser');
+      assert.equal(checkSug(['太淡'], 210, 210).action, 'ratio_narrow');
+      assert.equal(checkSug(['太濃'], 210, 210).action, 'ratio_wider');
+      assert.equal(checkSug(['剛好'], 210, 210).action, 'none');
+      assert.equal(checkSug(['剛好'], 210, 210).kind, 'good');
+      assert.equal(checkSug([], 210, 210).action, 'none');
+
+      // Record a sour cup in app1, persist, then verify derived suggestion survives fresh app2 reload
+      vm.runInContext(`
+        openPostBrewRecordSheet(210);
+        toggleRecordTaste('太酸');
+        submitUnifiedBrewRecord();
+      `, ctx);
+      persistedRaw = vm.runInContext(`localStorage.getItem(STORAGE_KEY_BEANS)`, ctx);
+
+      // Test ratio clamping & custom steps clearing on applyBeanSuggestion
+      vm.runInContext(`(() => {
+        const beans = getSavedBeans();
+        beans[0].methodRatings.unshift({
+          id: 'rate_weak_clamp',
+          methodKey: 'matsuya',
+          methodName: '松屋流',
+          rating: 3.8,
+          tasteTags: ['太淡'],
+          actualTimeSec: 210,
+          targetTimeSec: 210,
+        });
+        delete beans[0].dismissedSuggestionRatingId;
+        saveBeansToStorage(beans);
+        selectMethod('matsuya'); // baseRatio = 10.0 (MIN_RATIO)
+        state.isCustomSteps = true;
+        state.customStepsData = [{ name: '自訂', amount: 100, durationSec: 60, cumulative: 100 }];
+        applyBeanSuggestion(beans[0].id);
+      })()`, ctx);
+      assert.equal(vm.runInContext(`state.paramSourceTag`, ctx), '依上杯回饋');
+      assert.equal(vm.runInContext(`state.isCustomSteps`, ctx), false, 'ratio suggestion must clear custom steps');
+      assert.equal(
+        vm.runInContext(`getMethodAnchor(state.method, state.roast, state.fourSixBackPours).baseRatio + state.ratioAdjust`, ctx),
+        10.0,
+        'ratio narrow must clamp at MIN_RATIO (10.0)'
+      );
+
+      // F13 Mood Matcher reads methodRatings to exclude rated methods in surprise_twist
+      const moodResult = vm.runInContext(`pickMoodBrew('surprise_twist')`, ctx);
+      assert.ok(moodResult && moodResult.bean && moodResult.method, 'Mood Matcher must still produce valid match');
+
+      assert.equal(app1.errors.length, 0, `unexpected app1 errors: ${app1.errors.join('; ')}`);
+    } finally {
+      app1.destroy();
+    }
+
+    // Fresh app2 reload: derived suggestion must STILL appear (no volatile state)
+    const app2 = loadBrewCraftApp();
+    try {
+      const { ctx } = app2;
+      vm.runInContext(`localStorage.setItem(STORAGE_KEY_BEANS, ${JSON.stringify(persistedRaw)});`, ctx);
+      const sugAfterReload = vm.runInContext(`getBeanNextCupSuggestion(getSavedBeans()[0])`, ctx);
+      assert.ok(sugAfterReload, 'suggestion must be derived on reload');
+      assert.equal(sugAfterReload.action, 'grind_finer');
+
+      // Dismiss persists across calls
+      vm.runInContext(`dismissBeanSuggestion(getSavedBeans()[0].id)`, ctx);
+      assert.equal(vm.runInContext(`getBeanNextCupSuggestion(getSavedBeans()[0])`, ctx), null, 'dismissed suggestion must stay hidden');
+
+      assert.equal(app2.errors.length, 0, `unexpected app2 errors: ${app2.errors.join('; ')}`);
+    } finally {
+      app2.destroy();
+    }
+  })
+);
+
+// ---------------------------------------------------------------------------
+// 7. Hard red-line static audit (zero native dialogs, zero forbidden words, token compliance)
+// ---------------------------------------------------------------------------
+results.push(
+  runSuite('7. Hard red lines: zero native alert/confirm/prompt, zero forbidden words & v2.14 tokens only', () => {
+    const html = fs.readFileSync(path.join(REPO_ROOT, 'index.html'), 'utf8');
+    const readme = fs.readFileSync(path.join(REPO_ROOT, 'README.md'), 'utf8');
+
+    // Zero native alert / confirm / prompt calls in script
+    const scriptBlock = html.slice(html.indexOf('<script>'));
+    assert.doesNotMatch(scriptBlock, /\b(?:window\.)?(?:alert|confirm|prompt)\s*\(/, 'must have zero native alert/confirm/prompt calls');
+
+    // Zero forbidden words in UI/markup (exclude only historical changelog comment if any)
+    assert.doesNotMatch(html, /金杯|黃金比例|極致/, 'index.html must not contain forbidden words (金杯/黃金比例/極致)');
+    const readmeActive = readme.split('## 版本')[0];
+    assert.doesNotMatch(readmeActive, /金杯|黃金比例|極致/, 'README active copy must not contain forbidden words');
+
+    // Reduced-motion & 44px touch targets check in new CSS
+    assert.match(html, /\.vault-view\s*\{\s*animation:\s*none\s*!important;/, 'vault view transitions must respect prefers-reduced-motion');
+    assert.match(html, /@media\s*\(max-width:\s*639px\)[\s\S]*?100dvw[\s\S]*?100dvh/, 'mobile <640px dialog must be 100dvw x 100dvh fullscreen sheet');
+
+    // Verify no new hex codes introduced in v2.15 CSS section
+    const v215CssStart = html.indexOf('/* ===== v2.15.0：豆架三視圖');
+    const v215CssEnd = html.indexOf('/* ===== v2.13.4：全域 prefers-reduced-motion', v215CssStart);
+    assert.ok(v215CssStart !== -1 && v215CssEnd !== -1, 'v2.15.0 CSS block must exist');
+    const v215Css = html.slice(v215CssStart, v215CssEnd);
+    const hexInNewCss = v215Css.match(/#[0-9a-fA-F]{3,8}\b/g) || [];
+    assert.equal(hexInNewCss.length, 0, `v2.15.0 CSS must reuse v2.14 CSS variables only (found raw hex: ${hexInNewCss.join(', ')})`);
+  })
+);
+
+// ---------------------------------------------------------------------------
+// 8. Batch B Suggestion Lifecycle: snapshot lock (QA R4), 3-surface sync, manual invalidation,
+//    gentle copy (剛好/澀/無標籤), all F6 clamps, paramSourceTag & scrollIntoView
+// ---------------------------------------------------------------------------
+results.push(
+  runSuite('8. Batch B lifecycle: snapshot lock, 3-surface sync, manual invalidation, gentle copy & all F6 clamps', () => {
+    const app = loadBrewCraftApp();
+    let appliedPersistedRaw = '';
+    let invalidatedPersistedRaw = '';
+    try {
+      const { ctx, document } = app;
+
+      // Track scrollIntoView calls on #finetune-accordion
+      let fineTuneScrolled = 0;
+      const acc = document.getElementById('finetune-accordion');
+      assert.ok(acc, 'finetune-accordion must exist');
+      const origScroll = acc.scrollIntoView.bind(acc);
+      acc.scrollIntoView = (...args) => {
+        fineTuneScrolled += 1;
+        return origScroll(...args);
+      };
+
+      // 1) Record a sour cup on four_six (light, 15g, 中粗研磨, 1:16) -> verify 3-surface sync + before->after copy
+      vm.runInContext(`
+        selectRoast('light');
+        selectMethod('four_six');
+        onDoseCommit(15);
+        state.customGrind = '中粗研磨';
+        calculateAndRender();
+        openPostBrewRecordSheet(210);
+        const sel = document.getElementById('record-bean-select');
+        sel.value = 'bean_default_pink_bomb';
+        onRecordBeanChange('bean_default_pink_bomb');
+        toggleRecordTaste('太酸');
+        submitUnifiedBrewRecord();
+      `, ctx);
+
+      // All 3 surfaces must show the same pending suggestion
+      const detailHtml1 = document.getElementById('bean-detail-content')?.innerHTML || '';
+      const listHtml1 = document.getElementById('beans-list-container')?.innerHTML || '';
+      const l1Html1 = document.getElementById('l1-bean-bar')?.innerHTML || '';
+      assert.match(detailHtml1, /id="detail-suggestion-card"/, 'detail suggestion card must render');
+      assert.match(detailHtml1, /中粗研磨 → 中度研磨/, 'detail card must display locked before->after values');
+      assert.match(listHtml1, /data-badge="suggestion"/, 'list card badge must sync');
+      assert.match(l1Html1, /data-badge="l1-suggestion"/, 'L1 slim bar badge must sync');
+      assert.match(l1Html1, /建議：研磨細一格/, 'L1 slim bar badge must display concise suggestion');
+
+      // 2) Snapshot lock (QA R4): change main screen to single_pour / dark / 22g / 細研磨,
+      //    then applyBeanSuggestion on pink_bomb -> MUST restore pink_bomb's four_six/light/15g snapshot
+      //    and step grind ONLY from 中粗研磨 -> 中度研磨 (NOT 細研磨 -> 極細研磨)!
+      vm.runInContext(`
+        selectActiveBeanFromL1('bean_default_alishan'); // switch active bean so edits don't invalidate pink_bomb
+        selectMethod('single_pour');
+        selectRoast('dark');
+        onDoseCommit(22);
+        state.customGrind = '細研磨';
+        calculateAndRender();
+        applyBeanSuggestion('bean_default_pink_bomb');
+      `, ctx);
+
+      assert.equal(vm.runInContext(`state.method`, ctx), 'four_six', 'apply must lock to snapshot method');
+      assert.equal(vm.runInContext(`state.roast`, ctx), 'light', 'apply must lock to snapshot roast');
+      assert.equal(vm.runInContext(`state.dose`, ctx), 15, 'apply must lock to snapshot dose');
+      assert.equal(vm.runInContext(`state.effectiveGrind`, ctx), '中度研磨', 'grind_finer must step from snapshot 中粗研磨 -> 中度研磨');
+      assert.equal(vm.runInContext(`state.paramSourceTag`, ctx), '依上杯回饋', 'paramSourceTag must be set');
+      assert.equal(document.getElementById('param-source-pill')?.textContent, '依上杯回饋');
+      assert.ok(fineTuneScrolled >= 1, 'applyBeanSuggestion must scroll to finetune-accordion');
+      assert.equal(vm.runInContext(`getBeanSuggestionLifecycleState(getSavedBeans().find(b => b.id === 'bean_default_pink_bomb'))`, ctx), 'applied');
+
+      // All 3 surfaces must clear immediately after apply
+      vm.runInContext(`openBeanDetail('bean_default_pink_bomb')`, ctx);
+      assert.doesNotMatch(document.getElementById('bean-detail-content')?.innerHTML || '', /id="detail-suggestion-card"/, 'detail card cleared after apply');
+      assert.doesNotMatch(document.getElementById('beans-list-container')?.innerHTML || '', /data-badge="suggestion"/, 'list badge cleared after apply');
+      assert.doesNotMatch(document.getElementById('l1-bean-bar')?.innerHTML || '', /data-badge="l1-suggestion"/, 'L1 badge cleared after apply');
+      appliedPersistedRaw = vm.runInContext(`localStorage.getItem(STORAGE_KEY_BEANS)`, ctx);
+
+      // 3) New record replaces old applied suggestion; unrelated param edit keeps it; related param edit invalidates & syncs all 3 places
+      vm.runInContext(`
+        openPostBrewRecordSheet(210);
+        toggleRecordTaste('苦乾');
+        submitUnifiedBrewRecord();
+      `, ctx);
+      assert.equal(vm.runInContext(`getBeanNextCupSuggestion(getSavedBeans().find(b => b.id === 'bean_default_pink_bomb')).action`, ctx), 'grind_coarser');
+      assert.match(document.getElementById('l1-bean-bar')?.innerHTML || '', /data-badge="l1-suggestion"/);
+
+      // Unrelated edit (temp) must NOT invalidate grind_coarser
+      vm.runInContext(`stepCustomTemp(1);`, ctx);
+      assert.equal(vm.runInContext(`getBeanSuggestionLifecycleState(getSavedBeans().find(b => b.id === 'bean_default_pink_bomb'))`, ctx), 'pending', 'unrelated temp change must keep grind suggestion');
+
+      // Related edit (grind) MUST invalidate grind_coarser and clear all 3 places
+      vm.runInContext(`onCustomGrindSelect('粗研磨');`, ctx);
+      assert.equal(vm.runInContext(`getBeanSuggestionLifecycleState(getSavedBeans().find(b => b.id === 'bean_default_pink_bomb'))`, ctx), 'invalidated', 'manual grind edit must invalidate grind suggestion');
+      assert.equal(vm.runInContext(`getBeanNextCupSuggestion(getSavedBeans().find(b => b.id === 'bean_default_pink_bomb'))`, ctx), null);
+      assert.doesNotMatch(document.getElementById('bean-detail-content')?.innerHTML || '', /id="detail-suggestion-card"/);
+      assert.doesNotMatch(document.getElementById('beans-list-container')?.innerHTML || '', /data-badge="suggestion"/);
+      assert.doesNotMatch(document.getElementById('l1-bean-bar')?.innerHTML || '', /data-badge="l1-suggestion"/);
+      invalidatedPersistedRaw = vm.runInContext(`localStorage.getItem(STORAGE_KEY_BEANS)`, ctx);
+
+      // 4) Ratio suggestion invalidation: unrelated grind keeps it, related ratio invalidates it
+      vm.runInContext(`
+        openPostBrewRecordSheet(210);
+        toggleRecordTaste('太濃');
+        submitUnifiedBrewRecord();
+      `, ctx);
+      assert.equal(vm.runInContext(`getBeanNextCupSuggestion(getSavedBeans().find(b => b.id === 'bean_default_pink_bomb')).action`, ctx), 'ratio_wider');
+      vm.runInContext(`onCustomGrindSelect('中度研磨');`, ctx);
+      assert.equal(vm.runInContext(`getBeanSuggestionLifecycleState(getSavedBeans().find(b => b.id === 'bean_default_pink_bomb'))`, ctx), 'pending', 'unrelated grind change must keep ratio suggestion');
+      vm.runInContext(`stepCustomRatio(0.5);`, ctx);
+      assert.equal(vm.runInContext(`getBeanSuggestionLifecycleState(getSavedBeans().find(b => b.id === 'bean_default_pink_bomb'))`, ctx), 'invalidated', 'manual ratio edit must invalidate ratio suggestion');
+
+      // 5) Gentle copy for 剛好 / 澀 / 無標籤: no forced adjustment, no list/L1 badge
+      vm.runInContext(`
+        openPostBrewRecordSheet(210);
+        toggleRecordTaste('剛好');
+        submitUnifiedBrewRecord();
+      `, ctx);
+      const goodDetail = document.getElementById('bean-detail-content')?.innerHTML || '';
+      assert.match(goodDetail, /is-gentle/, '剛好 must render gentle card');
+      assert.match(goodDetail, /這杯剛好，保持參數再沖一次確認/);
+      assert.match(goodDetail, /保持參數再沖/);
+      assert.doesNotMatch(document.getElementById('beans-list-container')?.innerHTML || '', /data-badge="suggestion"/, '剛好 must NOT show actionable list badge');
+      assert.doesNotMatch(document.getElementById('l1-bean-bar')?.innerHTML || '', /data-badge="l1-suggestion"/, '剛好 must NOT show actionable L1 badge');
+
+      vm.runInContext(`
+        openPostBrewRecordSheet(210);
+        toggleRecordTaste('澀');
+        submitUnifiedBrewRecord();
+      `, ctx);
+      const astDetail = document.getElementById('bean-detail-content')?.innerHTML || '';
+      assert.match(astDetail, /is-gentle/, '澀 must render gentle card');
+      assert.match(astDetail, /暫不改參數/);
+      assert.doesNotMatch(document.getElementById('beans-list-container')?.innerHTML || '', /data-badge="suggestion"/, '澀 must NOT show actionable list badge');
+      assert.doesNotMatch(document.getElementById('l1-bean-bar')?.innerHTML || '', /data-badge="l1-suggestion"/, '澀 must NOT show actionable L1 badge');
+
+      // Manual record with NO taste tags -> no forced suggestion card
+      vm.runInContext(`
+        openRecordViewForCurrentBean();
+        submitUnifiedBrewRecord();
+      `, ctx);
+      assert.doesNotMatch(document.getElementById('bean-detail-content')?.innerHTML || '', /id="detail-suggestion-card"/, 'no-tag record must NOT force suggestion card');
+      assert.match(vm.runInContext(`buildNextCupSuggestion([], 210, 210).title`, ctx), /維持目前參數/);
+
+      // 6) All 4 F6 clamping boundaries: grind finest (0), grind coarsest (7), ratio min (10.0), ratio max (20.0)
+      vm.runInContext(`(() => {
+        const testClamp = (id, taste, params) => {
+          const beans = getSavedBeans();
+          beans[0].methodRatings.unshift({
+            id,
+            methodKey: 'four_six',
+            methodName: '四六法',
+            rating: 3.5,
+            tasteTags: [taste],
+            actualTimeSec: 210,
+            targetTimeSec: 210,
+            params,
+          });
+          delete beans[0].appliedSuggestionRatingId;
+          delete beans[0].dismissedSuggestionRatingId;
+          delete beans[0].invalidatedSuggestionRatingId;
+          saveBeansToStorage(beans);
+          state.isCustomSteps = true;
+          state.customStepsData = [{ name: '自訂', amount: 100, durationSec: 60, cumulative: 100 }];
+          applyBeanSuggestion(beans[0].id);
+        };
+        testClamp('r_clamp_finest', '太酸', { roast: 'light', dose: 15, customGrind: '極細研磨', grind: '極細研磨' });
+      })()`, ctx);
+      assert.equal(vm.runInContext(`state.effectiveGrind`, ctx), '極細研磨', 'grind_finer clamps at 極細研磨');
+
+      vm.runInContext(`(() => {
+        const beans = getSavedBeans();
+        beans[0].methodRatings.unshift({
+          id: 'r_clamp_coarsest', methodKey: 'four_six', methodName: '四六法', rating: 3.5,
+          tasteTags: ['苦乾'], actualTimeSec: 210, targetTimeSec: 210,
+          params: { roast: 'light', dose: 15, customGrind: '粗研磨', grind: '粗研磨' }
+        });
+        delete beans[0].appliedSuggestionRatingId;
+        saveBeansToStorage(beans);
+        applyBeanSuggestion(beans[0].id);
+      })()`, ctx);
+      assert.equal(vm.runInContext(`state.effectiveGrind`, ctx), '粗研磨', 'grind_coarser clamps at 粗研磨');
+
+      vm.runInContext(`(() => {
+        const beans = getSavedBeans();
+        beans[0].methodRatings.unshift({
+          id: 'r_clamp_max_ratio', methodKey: 'four_six', methodName: '四六法', rating: 3.5,
+          tasteTags: ['太濃'], actualTimeSec: 210, targetTimeSec: 210,
+          params: { roast: 'light', dose: 15, ratioAdjust: 4.8, ratio: '1:19.8' }
+        });
+        delete beans[0].appliedSuggestionRatingId;
+        saveBeansToStorage(beans);
+        state.isCustomSteps = true;
+        state.customStepsData = [{ name: '自訂', amount: 100, durationSec: 60, cumulative: 100 }];
+        applyBeanSuggestion(beans[0].id);
+      })()`, ctx);
+      assert.equal(vm.runInContext(`getMethodAnchor(state.method, state.roast, state.fourSixBackPours).baseRatio + state.ratioAdjust`, ctx), 20.0, 'ratio_wider clamps at MAX_RATIO (20.0)');
+      assert.equal(vm.runInContext(`state.isCustomSteps`, ctx), false, 'ratio_wider must clear custom steps');
+
+      assert.equal(app.errors.length, 0, `unexpected app errors: ${app.errors.join('; ')}`);
+    } finally {
+      app.destroy();
+    }
+
+    // Verify applied & invalidated states persist cleanly across fresh reloads
+    const appApplied = loadBrewCraftApp();
+    try {
+      vm.runInContext(`localStorage.setItem(STORAGE_KEY_BEANS, ${JSON.stringify(appliedPersistedRaw)});`, appApplied.ctx);
+      assert.equal(vm.runInContext(`getBeanSuggestionLifecycleState(getSavedBeans().find(b => b.id === 'bean_default_pink_bomb'))`, appApplied.ctx), 'applied');
+      assert.equal(vm.runInContext(`getBeanNextCupSuggestion(getSavedBeans().find(b => b.id === 'bean_default_pink_bomb'))`, appApplied.ctx), null);
+    } finally {
+      appApplied.destroy();
+    }
+
+    const appInvalidated = loadBrewCraftApp();
+    try {
+      vm.runInContext(`localStorage.setItem(STORAGE_KEY_BEANS, ${JSON.stringify(invalidatedPersistedRaw)});`, appInvalidated.ctx);
+      assert.equal(vm.runInContext(`getBeanSuggestionLifecycleState(getSavedBeans().find(b => b.id === 'bean_default_pink_bomb'))`, appInvalidated.ctx), 'invalidated');
+      assert.equal(vm.runInContext(`getBeanNextCupSuggestion(getSavedBeans().find(b => b.id === 'bean_default_pink_bomb'))`, appInvalidated.ctx), null);
+    } finally {
+      appInvalidated.destroy();
+    }
+  })
+);
+
+// ---------------------------------------------------------------------------
+// 9. Trend dots (chronological order, latest/best ring, bounds) & recent_brew sort (zh-TW locale dates)
+// ---------------------------------------------------------------------------
+results.push(
+  runSuite('9. Trend dots chronological order/markers & recent_brew sort (incl. zh-TW locale dates)', () => {
+    const app = loadBrewCraftApp();
+    try {
+      const { ctx, document } = app;
+
+      const sortBeans = [
+        {
+          id: 'bean_zh_am',
+          name: '上午豆',
+          country: '衣索比亞',
+          process: '水洗',
+          roastLevel: 'light',
+          methodRatings: [
+            { id: 'legacy_am', methodKey: 'four_six', rating: 4.1, date: '2026/11/14 上午9:15' },
+          ],
+        },
+        {
+          id: 'bean_zh_pm',
+          name: '下午豆',
+          country: '肯亞',
+          process: '水洗',
+          roastLevel: 'light',
+          methodRatings: [
+            { id: 'legacy_pm_latest', methodKey: 'four_six', rating: 4.2, date: '2026/11/14 下午2:30' },
+            { id: 'legacy_pm_best', methodKey: 'hoffmann', rating: 4.9, date: '2026/11/10 上午8:00' },
+            { id: 'legacy_pm_first', methodKey: 'single_pour', rating: 3.5, date: '2026/11/01 上午8:00' },
+          ],
+        },
+        {
+          id: 'bean_unrated',
+          name: '未沖豆',
+          country: '巴西',
+          process: '日曬',
+          roastLevel: 'medium',
+          methodRatings: [],
+        },
+      ];
+
+      vm.runInContext(`saveBeansToStorage(${JSON.stringify(sortBeans)}); openRecipeVaultModal();`, ctx);
+      vm.runInContext(`document.getElementById('vault-sort-select').value = 'recent_brew'; renderBeansList();`, ctx);
+      const listHtml = document.getElementById('beans-list-container')?.innerHTML || '';
+      const ids = [...listHtml.matchAll(/data-bean-card="([^"]+)"/g)].map((m) => m[1]);
+      assert.deepEqual(ids, ['bean_zh_pm', 'bean_zh_am', 'bean_unrated'], 'recent_brew must sort zh-TW PM > AM > unrated');
+
+      // Open detail for bean_zh_pm (3 cups) -> verify 3 trend dots in chronological order (Round 1..3)
+      vm.runInContext(`openBeanDetail('bean_zh_pm')`, ctx);
+      const dots = document.querySelectorAll('#bean-detail-content .detail-trend-dot');
+      assert.equal(dots.length, 3, 'trend dots count must match cup count');
+      assert.equal(dots[0].dataset.round, '1');
+      assert.equal(dots[0].dataset.score, '3.5');
+      assert.equal(dots[0].classList.contains('is-best'), false);
+      assert.equal(dots[0].classList.contains('is-latest'), false);
+
+      assert.equal(dots[1].dataset.round, '2');
+      assert.equal(dots[1].dataset.score, '4.9');
+      assert.equal(dots[1].classList.contains('is-best'), true, 'Round 2 (4.9) must carry is-best ring');
+      assert.equal(dots[1].classList.contains('is-latest'), false);
+
+      assert.equal(dots[2].dataset.round, '3');
+      assert.equal(dots[2].dataset.score, '4.2');
+      assert.equal(dots[2].classList.contains('is-latest'), true, 'Round 3 (newest) must carry is-latest highlight');
+      assert.equal(dots[2].classList.contains('is-best'), false);
+
+      assert.equal(app.errors.length, 0, `unexpected app errors: ${app.errors.join('; ')}`);
+    } finally {
+      app.destroy();
+    }
+  })
+);
+
+const failed = results.filter((ok) => !ok).length;
+console.log('');
+if (failed > 0) {
+  console.error(`FAIL: ${failed}/${results.length} suites failed.`);
+  process.exit(1);
+}
+console.log(`PASS: All ${results.length} v2.15.0 Bean Shelf / Vault Merge suites passed (0 app errors)`);
