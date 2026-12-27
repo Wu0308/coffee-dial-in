@@ -1,4 +1,4 @@
-const APP_VERSION = '2.13.4';
+const APP_VERSION = '2.14.0';
 const CACHE_PREFIX = 'brewcraft-cache-';
 const CACHE_NAME = `${CACHE_PREFIX}v${APP_VERSION}`;
 
