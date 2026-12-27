@@ -342,7 +342,7 @@
       to { opacity: 1; transform: scale(1); }
     }
     @keyframes zenRingDrawIn {
-      from { opacity: 0.15; stroke-dashoffset: 641; }
+      from { opacity: 0.15; stroke-dashoffset: 666.018; }
       to { opacity: 1; }
     }
     dialog#zen-barista-modal.zen-entering .zen-enter-summary {
@@ -356,6 +356,12 @@
     }
     #zen-progress-ring-arc {
       transition: stroke-dashoffset 0.45s cubic-bezier(0.22, 1, 0.36, 1), stroke 0.35s ease;
+    }
+    #zen-pour-marker-tick {
+      transition: stroke 0.2s ease;
+    }
+    #zen-pour-marker-dot {
+      transition: fill 0.2s ease;
     }
     /* Dark warm-brown adaptation for reused morphing dripper cutaway inside Zen mode */
     #zen-dripper-host #zen-morph-wall {
@@ -395,7 +401,9 @@
       dialog#zen-barista-modal.zen-entering #zen-progress-ring-arc {
         animation: none !important;
       }
-      #zen-progress-ring-arc {
+      #zen-progress-ring-arc,
+      #zen-pour-marker-tick,
+      #zen-pour-marker-dot {
         transition: none !important;
       }
     }
@@ -1234,7 +1242,37 @@
       bottom: max(20px, env(safe-area-inset-bottom));
     }
     #zen-barista-modal #brew-notice-stack {
-      bottom: calc(92px + env(safe-area-inset-bottom));
+      top: calc(60px + env(safe-area-inset-top));
+      bottom: auto;
+      left: 12px;
+      right: 12px;
+      max-width: none;
+      align-items: center;
+      gap: 6px;
+    }
+    #zen-barista-modal .brew-notice-item {
+      max-width: min(100%, 348px);
+      padding: 4px 10px 4px 12px;
+      border-radius: 12px;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      line-height: 1.3;
+      transform: translateY(-8px);
+    }
+    #zen-barista-modal .brew-notice-item > svg {
+      width: 14px;
+      height: 14px;
+      margin-top: 0;
+    }
+    #zen-barista-modal .brew-notice-close {
+      width: 20px;
+      height: 20px;
+      margin-top: 0;
+      margin-right: -2px;
+    }
+    #zen-barista-modal .brew-notice-item.is-visible {
+      transform: translateY(0);
     }
     @media (min-width: 1024px) {
       #brew-notice-stack {
@@ -1522,18 +1560,109 @@
       }
     }
 
-    /* 沖煮模式矮螢幕緊湊配置：優先保住下一步與主按鈕可見 */
-    @media (max-height: 660px) {
+    /* 沖煮模式高度自適應緊湊配置：確保計時中（含重設鈕）與長下一步名稱在 360×640 / 360×740 / 390×700 皆完整可見 */
+    @media (max-height: 780px) {
+      #zen-barista-modal:where(.zen-timer-active) #zen-stage-main {
+        gap: 0.375rem;
+        padding-top: 0.125rem;
+        padding-bottom: 0.375rem;
+      }
+      #zen-barista-modal:where(.zen-timer-active) #zen-ring-wrap {
+        width: 176px;
+        height: 176px;
+      }
+      #zen-barista-modal:where(.zen-timer-active) #zen-target-water {
+        font-size: 70px;
+      }
+      #zen-barista-modal:where(.zen-timer-active) #zen-timer-digits {
+        font-size: 34px;
+      }
+      #zen-barista-modal:where(.zen-timer-active) #zen-dripper-host {
+        width: 96px;
+        height: 92px;
+      }
+      #zen-barista-modal:where(.zen-timer-active) #zen-choreography-host {
+        width: 92px;
+        height: 92px;
+      }
+      #zen-barista-modal:where(.zen-timer-active) #zen-curve-box {
+        height: 46px;
+      }
+    }
+    @media (max-height: 710px) {
       #zen-barista-modal #zen-stage-main {
-        gap: 0.5rem;
+        gap: 0.25rem;
+        padding-top: 0.125rem;
+        padding-bottom: 0.375rem;
+      }
+      #zen-barista-modal #zen-ring-wrap {
+        width: 156px;
+        height: 156px;
+      }
+      #zen-barista-modal #zen-target-water {
+        font-size: 62px;
+      }
+      #zen-barista-modal #zen-timer-digits {
+        font-size: 30px;
+        margin-top: 2px;
+      }
+      #zen-barista-modal #zen-choreography-label {
+        font-size: 20px;
+      }
+      #zen-barista-modal #zen-dripper-host {
+        width: 84px;
+        height: 80px;
+      }
+      #zen-barista-modal #zen-choreography-host {
+        width: 80px;
+        height: 80px;
+      }
+      #zen-barista-modal #zen-curve-box {
+        height: 40px;
+      }
+    }
+    @media (max-height: 660px) {
+      #zen-barista-modal header {
+        padding-top: max(0.375rem, env(safe-area-inset-top));
+        padding-bottom: 0;
+      }
+      #zen-barista-modal #brew-notice-stack {
+        top: calc(52px + env(safe-area-inset-top));
+      }
+      #zen-barista-modal #zen-stage-main {
+        gap: 0.25rem;
         padding-top: 0.25rem;
-        padding-bottom: 0.25rem;
+        padding-bottom: 0.5rem;
       }
-      #zen-barista-modal #zen-target-water-display {
-        font-size: clamp(2.5rem, 8vh, 3.75rem);
+      #zen-barista-modal #zen-ring-wrap {
+        width: 132px;
+        height: 132px;
       }
-      #zen-barista-modal #zen-live-visual-row svg {
-        max-height: 112px;
+      #zen-barista-modal #zen-target-water {
+        font-size: 50px;
+      }
+      #zen-barista-modal #zen-timer-digits {
+        font-size: 26px;
+        margin-top: 2px;
+      }
+      #zen-barista-modal #zen-choreography-label {
+        font-size: 17px;
+      }
+      #zen-barista-modal #zen-dripper-host {
+        width: 68px;
+        height: 64px;
+      }
+      #zen-barista-modal #zen-choreography-host {
+        width: 64px;
+        height: 64px;
+      }
+      #zen-barista-modal #zen-curve-box {
+        height: 34px;
+      }
+      #zen-barista-modal #zen-footer {
+        padding-top: 0.25rem;
+        padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+        gap: 0.25rem;
       }
     }
 
@@ -2273,6 +2402,327 @@
       height: 100%;
       transform: translateY(-50%);
     }
+
+    /* ===== v2.13.4：首頁沖煮步驟預覽卡（A 案直式時間軸食譜表） ===== */
+    .step-tl-summary {
+      font-size: 12.5px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 4px 6px;
+      padding-bottom: 10px;
+      border-bottom: 1px dashed var(--line);
+      margin-bottom: 2px;
+    }
+    .step-tl-summary b {
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 700;
+    }
+    /* v2.13.4 追加：A+B 節奏條（卡頭下方橫條分段＋刻度＋圖例） */
+    .step-rhythm-wrap {
+      margin: 10px 0 8px;
+    }
+    .step-rhythm-wrap.is-empty {
+      display: none;
+    }
+    .step-rhythm-bar {
+      display: flex;
+      align-items: stretch;
+      gap: 2px;
+      height: 28px;
+      margin: 0 0 4px;
+      border-radius: 7px;
+      overflow: hidden;
+      font-variant-numeric: tabular-nums;
+      user-select: none;
+    }
+    .step-rhythm-bar.is-empty {
+      display: none;
+    }
+    .step-rhythm-seg {
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      font-size: 10.5px;
+      font-weight: 700;
+      line-height: 1;
+      white-space: nowrap;
+      overflow: hidden;
+      letter-spacing: -0.01em;
+      transition: opacity 0.2s ease, filter 0.2s ease;
+    }
+    .step-rhythm-seg-label {
+      display: block;
+      min-width: 0;
+      max-width: 100%;
+      box-sizing: border-box;
+      padding: 0 2px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .step-rhythm-seg.is-pour-a {
+      background: #8E5228;
+      color: #FFFDF9;
+    }
+    .step-rhythm-seg.is-pour-b {
+      background: #DF9F53;
+      color: #2B1D14;
+    }
+    .step-rhythm-seg.is-wait {
+      background: #EFE7DC;
+      color: #5E4B3C;
+      box-shadow: inset 0 0 0 1px #DFD3C3;
+    }
+    .step-rhythm-seg.is-done {
+      opacity: 0.55;
+    }
+    .step-rhythm-seg.is-active {
+      filter: brightness(1.06);
+      box-shadow: inset 0 0 0 1.5px var(--ink);
+    }
+    .step-rhythm-scale {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 11px;
+      line-height: 1.35;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 4px;
+    }
+    .step-rhythm-scale-end {
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+    .step-rhythm-scale-mid {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      text-align: center;
+    }
+    .step-rhythm-legend {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 4px 12px;
+      font-size: 11px;
+      line-height: 1.35;
+      color: var(--muted);
+    }
+    .step-rhythm-legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+    .step-rhythm-swatch {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      flex-shrink: 0;
+    }
+    .step-rhythm-swatch.is-pour {
+      background: linear-gradient(135deg, #8E5228 0%, #DF9F53 100%);
+    }
+    .step-rhythm-swatch.is-wait {
+      background: #EFE7DC;
+      box-shadow: inset 0 0 0 1px #DFD3C3;
+    }
+    .step-tl-list {
+      display: block;
+    }
+    .step-tl-row {
+      display: grid;
+      grid-template-columns: 52px 18px minmax(0, 1fr) auto;
+      gap: 0 8px;
+      padding: 11px 0;
+      border-bottom: 1px solid #F0E4D2;
+      align-items: start;
+      font-variant-numeric: tabular-nums;
+    }
+    .step-tl-row:last-of-type {
+      border-bottom: 0;
+    }
+    .step-tl-time {
+      font-size: 13px;
+      font-weight: 700;
+      color: #B97A2E;
+      padding-top: 1px;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+    .step-tl-rail {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-self: stretch;
+    }
+    .step-tl-rail::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      top: -11.5px;
+      bottom: -12px;
+      width: 2px;
+      background: var(--line);
+      z-index: 0;
+    }
+    .step-tl-row:first-of-type .step-tl-rail::before {
+      top: 9.5px;
+    }
+    .step-tl-row:last-of-type .step-tl-rail::before {
+      bottom: auto;
+      height: 21px;
+    }
+    .step-tl-row:only-of-type .step-tl-rail::before {
+      display: none;
+    }
+    .step-tl-dot {
+      position: relative;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--amber);
+      border: 2px solid var(--surface);
+      box-shadow: 0 0 0 1.5px var(--amber);
+      margin-top: 4px;
+      z-index: 1;
+      flex-shrink: 0;
+    }
+    .step-tl-row.is-active .step-tl-dot {
+      background: #B4703A;
+      box-shadow: 0 0 0 3px rgba(224, 164, 88, 0.35);
+    }
+    .step-tl-row.is-done .step-tl-dot {
+      background: #059669;
+      box-shadow: 0 0 0 1.5px #059669;
+    }
+    .step-tl-row.is-active {
+      background: rgba(250, 246, 240, 0.85);
+      border-radius: 10px;
+      padding-left: 6px;
+      padding-right: 6px;
+      margin-left: -6px;
+      margin-right: -6px;
+    }
+    .step-tl-row.is-done {
+      opacity: 0.78;
+    }
+    .step-tl-main {
+      min-width: 0;
+    }
+    .step-tl-name-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px 6px;
+      min-width: 0;
+    }
+    .step-tl-name {
+      font-size: 14.5px;
+      font-weight: 700;
+      line-height: 1.45;
+      color: var(--ink);
+      overflow-wrap: anywhere;
+    }
+    .step-tl-act {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.55;
+      margin-top: 2px;
+      overflow-wrap: anywhere;
+    }
+    .step-tl-amt {
+      text-align: right;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+    .step-tl-amt b {
+      display: block;
+      font-size: 15.5px;
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--ink);
+    }
+    .step-tl-amt small {
+      display: block;
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 1px;
+      white-space: nowrap;
+    }
+    .step-tl-note {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.6;
+      padding: 10px 2px 2px;
+      border-top: 1px dashed var(--line);
+      margin-top: 2px;
+    }
+    @media (max-width: 380px) {
+      .step-tl-row {
+        grid-template-columns: 44px 16px minmax(0, 1fr) auto;
+        gap: 0 6px;
+      }
+      .step-tl-time {
+        font-size: 12.5px;
+      }
+      .step-tl-amt b {
+        font-size: 14.5px;
+      }
+    }
+
+    /* ===== v2.13.4：全域 prefers-reduced-motion 全覆蓋 ===== */
+    @media (prefers-reduced-motion: reduce) {
+      html, body, * {
+        scroll-behavior: auto !important;
+      }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      .choreo-anim,
+      .director-anim,
+      .director-stream-anim,
+      .director-drop-1,
+      .director-drop-2,
+      .director-bloom-dome,
+      .anim-step-card,
+      .anim-mood-pop,
+      .hero-water-pop,
+      .odometer-roll-up,
+      .odometer-roll-down,
+      .roast-stage.is-roasting .roast-bean-visual,
+      .roast-stage.is-roasting .roast-heat-glow {
+        animation: none !important;
+      }
+      .inspire-flip-card,
+      .method-cutaway-card,
+      .brew-notice-item,
+      .wheel-value-bubble,
+      .haptic-pulse-target,
+      .haptic-pulse-medium,
+      .haptic-pulse-strong,
+      .finetune-panel,
+      .finetune-chevron,
+      .l2-expand-chevron,
+      .decision-pill,
+      #roast-aura-warm,
+      #roast-aura-ice {
+        transition: none !important;
+      }
+    }
   </style>
 </head>
 <body class="min-h-screen py-8 px-4 sm:px-6 lg:px-8">
@@ -2303,7 +2753,7 @@
             BrewCraft
             <span class="w-1.5 h-1.5 rounded-full bg-[var(--accent)] inline-block"></span>
           </h1>
-          <span class="px-1.5 py-0.5 rounded-full bg-[var(--surface)] border border-[var(--line)] text-[10px] sm:text-[11px] font-mono-num font-semibold text-[var(--muted)] leading-none whitespace-nowrap flex-shrink-0" title="目前系統版本">v2.13.3</span>
+          <span class="px-1.5 py-0.5 rounded-full bg-[var(--surface)] border border-[var(--line)] text-[10px] sm:text-[11px] font-mono-num font-semibold text-[var(--muted)] leading-none whitespace-nowrap flex-shrink-0" title="目前系統版本">v2.13.4</span>
         </div>
       </div>
 
@@ -2799,11 +3249,11 @@
       <!-- ========================================== -->
       <section id="layer-2-details" class="l2-column space-y-6 min-w-0" aria-label="步驟明細與視覺導引">
 
-        <!-- L2-2：沖煮步驟明細 -->
+        <!-- L2-2：沖煮步驟預覽卡（A 案直式時間軸食譜表） -->
         <div class="brew-card" id="steps-card">
-          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-            <div class="flex items-center gap-2 flex-wrap">
-              <h2 class="text-[17px] font-bold text-[var(--ink)] m-0">沖煮步驟</h2>
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+            <div class="flex items-center gap-2 flex-wrap min-w-0">
+              <h2 class="text-[17px] font-bold text-[var(--ink)] m-0">沖煮步驟預覽</h2>
               <span id="guide-method-name" class="text-[13px] font-semibold text-[var(--accent-deep)]">四六法</span>
               <span id="custom-steps-badge" class="hidden px-2 py-0.5 rounded-full bg-[#F3EAE0] text-[var(--accent-deep)] text-[11px] font-bold">自訂步驟</span>
               <span id="steps-all-complete-badge" class="hidden px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-500/30 text-[11px] font-bold flex items-center gap-1">
@@ -2814,7 +3264,7 @@
               </span>
             </div>
 
-            <div class="flex flex-wrap items-center gap-2" data-timer-lock="true">
+            <div class="flex flex-wrap items-center gap-1.5" data-timer-lock="true">
               <button type="button" id="toggle-custom-steps-btn" onclick="toggleCustomStepsMode()"
                       class="min-h-[44px] px-3 py-1.5 rounded-[12px] border border-[var(--line)] bg-[var(--bg)] hover:bg-[#EFE6DB] text-[var(--ink)] text-[13px] font-medium transition flex items-center gap-1.5 cursor-pointer">
                 <span id="custom-steps-btn-icon">
@@ -2837,16 +3287,35 @@
             </div>
           </div>
 
-          <!-- 注水階段時間軌 -->
-          <div id="steps-timeline-container" class="relative pl-6 sm:pl-8 before:absolute before:left-3 sm:before:left-3.5 before:top-4 before:bottom-4 before:w-0.5 before:bg-[var(--line)] space-y-3 my-3">
-            <!-- 動態注入時間軌節點卡片 -->
+          <!-- 卡頭摘要：總水量・總時長・段數 -->
+          <div id="steps-preview-summary" class="step-tl-summary">
+            <span>總水量 <b id="steps-preview-total-water">225g</b></span>
+            <span aria-hidden="true">·</span>
+            <span>約 <b id="total-time-estimate">3:30</b></span>
+            <span aria-hidden="true">·</span>
+            <span><b id="steps-preview-count">5</b> 段</span>
           </div>
 
-          <!-- 底端：預估總時間 -->
-          <div class="mt-4 pt-3.5 border-t border-[var(--line)] flex items-center justify-between">
-            <div class="text-[13px] text-[var(--muted)] font-medium">預估總時間</div>
-            <div class="text-[17px] font-bold text-[var(--ink)] font-mono-num" id="total-time-estimate">約 2:45</div>
+          <!-- 節奏條：橫條分段呈現各段時長比例（A+B 混搭） -->
+          <div id="steps-rhythm-wrap" class="step-rhythm-wrap">
+            <div id="steps-rhythm-bar" class="step-rhythm-bar" aria-hidden="true"></div>
+            <div id="steps-rhythm-scale" class="step-rhythm-scale" aria-hidden="true">
+              <span class="step-rhythm-scale-end">0:00</span>
+              <span class="step-rhythm-scale-mid">節奏比例（寬＝時長）</span>
+              <span id="steps-rhythm-scale-end" class="step-rhythm-scale-end">3:30</span>
+            </div>
+            <div id="steps-rhythm-legend" class="step-rhythm-legend" aria-hidden="true">
+              <span class="step-rhythm-legend-item"><span class="step-rhythm-swatch is-pour"></span>注水段</span>
+              <span class="step-rhythm-legend-item"><span class="step-rhythm-swatch is-wait"></span>等待段</span>
+            </div>
           </div>
+
+          <!-- 直式時間軸食譜表（編輯模式切回自訂步驟卡片） -->
+          <div id="steps-timeline-container" class="step-tl-list">
+            <!-- 動態注入直式時間軸列 -->
+          </div>
+
+          <div class="step-tl-note">沖前先掃一遍節奏；開始沖煮後進沖煮模式看大字克數。</div>
         </div>
 
         <!-- L2-2：風味光譜五軸（連續相對傾向，非量測值） -->
@@ -3082,7 +3551,7 @@
     <footer id="app-footer" class="mt-10 py-4 border-t border-[var(--line)] text-center text-[13px] text-[var(--muted)]">
       <div class="flex items-center justify-center gap-2">
         <span class="font-outfit font-bold text-[15px] tracking-tight text-[var(--ink)]">BrewCraft</span>
-        <span class="px-1.5 py-0.5 rounded-full bg-[var(--surface)] border border-[var(--line)] text-[11px] font-mono-num font-semibold text-[var(--muted)]" title="目前系統版本">v2.13.3</span>
+        <span class="px-1.5 py-0.5 rounded-full bg-[var(--surface)] border border-[var(--line)] text-[11px] font-mono-num font-semibold text-[var(--muted)]" title="目前系統版本">v2.13.4</span>
       </div>
     </footer>
 
@@ -3112,27 +3581,34 @@
       </div>
 
       <!-- 頂部極小配方摘要與關閉 -->
-      <header class="zen-enter-summary px-4 sm:px-8 pt-[max(0.75rem,env(safe-area-inset-top))] pb-1 flex items-center justify-between gap-2 flex-shrink-0">
-        <div class="flex items-center gap-2 min-w-0 flex-1">
+      <header class="zen-enter-summary px-3 sm:px-8 pt-[max(0.75rem,env(safe-area-inset-top))] pb-1 flex items-center justify-between gap-1.5 flex-shrink-0">
+        <div class="flex items-center gap-1.5 min-w-0 flex-1">
           <h1 id="zen-modal-title" class="sr-only">沖煮模式</h1>
           <span id="zen-status-dot" class="w-1.5 h-1.5 rounded-full bg-amber-400/80 flex-shrink-0" aria-hidden="true"></span>
-          <span id="zen-recipe-summary" class="text-xs text-[#A39285] font-mono truncate min-w-0">
-            四六法 · 15g : 225g (1:15)
+          <span id="zen-recipe-summary" class="text-[11px] sm:text-xs text-[#A39285] font-mono tracking-tight whitespace-nowrap min-w-0">
+            四六法 · 15g:225g (1:15)
           </span>
           <span id="zen-status-title" class="sr-only">準備沖煮</span>
         </div>
 
-        <div class="flex items-center gap-1 flex-shrink-0">
+        <div class="flex items-center gap-0 sm:gap-1 flex-shrink-0">
           <button type="button" onclick="toggleHaptics()" id="zen-haptics-btn"
                   aria-pressed="true" aria-label="震動回饋：開啟，點擊關閉"
-                  class="min-h-[44px] min-w-[44px] px-2.5 rounded-full text-amber-400/95 hover:text-[#FAF6F2] hover:bg-white/5 transition flex items-center justify-center text-[11px] font-semibold tracking-tight whitespace-nowrap cursor-pointer"
-                  title="開關震動回饋（與音效獨立）">
-            <span id="zen-haptics-text">震動開</span>
+                  class="min-h-[44px] min-w-[44px] w-11 h-11 rounded-full text-amber-400/95 hover:text-[#FAF6F2] hover:bg-white/5 transition flex items-center justify-center cursor-pointer"
+                  title="震動回饋：開啟（與音效獨立）">
+            <span id="zen-haptics-icon">
+              <svg class="w-4 h-4 text-amber-400/95" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="7" y="4" width="10" height="16" rx="2"></rect>
+                <path d="M3 8.5v7"></path>
+                <path d="M21 8.5v7"></path>
+              </svg>
+            </span>
+            <span id="zen-haptics-text" class="sr-only">震動開</span>
           </button>
 
           <button type="button" onclick="toggleAudio()" id="zen-audio-btn"
                   aria-label="切換提示音"
-                  class="min-h-[44px] min-w-[44px] rounded-full text-[#A39285] hover:text-[#FAF6F2] hover:bg-white/5 transition flex items-center justify-center cursor-pointer"
+                  class="min-h-[44px] min-w-[44px] w-11 h-11 rounded-full text-[#A39285] hover:text-[#FAF6F2] hover:bg-white/5 transition flex items-center justify-center cursor-pointer"
                   title="開關提示音">
             <span id="zen-audio-icon">
               <svg class="w-4 h-4 text-amber-400/90" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -3145,7 +3621,7 @@
           </button>
 
           <button type="button" onclick="closeZenBaristaMode()" aria-label="退出沖煮模式"
-                  class="min-h-[44px] min-w-[44px] rounded-full text-[#A39285] hover:text-[#FAF6F2] hover:bg-white/5 transition flex items-center justify-center cursor-pointer"
+                  class="min-h-[44px] min-w-[44px] w-11 h-11 rounded-full text-[#A39285] hover:text-[#FAF6F2] hover:bg-white/5 transition flex items-center justify-center cursor-pointer"
                   title="退出沖煮模式 (Esc)">
             <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <line x1="18" y1="6" x2="6" y2="18"></line>
@@ -3156,14 +3632,19 @@
       </header>
 
       <!-- 中央單一焦點舞台 -->
-      <div class="flex-1 min-h-0 flex flex-col items-center justify-evenly px-4 sm:px-8 py-1 max-w-lg mx-auto w-full gap-2 overflow-y-auto overscroll-contain">
+      <div id="zen-stage-main" class="flex-1 min-h-0 flex flex-col items-center justify-evenly px-4 sm:px-8 py-1 pb-2 max-w-lg mx-auto w-full gap-2 overflow-y-auto overscroll-contain">
 
         <!-- 1. 主數字（目標累計克數 + 琥珀進度環）與次要時間（上下排列） -->
         <div class="zen-enter-hero flex flex-col items-center justify-center w-full">
-          <div class="relative w-[204px] h-[204px] sm:w-[244px] sm:h-[244px] flex items-center justify-center">
-            <svg id="zen-progress-ring-svg" viewBox="0 0 220 220" class="absolute inset-0 w-full h-full -rotate-90 pointer-events-none" aria-hidden="true">
-              <circle cx="110" cy="110" r="102" fill="none" stroke="#281E17" stroke-width="3.5"></circle>
-              <circle id="zen-progress-ring-arc" cx="110" cy="110" r="102" fill="none" stroke="#F59E0B" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="640.885" stroke-dashoffset="640.885"></circle>
+          <div id="zen-ring-wrap" class="relative w-[204px] h-[204px] sm:w-[244px] sm:h-[244px] flex items-center justify-center">
+            <svg id="zen-progress-ring-svg" viewBox="-10 -10 240 240" class="absolute inset-0 w-full h-full -rotate-90 pointer-events-none" aria-hidden="true">
+              <circle id="zen-wait-zone-arc" cx="110" cy="110" r="106" fill="none" stroke="#5A4633" stroke-opacity="0.65" stroke-width="6"></circle>
+              <circle id="zen-pour-zone-arc" cx="110" cy="110" r="106" fill="none" stroke="#E0A458" stroke-opacity="0.48" stroke-width="6" stroke-dasharray="666.018" stroke-dashoffset="666.018"></circle>
+              <circle id="zen-progress-ring-arc" cx="110" cy="110" r="106" fill="none" stroke="#FCD34D" stroke-opacity="0.96" stroke-width="6" stroke-linecap="round" stroke-dasharray="666.018" stroke-dashoffset="666.018"></circle>
+              <g id="zen-pour-marker" aria-hidden="true">
+                <line id="zen-pour-marker-tick" x1="211" y1="110" x2="221.5" y2="110" stroke="#FAF6F0" stroke-width="3" stroke-linecap="round"></line>
+                <circle id="zen-pour-marker-dot" cx="216" cy="110" r="4.2" fill="#FAF6F0"></circle>
+              </g>
             </svg>
 
             <div class="relative z-10 flex flex-col items-center justify-center text-center">
@@ -3227,7 +3708,7 @@
           </div>
 
           <!-- 常駐流速曲線 SVG -->
-          <div class="w-full h-14 sm:h-16 rounded-xl bg-[#1A130F]/80 border border-[#2C2019] px-1.5 py-1">
+          <div id="zen-curve-box" class="w-full h-14 sm:h-16 rounded-xl bg-[#1A130F]/80 border border-[#2C2019] px-1.5 py-1">
             <svg id="zen-water-curve-svg" viewBox="0 0 700 180" preserveAspectRatio="none" class="w-full h-full overflow-visible select-none" aria-hidden="true">
               <defs>
                 <linearGradient id="zenCurveGrad" x1="0" y1="0" x2="0" y2="1">
@@ -3246,25 +3727,25 @@
             </svg>
           </div>
 
-          <!-- 下一步資訊（關鍵水量與時間不截斷，窄螢幕自然換行） -->
-          <div id="zen-next-step-card" class="w-full flex flex-wrap items-center justify-between gap-x-2 gap-y-1 text-xs text-[#8F7F72] transition-colors duration-200">
-            <div class="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 min-w-0">
-              <span class="text-[#78685C] flex-shrink-0">下一步</span>
+          <!-- 下一步資訊（名稱可折行、水量與時間徽章不折行且完整可見） -->
+          <div id="zen-next-step-card" class="w-full flex items-baseline justify-between gap-2 text-xs text-[#8F7F72] transition-colors duration-200 leading-snug">
+            <div class="flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5 min-w-0 flex-1">
+              <span class="text-[#78685C] flex-shrink-0 whitespace-nowrap">下一步</span>
               <span id="zen-next-step-name" class="text-[#CFC2B7] font-medium min-w-0 break-words">第 2 段：均勻注水</span>
-              <span class="font-mono-num text-[#8F7F72] flex-shrink-0">
+              <span class="font-mono-num text-[#8F7F72] flex-shrink-0 whitespace-nowrap">
                 <span id="zen-next-step-water" class="text-amber-300/85">+45g</span>
                 <span aria-hidden="true">→</span>
                 <span id="zen-next-step-cumul">90g</span>
               </span>
             </div>
-            <span id="zen-next-step-badge" class="font-mono-num text-[11px] text-amber-300/80 flex-shrink-0">0:45 (45s 後)</span>
+            <span id="zen-next-step-badge" class="font-mono-num text-[11px] text-amber-300/80 flex-shrink-0 whitespace-nowrap">0:45 (45s 後)</span>
           </div>
         </div>
 
       </div>
 
       <!-- 底部操作列：全寬 >=64px 主鈕；重設鈕計時中常駐，內嵌兩段式確認 -->
-      <footer class="px-4 sm:px-8 pt-2 pb-[max(0.875rem,env(safe-area-inset-bottom))] max-w-lg mx-auto w-full flex flex-col items-center gap-2 flex-shrink-0 z-10">
+      <footer id="zen-footer" class="px-4 sm:px-8 pt-2 pb-[max(0.875rem,env(safe-area-inset-bottom))] max-w-lg mx-auto w-full flex flex-col items-center gap-2 flex-shrink-0 z-10">
         <button type="button" id="zen-run-btn" autofocus onclick="toggleTimer()"
                 class="w-full min-h-[64px] h-16 px-6 rounded-2xl bg-amber-500 hover:bg-amber-400 text-[#1A120D] font-bold text-lg tracking-wide transition-all flex items-center justify-center gap-2.5 active:scale-[0.98] cursor-pointer">
           <span id="zen-run-icon">
@@ -3779,7 +4260,7 @@
           <div class="settings-row">
             <div class="settings-row-meta">
               <span class="settings-row-label">BrewCraft</span>
-              <span class="settings-row-desc font-mono-num">目前版本 <span id="settings-app-version">v2.13.3</span></span>
+              <span class="settings-row-desc font-mono-num">目前版本 <span id="settings-app-version">v2.13.4</span></span>
             </div>
             <button type="button" id="settings-check-update-btn" onclick="checkPwaUpdateFromSettings()" class="settings-action-btn" style="padding: 8px 14px; flex-shrink: 0;">
               <span>檢查更新</span>
@@ -4625,13 +5106,20 @@
 
       const zenBtn = document.getElementById('zen-haptics-btn');
       const zenTxt = document.getElementById('zen-haptics-text');
+      const zenIcon = document.getElementById('zen-haptics-icon');
       if (zenTxt) zenTxt.textContent = hapticsEnabled ? '震動開' : '震動關';
+      if (zenIcon) {
+        zenIcon.innerHTML = hapticsEnabled
+          ? '<svg class="w-4 h-4 text-amber-400/95" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="4" width="10" height="16" rx="2"></rect><path d="M3 8.5v7"></path><path d="M21 8.5v7"></path></svg>'
+          : '<svg class="w-4 h-4 text-[#78685C]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="4" width="10" height="16" rx="2"></rect><line x1="3" y1="3" x2="21" y2="21"></line></svg>';
+      }
       if (zenBtn) {
         zenBtn.setAttribute('aria-pressed', hapticsEnabled ? 'true' : 'false');
         zenBtn.setAttribute('aria-label', hapticsEnabled ? '震動回饋：開啟，點擊關閉' : '震動回饋：關閉，點擊開啟');
+        zenBtn.setAttribute('title', hapticsEnabled ? '震動回饋：開啟（點擊關閉）' : '震動回饋：關閉（點擊開啟）');
         zenBtn.className = hapticsEnabled
-          ? 'min-h-[44px] min-w-[44px] px-2.5 rounded-full text-amber-400/95 hover:text-[#FAF6F2] hover:bg-white/5 transition flex items-center justify-center text-[11px] font-semibold tracking-tight whitespace-nowrap cursor-pointer'
-          : 'min-h-[44px] min-w-[44px] px-2.5 rounded-full text-[#78685C] hover:text-[#FAF6F2] hover:bg-white/5 transition flex items-center justify-center text-[11px] font-medium tracking-tight whitespace-nowrap cursor-pointer';
+          ? 'min-h-[44px] min-w-[44px] w-11 h-11 rounded-full text-amber-400/95 hover:text-[#FAF6F2] hover:bg-white/5 transition flex items-center justify-center cursor-pointer'
+          : 'min-h-[44px] min-w-[44px] w-11 h-11 rounded-full text-[#78685C] hover:text-[#FAF6F2] hover:bg-white/5 transition flex items-center justify-center cursor-pointer';
       }
 
       const settingsHapticsToggle = document.getElementById('settings-haptics-toggle');
@@ -5681,7 +6169,15 @@
       }
 
       const totalEst = document.getElementById('total-time-estimate');
-      if (totalEst) totalEst.textContent = `約 ${formatTime(totalBrewSeconds)}`;
+      if (totalEst) totalEst.textContent = formatTime(totalBrewSeconds);
+      const previewWaterEl = document.getElementById('steps-preview-total-water');
+      if (previewWaterEl) {
+        const iceW = state.brewMode === 'iced' ? (state.currentIceWeight || 0) : 0;
+        previewWaterEl.textContent = iceW > 0 ? `${totalWater}g＋冰${iceW}g` : `${totalWater}g`;
+      }
+      const previewCountEl = document.getElementById('steps-preview-count');
+      if (previewCountEl) previewCountEl.textContent = String(currentStepsCache.length);
+      renderStepRhythmBar();
       const totalSecCount = document.getElementById('total-seconds-count');
       if (totalSecCount) totalSecCount.textContent = `共 ${totalBrewSeconds} 秒 (自訂)`;
 
@@ -6276,7 +6772,14 @@
       const guideMethodElem = document.getElementById('guide-method-name');
       if (guideMethodElem) guideMethodElem.textContent = getMethodShortName(state.method);
       const totalTimeElem = document.getElementById('total-time-estimate');
-      if (totalTimeElem) totalTimeElem.textContent = `目標 ${formatTime(totalBrewSeconds)}`;
+      if (totalTimeElem) totalTimeElem.textContent = formatTime(totalBrewSeconds);
+      const previewWaterElem = document.getElementById('steps-preview-total-water');
+      if (previewWaterElem) {
+        const iceW = isIced ? (state.isCustomSteps ? (state.currentIceWeight || 0) : iceWeight) : 0;
+        previewWaterElem.textContent = iceW > 0 ? `${effectivePourWater}g＋冰${iceW}g` : `${effectivePourWater}g`;
+      }
+      const previewCountElem = document.getElementById('steps-preview-count');
+      if (previewCountElem) previewCountElem.textContent = String(steps.length);
       const totalSecCountElem = document.getElementById('total-seconds-count');
       if (totalSecCountElem) totalSecCountElem.textContent = state.isCustomSteps ? `共 ${totalBrewSeconds} 秒 (自訂)` : `共 ${totalBrewSeconds} 秒`;
 
@@ -6313,22 +6816,136 @@
     // 注水階段時間軌 (Step Timeline Rail 引擎)
     // ========================================================
 
+    function getStepFallbackActionNote(st) {
+      if (!st) return '平穩注水至本段目標水量';
+      const raw = (st.note || st.actionTip || '').trim();
+      if (raw) return raw;
+      if (st.flowType === 'steam_cover' || st.animType === 'steam_cover') return '加蓋深悶蒸，讓粉層充分排氣';
+      if (st.animType === 'iced_bypass') return '移開濾杯，以壺底冰塊搖晃急冷';
+      if (st.flowType === 'bypass' || st.animType === 'bypass_pot') return '移開濾杯，直接向分享壺注入熱水稀釋';
+      if (st.flowType === 'drip' || st.animType === 'drip_slow') return '以點滴方式緩慢潤濕中心粉床';
+      if (st.animType === 'switch_closed') return '關閉止水閥注水浸泡萃取';
+      if (st.animType === 'switch_open') return '開啟止水閥，等待自然滴濾完成';
+      if (st.amount > 0) return `平穩注水至累計 ${st.cumulative}g`;
+      return '暫停注水，靜待咖啡液自然滴濾完成';
+    }
+
+    function getStepRhythmShortName(st) {
+      const raw = String((st && st.name) || '').trim();
+      if (!raw) return '注水';
+      if (/悶蒸/.test(raw)) return '悶蒸';
+      const pourNumMatch = raw.match(/第\s*(\d+)\s*注/);
+      if (pourNumMatch) return `第${pourNumMatch[1]}注`;
+      const stageNumMatch = raw.match(/第\s*([一二三四五六七八九十\d]+)\s*段/);
+      if (stageNumMatch) return `${stageNumMatch[1]}段`;
+      if (/點滴/.test(raw)) return '點滴';
+      if (/萃取/.test(raw)) return '萃取';
+      if (/稀釋/.test(raw)) return '稀釋';
+      if (/浸透/.test(raw)) return '浸透';
+      if (/浸泡/.test(raw)) return '浸泡';
+      if (/注滿|連續/.test(raw)) return '主注';
+      const cleaned = raw.replace(/（[^）]*）|\([^)]*\)|\s+/g, '');
+      return cleaned.slice(0, 2) || '注水';
+    }
+
+    function renderStepRhythmBar() {
+      const bar = document.getElementById('steps-rhythm-bar');
+      const wrap = document.getElementById('steps-rhythm-wrap');
+      const scaleEnd = document.getElementById('steps-rhythm-scale-end');
+      if (!bar) return;
+      if (!currentStepsCache || currentStepsCache.length === 0) {
+        bar.innerHTML = '';
+        bar.classList.add('is-empty');
+        if (wrap) wrap.classList.add('is-empty');
+        return;
+      }
+
+      const totalSec = currentStepsCache.reduce((sum, s) => sum + Math.max(0, Number(s.durationSec) || 0), 0);
+      if (totalSec <= 0) {
+        bar.innerHTML = '';
+        bar.classList.add('is-empty');
+        if (wrap) wrap.classList.add('is-empty');
+        return;
+      }
+
+      bar.classList.remove('is-empty');
+      if (wrap) wrap.classList.remove('is-empty');
+      if (scaleEnd) scaleEnd.textContent = formatTime(totalSec);
+      bar.innerHTML = '';
+
+      let pourIndex = 0;
+      currentStepsCache.forEach((st, idx) => {
+        const dur = Math.max(0, Number(st.durationSec) || 0);
+        if (dur <= 0) return;
+
+        const pct = (dur / totalSec) * 100;
+        const amount = Math.round(Number(st.amount) || 0);
+        const isWait = !(amount > 0);
+        const seg = document.createElement('div');
+        seg.id = `steps-rhythm-seg-${idx}`;
+
+        let toneClass = 'is-wait';
+        if (!isWait) {
+          toneClass = (pourIndex % 2 === 0) ? 'is-pour-a' : 'is-pour-b';
+          pourIndex += 1;
+        }
+        seg.className = `step-rhythm-seg ${toneClass}`;
+        seg.style.flex = `${dur} 1 0%`;
+
+        const startLabel = formatTime(st.startSec);
+        const endLabel = formatTime(st.endSec);
+
+        let text = '';
+        let amountTitle = '';
+        if (isWait) {
+          const isDrain = st.flowType === 'drain'
+            || st.animType === 'drain_rest'
+            || st.animType === 'switch_open'
+            || /滴|收尾/.test(String(st.name || ''));
+          const waitLabel = isDrain ? '滴完' : '等待';
+          text = (pct < 12) ? (isDrain ? '滴' : waitLabel.charAt(0)) : waitLabel;
+          amountTitle = `${waitLabel}（0g）`;
+        } else {
+          const shortName = getStepRhythmShortName(st);
+          const amtText = `+${amount}g`;
+          if (pct >= 22) {
+            text = `${shortName} ${amtText}`;
+          } else if (pct >= 12) {
+            text = amtText;
+          } else {
+            text = shortName.charAt(0);
+          }
+          amountTitle = amtText;
+        }
+
+        const labelEl = document.createElement('span');
+        labelEl.className = 'step-rhythm-seg-label';
+        labelEl.textContent = text;
+        seg.appendChild(labelEl);
+        seg.title = `${st.name} ${startLabel}–${endLabel} ${amountTitle}`;
+        bar.appendChild(seg);
+      });
+    }
+
     function renderStepTimeline() {
+      renderStepRhythmBar();
       const container = document.getElementById('steps-timeline-container');
       if (!container || !currentStepsCache) return;
       container.innerHTML = '';
 
-      const totalWater = currentStepsCache.length > 0 ? (currentStepsCache[currentStepsCache.length - 1].cumulative || 1) : 1;
+      if (state.isEditingSteps) {
+        container.className = 'relative pl-6 sm:pl-8 before:absolute before:left-3 sm:before:left-3.5 before:top-4 before:bottom-4 before:w-0.5 before:bg-[var(--line)] space-y-3 my-3';
+      } else {
+        container.className = 'step-tl-list';
+      }
 
       currentStepsCache.forEach((st, idx) => {
-        const node = document.createElement('div');
-        node.id = `timeline-node-${idx}`;
-        node.className = 'relative transition-all duration-300 anim-step-card';
-        node.style.animationDelay = `${idx * 35}ms`;
-
-        const stepIcon = STEP_ICONS[st.animType] || STEP_ICONS.pour;
-
         if (state.isEditingSteps) {
+          const node = document.createElement('div');
+          node.id = `timeline-node-${idx}`;
+          node.className = 'relative transition-all duration-300 anim-step-card';
+          node.style.animationDelay = `${idx * 35}ms`;
+
           const curFlow = st.flowType || (
             st.animType === 'drip_slow' ? 'drip' :
             st.animType === 'vigorous_pour' ? 'fast' :
@@ -6401,85 +7018,31 @@
               </div>
             </div>
           `;
+          container.appendChild(node);
         } else {
-          const tPour = getStepPourDuration(st);
-          const flowProfile = getStepFlowProfile(st);
-          const stepFlowRate = getStepWrittenFlowRate(st);
-          const flowRate = (tPour > 0 && st.amount > 0 && stepFlowRate > 0) ? stepFlowRate.toFixed(1) : '0.0';
-          let flowRateDisplay = '';
-          if (st.amount > 0 && tPour > 0) {
-            flowRateDisplay = `
-              <div class="inline-flex items-center gap-1.5 flex-wrap">
-                <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[11px] font-bold border ${flowProfile.colorClass}">
-                  ${flowProfile.iconSvg}
-                  ${flowProfile.name}
-                </span>
-                <span class="font-bold text-[#654D3F]">目標流速 ${flowRate} g/s · ${tPour}s</span>
+          const row = document.createElement('div');
+          row.id = `timeline-node-${idx}`;
+          row.className = 'step-tl-row';
+          const startLabel = formatTime(st.startSec);
+          const actionText = getStepFallbackActionNote(st);
+          const amtHtml = st.amount > 0
+            ? `<b>+${st.amount}g</b><small>累計 ${st.cumulative}g</small>`
+            : `<b>—</b><small>累計 ${st.cumulative}g</small>`;
+
+          row.innerHTML = `
+            <div class="step-tl-time">${startLabel}</div>
+            <div class="step-tl-rail" aria-hidden="true"><div id="timeline-bullet-${idx}" class="step-tl-dot"></div></div>
+            <div id="timeline-card-${idx}" class="step-tl-main">
+              <div class="step-tl-name-line">
+                <span class="step-tl-name">${escapeHtml(st.name)}</span>
+                <span id="timeline-status-${idx}" class="hidden"></span>
               </div>
-            `;
-          } else if (st.flowType === 'steam_cover' || st.animType === 'steam_cover') {
-            flowRateDisplay = `<span class="inline-flex items-center gap-1 text-[#5C4A3E] font-medium">${flowProfile.iconSvg} 加蓋深悶蒸</span>`;
-          } else if (st.animType === 'iced_bypass') {
-            flowRateDisplay = `<span class="inline-flex items-center gap-1 text-sky-900 font-medium">${FLOW_PROFILES.bypass.iconSvg} 冰塊急冷攪拌</span>`;
-          } else {
-            flowRateDisplay = `<span class="inline-flex items-center gap-1 text-[#6E6056]">${flowProfile.iconSvg} 靜置滴漏</span>`;
-          }
-
-          const waterPct = Math.min(100, Math.round((st.cumulative / totalWater) * 100));
-          const choreoPattern = (typeof CHOREOGRAPHY_PATTERNS !== 'undefined' && CHOREOGRAPHY_PATTERNS[st.animType])
-            ? CHOREOGRAPHY_PATTERNS[st.animType]
-            : null;
-          const techTagHtml = choreoPattern
-            ? `<span class="px-2 py-0.5 rounded-full bg-[#F3EAE0] border border-[#E6D6C4] text-[11px] font-semibold text-[#654D3F] whitespace-nowrap">${escapeHtml(choreoPattern.label)}</span>`
-            : '';
-
-          node.innerHTML = `
-            <div id="timeline-bullet-${idx}" class="absolute -left-6 sm:-left-8 top-3 w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-[var(--bg)] border border-[var(--line)] text-[var(--accent-deep)] flex items-center justify-center text-[13px] font-mono-num font-bold transition-all duration-200">
-              ${idx + 1}
+              <div class="step-tl-act">${escapeHtml(actionText)}</div>
             </div>
-            <div id="timeline-card-${idx}" class="p-3.5 sm:p-4 rounded-[16px] border border-[var(--line)] bg-[var(--bg)] hover:bg-[var(--surface)] transition-all duration-200 space-y-2 relative overflow-hidden">
-              <div class="flex flex-wrap items-center justify-between gap-1.5">
-                <div class="flex items-center gap-2 flex-wrap min-w-0">
-                  <span class="w-6 h-6 rounded-[8px] bg-[var(--surface)] border border-[var(--line)] flex items-center justify-center flex-shrink-0 text-[var(--accent-deep)]">
-                    ${stepIcon}
-                  </span>
-                  <span class="font-bold text-[15px] text-[var(--ink)]">${escapeHtml(st.name)}</span>
-                  ${techTagHtml}
-                </div>
-                <div class="flex items-center gap-2 text-[13px] font-mono-num">
-                  <span id="timeline-status-${idx}" class="hidden"></span>
-                  <span class="px-2 py-0.5 rounded-full bg-[var(--surface)] border border-[var(--line)] font-semibold text-[var(--accent-deep)]">${st.timeRangeStr}</span>
-                  <span class="text-[var(--muted)]">(${st.durationSec}s)</span>
-                </div>
-              </div>
-
-              <div class="flex flex-wrap items-center justify-between gap-2 pt-1 text-[13px]">
-                <div>
-                  <div class="inline-flex items-center rounded-[12px] border border-[var(--line)] bg-[var(--surface)] overflow-hidden font-mono-num text-[13px]">
-                    <div class="px-2.5 py-1 bg-[var(--bg)] text-[var(--muted)] border-r border-[var(--line)]">
-                      本段 <strong class="text-[var(--ink)] font-bold">${st.amount > 0 ? '+' + st.amount + 'g' : '0g'}</strong>
-                    </div>
-                    <div class="px-2.5 py-1 bg-[#FDF4E7] text-[var(--ink)]">
-                      注至 <strong class="font-bold text-[var(--accent-deep)]">${st.cumulative}g</strong>
-                    </div>
-                  </div>
-                </div>
-                <div class="text-[13px] text-[var(--muted)] flex items-center gap-1 font-mono-num">
-                  ${flowRateDisplay}
-                </div>
-              </div>
-
-              <div class="text-[13px] text-[var(--muted)] pt-1 border-t border-[var(--line)]/70 leading-relaxed">
-                ${escapeHtml(st.note)}
-              </div>
-
-              <div class="h-1 w-full bg-[#EFE6DB] rounded-full overflow-hidden mt-1" title="累計水量進度 ${waterPct}%">
-                <div class="h-full bg-gradient-to-r from-[#8C705F] to-[#B4703A] rounded-full transition-all duration-300" style="width: ${waterPct}%"></div>
-              </div>
-            </div>
+            <div class="step-tl-amt">${amtHtml}</div>
           `;
+          container.appendChild(row);
         }
-        container.appendChild(node);
       });
 
       if (state.isEditingSteps) {
@@ -6505,54 +7068,44 @@
       const allCompleteBadge = document.getElementById('steps-all-complete-badge');
       if (allCompleteBadge) allCompleteBadge.classList.toggle('hidden', !isAllDone);
 
+      if (state.isEditingSteps) {
+        syncBottomActionBar();
+        return;
+      }
+
       currentStepsCache.forEach((st, idx) => {
-        const bullet = document.getElementById(`timeline-bullet-${idx}`);
-        const card = document.getElementById(`timeline-card-${idx}`);
+        const row = document.getElementById(`timeline-node-${idx}`);
         const statusSpan = document.getElementById(`timeline-status-${idx}`);
-        if (!bullet || !card) return;
+        const rhythmSeg = document.getElementById(`steps-rhythm-seg-${idx}`);
+        if (rhythmSeg) {
+          rhythmSeg.classList.remove('is-active', 'is-done');
+          if (activeIndex !== -1) {
+            if (isAllDone || idx < activeIndex) rhythmSeg.classList.add('is-done');
+            else if (idx === activeIndex) rhythmSeg.classList.add('is-active');
+          }
+        }
+        if (!row) return;
+
+        row.classList.remove('is-active', 'is-done');
 
         if (activeIndex === -1) {
-          bullet.className = 'absolute -left-6 sm:-left-8 top-3 w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-[#FAF8F5] border border-[#DDD3CA] text-[#5C4A3E] flex items-center justify-center text-xs font-mono-num font-bold shadow-sm transition-all duration-200';
-          bullet.textContent = idx + 1;
-          card.className = 'p-3.5 sm:p-4 rounded-xl border border-[#EDE8E2] bg-[#FAF9F7] hover:bg-white transition-all duration-200 shadow-sm space-y-2 relative overflow-hidden';
           if (statusSpan) {
             statusSpan.className = 'hidden';
             statusSpan.innerHTML = '';
           }
         } else if (isAllDone || idx < activeIndex) {
-          bullet.className = 'absolute -left-6 sm:-left-8 top-3 w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-emerald-700 text-white border-2 border-emerald-600 flex items-center justify-center shadow-sm transition-all duration-200';
-          bullet.innerHTML = `
-            <svg class="w-3.5 h-3.5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <polyline points="20 6 9 17 4 12"></polyline>
-            </svg>
-          `;
-          card.className = isAllDone
-            ? 'p-3.5 sm:p-4 rounded-xl border border-emerald-300/80 bg-emerald-50/30 transition-all duration-200 shadow-sm space-y-2 relative overflow-hidden'
-            : 'p-3.5 sm:p-4 rounded-xl border border-[#EDE8E2] bg-[#FAF9F7]/70 opacity-80 transition-all duration-200 shadow-sm space-y-2 relative overflow-hidden';
+          row.classList.add('is-done');
           if (statusSpan) {
-            statusSpan.className = 'inline-flex items-center gap-1 text-emerald-800 bg-emerald-50 border border-emerald-300/80 px-2 py-0.5 rounded-md text-[11px] font-bold shadow-sm';
-            statusSpan.innerHTML = `
-              <svg class="w-3 h-3 text-emerald-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <polyline points="20 6 9 17 4 12"></polyline>
-              </svg>
-              <span>已完成</span>
-            `;
+            statusSpan.className = 'inline-flex items-center gap-1 text-emerald-800 bg-emerald-50 border border-emerald-300/80 px-1.5 py-0.5 rounded-md text-[10px] font-bold';
+            statusSpan.textContent = '已完成';
           }
         } else if (idx === activeIndex) {
-          bullet.className = 'absolute -left-6 sm:-left-8 top-3 w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-[#3D2C22] text-[#FAF6F2] ring-4 ring-amber-500/30 border border-amber-500 flex items-center justify-center text-xs font-mono-num font-bold shadow-md scale-110 transition-all duration-200';
-          bullet.textContent = idx + 1;
-          card.className = 'p-3.5 sm:p-4 rounded-xl border-2 border-amber-600/70 bg-white ring-2 ring-amber-500/20 shadow-md transition-all duration-200 space-y-2 relative overflow-hidden';
+          row.classList.add('is-active');
           if (statusSpan) {
-            statusSpan.className = 'inline-flex items-center gap-1 text-amber-900 bg-amber-50 border border-amber-400/60 px-2 py-0.5 rounded-md text-[11px] font-bold shadow-sm';
-            statusSpan.innerHTML = `
-              <span class="w-1.5 h-1.5 rounded-full bg-amber-600"></span>
-              <span>注水中</span>
-            `;
+            statusSpan.className = 'inline-flex items-center gap-1 text-amber-900 bg-amber-50 border border-amber-400/60 px-1.5 py-0.5 rounded-md text-[10px] font-bold';
+            statusSpan.textContent = '進行中';
           }
         } else {
-          bullet.className = 'absolute -left-6 sm:-left-8 top-3 w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-[#FAF8F5] border border-[#DDD3CA] text-[#5C4A3E] flex items-center justify-center text-xs font-mono-num font-bold shadow-sm transition-all duration-200';
-          bullet.textContent = idx + 1;
-          card.className = 'p-3.5 sm:p-4 rounded-xl border border-[#EDE8E2] bg-[#FAF9F7] hover:bg-white transition-all duration-200 shadow-sm space-y-2 relative overflow-hidden';
           if (statusSpan) {
             statusSpan.className = 'hidden';
             statusSpan.innerHTML = '';
@@ -7223,9 +7776,121 @@
     // ========================================================
     // 升級方向 1: 吧台沖煮模式 (Brew Mode 引擎)
     // ========================================================
-    const ZEN_RING_CIRCUMFERENCE = 2 * Math.PI * 102;
+    const ZEN_RING_RADIUS = 106;
+    const ZEN_RING_CIRCUMFERENCE = 2 * Math.PI * ZEN_RING_RADIUS;
+    const ZEN_POUR_MARKER_COLOR_IDLE = '#FAF6F0';
+    const ZEN_POUR_MARKER_COLOR_HIT = '#F59E0B';
     let isZenModeOpen = false;
     let zenEnterAnimTimer = null;
+    let zenPourZoneCache = { key: null, hasPour: false, pourFrac: 0, effectivePourSec: 0 };
+    let zenPourMarkerHitStageKey = null;
+
+    function resetZenPourMarkerState() {
+      zenPourZoneCache = { key: null, hasPour: false, pourFrac: 0, effectivePourSec: 0 };
+      zenPourMarkerHitStageKey = null;
+    }
+
+    function getZenStagePourMarkerInfo(stageIdx) {
+      if (!currentStepsCache || currentStepsCache.length === 0) {
+        return { hasPour: false, pourFrac: 0, effectivePourSec: 0, stepDur: 1 };
+      }
+      const idx = Math.max(0, Math.min(currentStepsCache.length - 1, stageIdx));
+      const segments = getIntegratedFlowTrack();
+      const seg = segments && segments[idx];
+      const step = (seg && seg.step) || currentStepsCache[idx];
+      if (!step) {
+        return { hasPour: false, pourFrac: 0, effectivePourSec: 0, stepDur: 1 };
+      }
+      const stepDur = Math.max(1, (step.endSec - step.startSec) || step.durationSec || 1);
+      const effectivePourSec = seg ? seg.effectivePourSec : 0;
+      const stepFlowRate = seg ? seg.stepFlowRate : 0;
+      const hasPour = effectivePourSec > 0 && step.amount > 0 && stepFlowRate > 0;
+      const pourFrac = hasPour ? Math.max(0, Math.min(1, effectivePourSec / stepDur)) : 0;
+      return { hasPour, pourFrac, effectivePourSec, stepDur };
+    }
+
+    function setZenPourZoneStatic(stageIdx, info) {
+      const pourZoneArc = document.getElementById('zen-pour-zone-arc');
+      const markerGroup = document.getElementById('zen-pour-marker');
+      const markerTick = document.getElementById('zen-pour-marker-tick');
+      const markerDot = document.getElementById('zen-pour-marker-dot');
+      if (!pourZoneArc || !markerGroup || !markerTick || !markerDot) return;
+
+      const step = currentStepsCache && currentStepsCache[stageIdx];
+      const zoneKey = step
+        ? `${state.method}|${state.dose}|${stageIdx}|${step.startSec}|${step.endSec}|${step.amount}|${info.pourFrac.toFixed(6)}|${info.hasPour ? 1 : 0}`
+        : `none|${stageIdx}`;
+      if (zenPourZoneCache.key === zoneKey) return;
+
+      zenPourZoneCache = {
+        key: zoneKey,
+        hasPour: info.hasPour,
+        pourFrac: info.pourFrac,
+        effectivePourSec: info.effectivePourSec
+      };
+
+      const clampedFrac = info.hasPour ? Math.max(0, Math.min(1, info.pourFrac)) : 0;
+      const offset = ZEN_RING_CIRCUMFERENCE * (1 - clampedFrac);
+      pourZoneArc.setAttribute('stroke-dasharray', ZEN_RING_CIRCUMFERENCE.toFixed(3));
+      pourZoneArc.setAttribute('stroke-dashoffset', offset.toFixed(3));
+
+      if (!info.hasPour) {
+        markerGroup.style.display = 'none';
+        return;
+      }
+
+      markerGroup.style.display = '';
+      // SVG 已套用 -rotate-90：角度 0 對應 12 點鐘，順時針遞增
+      const angle = clampedFrac * 2 * Math.PI;
+      const cosA = Math.cos(angle);
+      const sinA = Math.sin(angle);
+      const cx = 110;
+      const cy = 110;
+      markerTick.setAttribute('x1', (cx + (ZEN_RING_RADIUS - 5) * cosA).toFixed(2));
+      markerTick.setAttribute('y1', (cy + (ZEN_RING_RADIUS - 5) * sinA).toFixed(2));
+      markerTick.setAttribute('x2', (cx + (ZEN_RING_RADIUS + 5.5) * cosA).toFixed(2));
+      markerTick.setAttribute('y2', (cy + (ZEN_RING_RADIUS + 5.5) * sinA).toFixed(2));
+      markerDot.setAttribute('cx', (cx + ZEN_RING_RADIUS * cosA).toFixed(2));
+      markerDot.setAttribute('cy', (cy + ZEN_RING_RADIUS * sinA).toFixed(2));
+    }
+
+    function updateZenPourMarkerVisual(stageIdx, stepProgress, isComplete = false, allowHaptic = false) {
+      const info = getZenStagePourMarkerInfo(stageIdx);
+      setZenPourZoneStatic(stageIdx, info);
+
+      const markerTick = document.getElementById('zen-pour-marker-tick');
+      const markerDot = document.getElementById('zen-pour-marker-dot');
+      if (!markerTick || !markerDot) return;
+
+      if (!info.hasPour) {
+        markerTick.setAttribute('stroke', ZEN_POUR_MARKER_COLOR_IDLE);
+        markerDot.setAttribute('fill', ZEN_POUR_MARKER_COLOR_IDLE);
+        return;
+      }
+
+      const clampedProgress = Math.max(0, Math.min(1, Number(stepProgress) || 0));
+      const isPastMarker = isComplete || (!brewCountdownActive && clampedProgress >= info.pourFrac);
+      const color = isPastMarker ? ZEN_POUR_MARKER_COLOR_HIT : ZEN_POUR_MARKER_COLOR_IDLE;
+      markerTick.setAttribute('stroke', color);
+      markerDot.setAttribute('fill', color);
+
+      const stageHitKey = zenPourZoneCache.key;
+      if (!isPastMarker) {
+        if (zenPourMarkerHitStageKey === stageHitKey) {
+          zenPourMarkerHitStageKey = null;
+        }
+        return;
+      }
+
+      if (allowHaptic && !isComplete && timerRunning && !brewCountdownActive && info.pourFrac < 1) {
+        if (zenPourMarkerHitStageKey !== stageHitKey) {
+          zenPourMarkerHitStageKey = stageHitKey;
+          if (completeAlertMode === 'vibrate' || completeAlertMode === 'both') {
+            haptic('medium');
+          }
+        }
+      }
+    }
 
     function openRatingFromZenMode() {
       const actualSec = timerSeconds > 0 ? timerSeconds : totalBrewSeconds;
@@ -7303,7 +7968,7 @@
       const offset = ZEN_RING_CIRCUMFERENCE * (1 - clamped);
       arc.setAttribute('stroke-dasharray', ZEN_RING_CIRCUMFERENCE.toFixed(3));
       arc.setAttribute('stroke-dashoffset', offset.toFixed(3));
-      arc.setAttribute('stroke', isComplete ? '#34D399' : '#F59E0B');
+      arc.setAttribute('stroke', isComplete ? '#34D399' : '#FCD34D');
     }
 
     function updateZenBaristaUI() {
@@ -7314,9 +7979,14 @@
       const totalWater = document.getElementById('param-water')?.textContent || '225g';
       const methodName = document.getElementById('guide-method-name')?.textContent || '四六法';
 
+      const zenModalEl = document.getElementById('zen-barista-modal');
+      if (zenModalEl && zenModalEl.classList) {
+        zenModalEl.classList.toggle('zen-timer-active', Boolean(timerRunning || timerSeconds > 0));
+      }
+
       const summaryElem = document.getElementById('zen-recipe-summary');
       if (summaryElem) {
-        summaryElem.textContent = `${methodName} · ${currentDose}g : ${totalWater} (${currentRatio})`;
+        summaryElem.textContent = `${methodName} · ${currentDose}g:${totalWater} (${currentRatio})`;
       }
 
       const zenDigits = document.getElementById('zen-timer-digits');
@@ -7414,7 +8084,7 @@
         }
 
         if (nextStepCard) {
-          nextStepCard.className = 'w-full flex items-center justify-between gap-2 text-xs text-emerald-300/80 transition-colors duration-200';
+          nextStepCard.className = 'w-full flex items-baseline justify-between gap-2 text-xs text-emerald-300/80 transition-colors duration-200 leading-snug';
         }
         if (nextStepName) nextStepName.textContent = '沖煮已完成';
         if (nextStepWater) nextStepWater.textContent = '總量';
@@ -7425,6 +8095,7 @@
         }
 
         updateZenProgressRing(1, true);
+        updateZenPourMarkerVisual(currentStepsCache.length - 1, 1, true, false);
         updateChoreographyRing('finish');
         applyMorphingDripperState('zen', 'completed', 0.88);
         if (zenChoreoHost && zenChoreoHost.classList) zenChoreoHost.classList.toggle('timer-paused', isPaused);
@@ -7468,6 +8139,7 @@
       if (zenTargetWater) zenTargetWater.textContent = profile.currentWater;
 
       updateZenProgressRing(stepProgress, false);
+      updateZenPourMarkerVisual(activeIndex, stepProgress, false, true);
 
       const stepIndicatorElem = document.getElementById('zen-step-indicator');
       if (stepIndicatorElem) stepIndicatorElem.textContent = `第 ${activeIndex + 1} / ${currentStepsCache.length} 段`;
@@ -7483,18 +8155,18 @@
 
         if (nextStepBadge) {
           if (timeUntilNext <= 10 && timeUntilNext > 0 && timerRunning) {
-            nextStepBadge.className = 'font-mono-num text-[11px] font-semibold text-amber-300 flex-shrink-0';
+            nextStepBadge.className = 'font-mono-num text-[11px] font-semibold text-amber-300 flex-shrink-0 whitespace-nowrap';
             nextStepBadge.textContent = `${timeUntilNext}s 後`;
           } else {
-            nextStepBadge.className = 'font-mono-num text-[11px] text-amber-300/75 flex-shrink-0';
+            nextStepBadge.className = 'font-mono-num text-[11px] text-amber-300/75 flex-shrink-0 whitespace-nowrap';
             nextStepBadge.textContent = `${formatTime(nextStep.startSec)} (${Math.max(0, timeUntilNext)}s 後)`;
           }
         }
 
         if (nextStepCard) {
           nextStepCard.className = (timeUntilNext <= 10 && timeUntilNext > 0 && timerRunning)
-            ? 'w-full flex items-center justify-between gap-2 text-xs text-[#E6DBD2] transition-colors duration-200'
-            : 'w-full flex items-center justify-between gap-2 text-xs text-[#8F7F72] transition-colors duration-200';
+            ? 'w-full flex items-baseline justify-between gap-2 text-xs text-[#E6DBD2] transition-colors duration-200 leading-snug'
+            : 'w-full flex items-baseline justify-between gap-2 text-xs text-[#8F7F72] transition-colors duration-200 leading-snug';
         }
 
         if (nextStepName) nextStepName.textContent = `第 ${activeIndex + 2} 段 ${(nextStep.name || '').replace(/（.*）/, '').trim()}`;
@@ -7503,11 +8175,11 @@
       } else if (activeIndex === currentStepsCache.length - 1) {
         const timeUntilEnd = totalBrewSeconds - timerSeconds;
         if (nextStepBadge) {
-          nextStepBadge.className = 'font-mono-num text-[11px] text-[#A39285] flex-shrink-0';
+          nextStepBadge.className = 'font-mono-num text-[11px] text-[#A39285] flex-shrink-0 whitespace-nowrap';
           nextStepBadge.textContent = `${formatTime(totalBrewSeconds)} (${Math.max(0, timeUntilEnd)}s 後)`;
         }
         if (nextStepCard) {
-          nextStepCard.className = 'w-full flex items-center justify-between gap-2 text-xs text-[#8F7F72] transition-colors duration-200';
+          nextStepCard.className = 'w-full flex items-baseline justify-between gap-2 text-xs text-[#8F7F72] transition-colors duration-200 leading-snug';
         }
         if (nextStepName) nextStepName.textContent = '滴濾收尾';
         if (nextStepWater) nextStepWater.textContent = '+0g';
@@ -8132,6 +8804,7 @@
       timerElapsedSec = 0;
       timerStartTime = 0;
       currentActiveStepIndex = -1;
+      resetZenPourMarkerState();
       syncTimerParamLock(false);
       releaseScreenWakeLock();
 
@@ -10499,9 +11172,9 @@
       const flavor = preset.flavor || flavorOptions[Math.floor(Math.random() * flavorOptions.length)];
       const dose = preset.dose || [14, 15, 16, 18][Math.floor(Math.random() * 4)];
 
-      const rConf = ROAST_CONFIGS[roast] || ROAST_CONFIGS.medium;
-      const fConf = FLAVOR_CONFIGS[flavor] || FLAVOR_CONFIGS.balance;
-      const estTemp = Math.max(MIN_TEMP, Math.min(MAX_TEMP, rConf.baseTemp + (fConf.tempDelta || 0) + (brewMode === 'iced' ? 2 : 0)));
+      const anchor = getMethodAnchor(chosen.method, roast, state.fourSixBackPours);
+      const rawEstTemp = Number(anchor && anchor.baseTemp);
+      const estTemp = Math.max(MIN_TEMP, Math.min(MAX_TEMP, Number.isFinite(rawEstTemp) ? rawEstTemp : 90));
       const noteKey = (chosen.method === 'immersion') ? 'immersion' : chosen.dripper;
       const noteCandidates = (preset.notesByDripper && preset.notesByDripper[noteKey]) || preset.notesByDripper.conical;
       const note = noteCandidates[Math.floor(Math.random() * noteCandidates.length)];
@@ -10616,8 +11289,10 @@
         return;
       }
       if (moodFlipTimer) { clearTimeout(moodFlipTimer); moodFlipTimer = null; }
+      const reducedMotion = typeof window !== 'undefined' && typeof window.matchMedia === 'function'
+        && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       const wasFlipped = flipEl.classList.contains('is-flipped');
-      if (wasFlipped) {
+      if (wasFlipped && !reducedMotion) {
         flipEl.classList.remove('is-flipped');
         moodFlipTimer = setTimeout(() => {
           renderMoodMatchCard(match);
@@ -11858,7 +12533,17 @@
       });
     }
 
+    function isReducedMotionPreferred() {
+      return typeof window !== 'undefined'
+        && typeof window.matchMedia === 'function'
+        && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    }
+
     function methodCutawayLoop(now) {
+      if (isReducedMotionPreferred()) {
+        methodCutawayRAF = null;
+        return;
+      }
       renderAllMethodCutawayFrames(now || performance.now());
       methodCutawayRAF = requestAnimationFrame(methodCutawayLoop);
     }
@@ -11902,9 +12587,9 @@
       if (shouldScroll && idx >= 0 && car.children[idx] && typeof car.children[idx].scrollIntoView === 'function') {
         methodCarouselScrollLock = true;
         try {
-          car.children[idx].scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+          car.children[idx].scrollIntoView({ behavior: isReducedMotionPreferred() ? 'auto' : 'smooth', inline: 'center', block: 'nearest' });
         } catch (e) {}
-        setTimeout(() => { methodCarouselScrollLock = false; }, 420);
+        setTimeout(() => { methodCarouselScrollLock = false; }, isReducedMotionPreferred() ? 60 : 420);
       }
     }
 
@@ -12001,18 +12686,32 @@
       renderAllMethodCutawayFrames(initNow);
       syncMethodCarouselUI(state.method || 'four_six', false);
 
-      const isReduced = (typeof window !== 'undefined' && typeof window.matchMedia === 'function')
-        ? window.matchMedia('(prefers-reduced-motion: reduce)').matches
-        : false;
+      const isReduced = isReducedMotionPreferred();
       if (!isReduced && !methodCutawayRAF) {
         methodCutawayRAF = requestAnimationFrame(methodCutawayLoop);
+      }
+      if (typeof window !== 'undefined' && typeof window.matchMedia === 'function') {
+        const rmMql = window.matchMedia('(prefers-reduced-motion: reduce)');
+        if (rmMql && typeof rmMql.addEventListener === 'function' && !car._rmListenerBound) {
+          car._rmListenerBound = true;
+          rmMql.addEventListener('change', (ev) => {
+            if (ev.matches) {
+              if (methodCutawayRAF) {
+                cancelAnimationFrame(methodCutawayRAF);
+                methodCutawayRAF = null;
+              }
+            } else if (!methodCutawayRAF) {
+              methodCutawayRAF = requestAnimationFrame(methodCutawayLoop);
+            }
+          });
+        }
       }
     }
 
     // ========================================================
-    // v2.13.3：參數自動保存 / 還原（localStorage）與真 PWA 支援
+    // v2.13.4：參數自動保存 / 還原（localStorage）與真 PWA 支援
     // ========================================================
-    const APP_VERSION = '2.13.3';
+    const APP_VERSION = '2.13.4';
     const STORAGE_KEY_SAVED_PARAMS = 'brewcraft_saved_params_v1';
     const STORAGE_KEY_AUTO_SAVE_PARAMS = 'brewcraft_auto_save_params_v1';
     let isHydratingSavedParams = false;
@@ -12734,7 +13433,7 @@
       syncPostBrewFeedbackDefaults(actualSec);
       const card = document.getElementById('post-brew-feedback-card');
       if (card && typeof card.scrollIntoView === 'function') {
-        card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        card.scrollIntoView({ behavior: isReducedMotionPreferred() ? 'auto' : 'smooth', block: 'center' });
       }
     }
 
@@ -12979,7 +13678,7 @@
       if (typeof toggleFineTuneAccordion === 'function') toggleFineTuneAccordion(true);
       const acc = document.getElementById('finetune-accordion');
       if (acc && typeof acc.scrollIntoView === 'function') {
-        acc.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        acc.scrollIntoView({ behavior: isReducedMotionPreferred() ? 'auto' : 'smooth', block: 'start' });
       }
       showCustomStepToast('已套用到下一杯（標記：依上杯回饋）');
     }
