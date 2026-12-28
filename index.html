@@ -3117,20 +3117,86 @@
       position: relative;
       flex: 1;
       min-width: 0;
+      display: flex;
+      align-items: center;
+    }
+    .shelf-search-icon {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 16px;
+      height: 16px;
+      color: var(--text-sub);
+      pointer-events: none;
+      flex-shrink: 0;
     }
     .shelf-search-input {
       width: 100%;
+      min-width: 0;
+      box-sizing: border-box;
       min-height: 44px;
-      padding: 8px 12px 8px 36px;
+      padding: 8px 12px 8px 38px;
       border-radius: var(--radius-btn);
       border: 1px solid var(--line);
       background: var(--surface);
       color: var(--ink);
       font-size: 16px;
+      color-scheme: light;
+    }
+    .shelf-search-input::placeholder {
+      color: var(--text-sub);
+      opacity: 1;
     }
     .shelf-search-input:focus {
       outline: none;
       border-color: var(--accent-deep);
+    }
+
+    /* Bean Creator Drawer Form (explicit WCAG AA contrast on light surface) */
+    .bean-creator-card {
+      background-color: var(--surface);
+      border: 1px solid var(--line-strong);
+      color: var(--ink);
+      color-scheme: light;
+    }
+    .bean-creator-field {
+      background-color: var(--bg);
+      color: var(--ink);
+      -webkit-text-fill-color: var(--ink);
+      border: 1px solid var(--line-strong);
+      color-scheme: light;
+    }
+    .bean-creator-field::placeholder {
+      color: var(--text-sub);
+      -webkit-text-fill-color: var(--text-sub);
+      opacity: 1;
+    }
+    .bean-creator-field:focus {
+      outline: none;
+      border-color: var(--accent-deep);
+      background-color: var(--surface);
+    }
+    .bean-creator-field option {
+      background-color: var(--surface);
+      color: var(--ink);
+    }
+    .bean-creator-chevron {
+      color: var(--text-sub);
+      pointer-events: none;
+      position: absolute;
+      right: 8px;
+      width: 14px;
+      height: 14px;
+    }
+    .bean-creator-submit {
+      background-color: var(--ink);
+      color: var(--bg);
+      border: 0;
+    }
+    .bean-creator-submit:hover {
+      background-color: var(--bg-dark);
+      color: var(--bg);
     }
     .shelf-add-btn {
       min-height: 44px;
@@ -3371,30 +3437,118 @@
       padding-top: 10px;
       border-top: 1px solid var(--line);
     }
-    .detail-trend-dots {
+    .detail-trend-head {
       display: flex;
-      align-items: flex-end;
-      justify-content: safe center;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 4px;
+    }
+    .detail-trend-title {
+      font-size: var(--text-tag);
+      font-weight: 700;
+      color: var(--text-sub);
+    }
+    .detail-trend-legend {
+      display: inline-flex;
+      align-items: center;
       gap: 10px;
-      height: 46px;
-      padding: 8px 6px 4px;
-      overflow-x: auto;
+      font-size: var(--text-tag);
+      color: var(--text-sub);
     }
-    .detail-trend-dot {
-      width: 10px;
-      height: 10px;
+    .detail-trend-legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .detail-trend-legend-dot {
+      width: 8px;
+      height: 8px;
       border-radius: var(--radius-pill);
-      background: var(--muted);
-      flex-shrink: 0;
       display: inline-block;
+      flex-shrink: 0;
     }
-    .detail-trend-dot.is-latest {
-      width: 13px;
-      height: 13px;
+    .detail-trend-legend-dot.is-latest {
       background: var(--accent);
     }
+    .detail-trend-legend-dot.is-best {
+      background: var(--surface);
+      border: 2px solid var(--amber);
+    }
+    .detail-trend-scroll {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .detail-trend-svg {
+      display: block;
+      width: 100%;
+      height: 104px;
+      overflow: visible;
+    }
+    .detail-trend-grid {
+      stroke: var(--line);
+      stroke-width: 1;
+      stroke-dasharray: 3 3;
+    }
+    .detail-trend-axis-label {
+      fill: var(--text-sub);
+      font-size: 10px;
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .detail-trend-line {
+      fill: none;
+      stroke: var(--accent-deep);
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .detail-trend-best-ring {
+      fill: none;
+      stroke: var(--amber);
+      stroke-width: 2.2;
+    }
+    .detail-trend-dot {
+      fill: var(--muted);
+      stroke: var(--surface);
+      stroke-width: 1.5;
+    }
+    .detail-trend-dot.is-latest {
+      fill: var(--accent);
+    }
     .detail-trend-dot.is-best {
-      box-shadow: 0 0 0 3px var(--amber);
+      stroke: var(--amber);
+      stroke-width: 2;
+    }
+    .detail-trend-val {
+      fill: var(--ink-soft);
+      font-size: 10px;
+      font-weight: 700;
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .detail-trend-val.is-latest {
+      fill: var(--accent);
+    }
+    .detail-trend-round {
+      fill: var(--text-sub);
+      font-size: 10px;
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .detail-trend-note {
+      font-size: var(--text-tag);
+      color: var(--text-sub);
+      text-align: center;
+      margin-top: 2px;
+    }
+    .detail-trend-empty {
+      margin-top: 10px;
+      padding: 8px 10px;
+      border-radius: var(--radius-btn);
+      border: 1px dashed var(--line-strong);
+      background: var(--bg);
+      font-size: var(--text-caption);
+      color: var(--text-sub);
     }
     .detail-suggest-card {
       background: var(--surface-subtle);
@@ -3607,19 +3761,82 @@
       border-color: var(--ink);
     }
     .record-soft-tag-btn {
+      width: 100%;
+      min-width: 0;
+      box-sizing: border-box;
       min-height: 44px;
       padding: 8px 10px;
       border-radius: var(--radius-btn);
-      border: 1px solid var(--line);
+      border: 1.5px solid var(--line);
       background: var(--surface);
       color: var(--ink);
       font-size: var(--text-caption);
       font-weight: 500;
       cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      text-align: left;
+      transition: background-color 140ms ease, border-color 140ms ease, box-shadow 140ms ease;
+    }
+    .tag-btn-main {
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      gap: 5px;
+      gap: 7px;
+      min-width: 0;
+      flex: 1;
+    }
+    .tag-btn-label {
+      min-width: 0;
+      overflow-wrap: anywhere;
+      line-height: 1.25;
+    }
+    .tag-swatch {
+      width: 10px;
+      height: 10px;
+      flex-shrink: 0;
+      display: inline-block;
+    }
+    .tag-swatch-flavor {
+      border-radius: var(--radius-pill);
+      background: var(--accent);
+    }
+    .tag-swatch-mouthfeel {
+      width: 9px;
+      height: 9px;
+      border-radius: 2px;
+      transform: rotate(45deg);
+      background: var(--ice-ripple);
+      border: 1.5px solid var(--accent-deep);
+    }
+    .record-flavor-tag-btn[data-flavor-tag="明亮果酸"] .tag-swatch-flavor { background: var(--amber-vivid); }
+    .record-flavor-tag-btn[data-flavor-tag="柑橘清香"] .tag-swatch-flavor { background: var(--amber-deep); }
+    .record-flavor-tag-btn[data-flavor-tag="茉莉花香"] .tag-swatch-flavor { background: var(--flavor-floral); }
+    .record-flavor-tag-btn[data-flavor-tag="莓果熟果"] .tag-swatch-flavor { background: var(--flavor-berry); }
+    .record-flavor-tag-btn[data-flavor-tag="焦糖甜感"] .tag-swatch-flavor { background: var(--accent); }
+    .record-flavor-tag-btn[data-flavor-tag="高山茶韻"] .tag-swatch-flavor { background: var(--flavor-tea); }
+    .record-flavor-tag-btn[data-flavor-tag="堅果可可"] .tag-swatch-flavor { background: var(--liquor-color); }
+    .record-flavor-tag-btn[data-flavor-tag="乾淨清爽"] .tag-swatch-flavor { background: var(--ice-deep); }
+
+    .record-mouthfeel-tag-btn[data-mouthfeel="絲滑柔順"] .tag-swatch-mouthfeel { background: var(--ice-ripple); border-color: var(--ice-deep); }
+    .record-mouthfeel-tag-btn[data-mouthfeel="醇厚飽滿"] .tag-swatch-mouthfeel { background: var(--liquor-dark); border-color: var(--roast-dark); }
+    .record-mouthfeel-tag-btn[data-mouthfeel="清透茶感"] .tag-swatch-mouthfeel { background: var(--flavor-tea); border-color: var(--success); }
+    .record-mouthfeel-tag-btn[data-mouthfeel="多汁飽水"] .tag-swatch-mouthfeel { background: var(--ice-stream); border-color: var(--ice-deep); }
+    .record-mouthfeel-tag-btn[data-mouthfeel="圓潤甜滑"] .tag-swatch-mouthfeel { background: var(--amber); border-color: var(--accent); }
+    .record-mouthfeel-tag-btn[data-mouthfeel="尾韻回甘"] .tag-swatch-mouthfeel { background: var(--success); border-color: var(--flavor-tea); }
+    .record-mouthfeel-tag-btn[data-mouthfeel="微澀收斂"] .tag-swatch-mouthfeel { background: var(--roast-light); border-color: var(--accent-deep); }
+    .record-mouthfeel-tag-btn[data-mouthfeel="略帶乾苦"] .tag-swatch-mouthfeel { background: var(--danger); border-color: var(--roast-dark); }
+
+    .tag-check-mark {
+      width: 16px;
+      height: 16px;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid var(--line-strong);
+      background: transparent;
+      flex-shrink: 0;
+      position: relative;
+      display: inline-block;
       transition: background-color 140ms ease, border-color 140ms ease;
     }
     .record-soft-tag-btn.active {
@@ -3627,6 +3844,34 @@
       border-color: var(--accent);
       color: var(--ink);
       font-weight: 700;
+      box-shadow: inset 0 0 0 1px var(--accent);
+    }
+    .record-soft-tag-btn.active .tag-check-mark {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+    .record-soft-tag-btn.active .tag-check-mark::after {
+      content: '';
+      position: absolute;
+      left: 4px;
+      top: 1px;
+      width: 5px;
+      height: 8px;
+      border-right: 2px solid var(--surface);
+      border-bottom: 2px solid var(--surface);
+      transform: rotate(40deg);
+    }
+    .record-mouthfeel-tag-btn {
+      background: var(--bg);
+    }
+    .record-mouthfeel-tag-btn.active {
+      background: var(--surface-muted);
+      border-color: var(--accent-deep);
+      box-shadow: inset 0 0 0 1px var(--accent-deep);
+    }
+    .record-mouthfeel-tag-btn.active .tag-check-mark {
+      background: var(--accent-deep);
+      border-color: var(--accent-deep);
     }
     .record-optional-details {
       margin-top: 14px;
@@ -4243,13 +4488,13 @@
               <span>記錄這一杯</span>
             </button>
 
-            <!-- 計時中參數鎖定提示（掛載於底部行動列） -->
-            <div id="bottom-lock-hint" class="hidden px-3 py-1.5 rounded-xl bg-amber-50/90 border border-amber-200/80 text-amber-900 text-[12px] font-medium flex items-center justify-center gap-1.5">
+            <!-- 計時中參數鎖定 / 暫停可調提示（掛載於底部行動列） -->
+            <div id="bottom-lock-hint" data-lock-state="idle" class="hidden px-3 py-1.5 rounded-xl bg-amber-50/90 border border-amber-200/80 text-amber-900 text-[12px] font-medium flex items-center justify-center gap-1.5">
               <svg class="w-3.5 h-3.5 text-amber-700 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
                 <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
               </svg>
-              <span>計時中參數已鎖定，暫停後可調整</span>
+              <span id="bottom-lock-hint-text">計時中參數已鎖定，暫停後可調整</span>
             </div>
           </div>
         </div>
@@ -4703,7 +4948,7 @@
       <div id="vault-scroll-body" class="vault-body">
 
         <!-- 共用新增 / 編輯咖啡豆抽屜（列表新增、詳情編輯皆可開啟） -->
-        <div id="bean-creator-card" class="hidden p-3.5 sm:p-4 mb-3.5 rounded-2xl bg-[var(--surface)] border border-[var(--line-strong)] space-y-2.5">
+        <div id="bean-creator-card" class="bean-creator-card hidden p-3.5 sm:p-4 mb-3.5 rounded-2xl space-y-2.5">
           <input type="hidden" id="editing-bean-id" name="editingBeanId" value="">
           <div class="text-xs font-semibold text-[var(--ink)] flex items-center justify-between gap-2">
             <span id="bean-creator-title" class="flex items-center gap-1.5 text-[var(--ink)]">
@@ -4723,17 +4968,17 @@
             <div class="col-span-2 sm:col-span-4">
               <label for="new-bean-name-input" class="sr-only">咖啡豆名稱</label>
               <input type="text" id="new-bean-name-input" name="newBeanName" placeholder="咖啡豆名稱（例：耶加雪菲 果丁丁）"
-                     class="record-input-16 w-full min-h-[44px] bg-[var(--bg)] border border-[var(--line)] rounded-xl px-3 py-2 text-[var(--ink)] focus:outline-none focus:border-[var(--accent-deep)]">
+                     class="bean-creator-field record-input-16 w-full min-h-[44px] rounded-xl px-3 py-2">
             </div>
             <div class="col-span-2 sm:col-span-3">
               <label for="new-bean-note-input" class="sr-only">產區或莊園</label>
               <input type="text" id="new-bean-note-input" name="newBeanOrigin" placeholder="產區或莊園（例：衣索比亞）"
-                     class="record-input-16 w-full min-h-[44px] bg-[var(--bg)] border border-[var(--line)] rounded-xl px-3 py-2 text-[var(--ink)] focus:outline-none focus:border-[var(--accent-deep)]">
+                     class="bean-creator-field record-input-16 w-full min-h-[44px] rounded-xl px-3 py-2">
             </div>
             <div class="col-span-1 sm:col-span-2">
               <label for="new-bean-process-select" class="sr-only">處理法</label>
               <div class="relative flex items-center">
-                <select id="new-bean-process-select" name="newBeanProcess" aria-label="處理法" class="appearance-none w-full min-h-[44px] bg-[var(--bg)] border border-[var(--line)] rounded-xl px-2.5 pr-7 py-2 text-[14px] text-[var(--ink)] focus:outline-none focus:border-[var(--accent-deep)] cursor-pointer">
+                <select id="new-bean-process-select" name="newBeanProcess" aria-label="處理法" class="bean-creator-field appearance-none w-full min-h-[44px] rounded-xl px-2.5 pr-7 py-2 text-[14px] cursor-pointer">
                   <option value="水洗">水洗</option>
                   <option value="日曬">日曬</option>
                   <option value="蜜處理">蜜處理</option>
@@ -4741,24 +4986,24 @@
                   <option value="濕刨法">濕刨法</option>
                   <option value="其他">其他</option>
                 </select>
-                <svg class="w-3.5 h-3.5 text-[var(--text-sub)] pointer-events-none absolute right-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                <svg class="bean-creator-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
               </div>
             </div>
             <div class="col-span-1 sm:col-span-2">
               <label for="new-bean-roast-select" class="sr-only">烘焙度</label>
               <div class="relative flex items-center">
-                <select id="new-bean-roast-select" name="newBeanRoast" aria-label="烘焙度" class="appearance-none w-full min-h-[44px] bg-[var(--bg)] border border-[var(--line)] rounded-xl px-2.5 pr-7 py-2 text-[14px] text-[var(--ink)] focus:outline-none focus:border-[var(--accent-deep)] cursor-pointer">
+                <select id="new-bean-roast-select" name="newBeanRoast" aria-label="烘焙度" class="bean-creator-field appearance-none w-full min-h-[44px] rounded-xl px-2.5 pr-7 py-2 text-[14px] cursor-pointer">
                   <option value="light">淺焙</option>
                   <option value="medium_light">中淺焙</option>
                   <option value="medium">中焙</option>
                   <option value="medium_dark">中深焙</option>
                   <option value="dark">深焙</option>
                 </select>
-                <svg class="w-3.5 h-3.5 text-[var(--text-sub)] pointer-events-none absolute right-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                <svg class="bean-creator-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
               </div>
             </div>
             <div class="col-span-2 sm:col-span-1 flex">
-              <button type="button" id="create-bean-submit-btn" onclick="createNewBeanFromInput()" class="w-full min-h-[44px] py-2 px-2 rounded-xl bg-[var(--ink)] hover:bg-[var(--bg-dark)] text-[var(--bg)] text-xs font-bold transition whitespace-nowrap cursor-pointer">
+              <button type="button" id="create-bean-submit-btn" onclick="createNewBeanFromInput()" class="bean-creator-submit w-full min-h-[44px] py-2 px-2 rounded-xl text-xs font-bold transition whitespace-nowrap cursor-pointer">
                 新增
               </button>
             </div>
@@ -4771,7 +5016,7 @@
             <div class="shelf-search-row">
               <search class="shelf-search-box">
                 <label for="vault-search-input" class="sr-only">搜尋咖啡豆</label>
-                <svg class="w-4 h-4 text-[var(--text-sub)] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                <svg class="shelf-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
                 <input type="search" id="vault-search-input" name="vaultSearch" oninput="renderBeansList()" placeholder="搜尋豆名、產區、風味、太酸…" class="shelf-search-input">
               </search>
               <button type="button" id="toggle-bean-creator-btn" onclick="toggleBeanCreatorDrawer()" class="shelf-add-btn">
@@ -4915,30 +5160,30 @@
             <summary>更多（選填）：風味 · 口感 · 濾杯 · 心得</summary>
             <div class="pt-3 mt-2 border-t border-[var(--line)] space-y-3.5">
               <div>
-                <span class="text-[13px] font-bold text-[var(--ink)] block mb-2">風味標籤 <span class="font-normal text-[var(--muted)]">（描述，可複選）</span></span>
+                <span class="text-[13px] font-bold text-[var(--ink)] block mb-2">風味標籤 <span class="font-normal text-[var(--muted)]">（圓點色標 · 可複選，再點取消）</span></span>
                 <div class="grid grid-cols-2 gap-1.5" id="record-flavor-picker">
-                  <button type="button" data-flavor-tag="明亮果酸" aria-pressed="false" onclick="toggleRecordFlavorTag(this, '明亮果酸')" class="record-soft-tag-btn">明亮果酸</button>
-                  <button type="button" data-flavor-tag="柑橘清香" aria-pressed="false" onclick="toggleRecordFlavorTag(this, '柑橘清香')" class="record-soft-tag-btn">柑橘清香</button>
-                  <button type="button" data-flavor-tag="茉莉花香" aria-pressed="false" onclick="toggleRecordFlavorTag(this, '茉莉花香')" class="record-soft-tag-btn">茉莉花香</button>
-                  <button type="button" data-flavor-tag="莓果熟果" aria-pressed="false" onclick="toggleRecordFlavorTag(this, '莓果熟果')" class="record-soft-tag-btn">莓果熟果</button>
-                  <button type="button" data-flavor-tag="焦糖甜感" aria-pressed="false" onclick="toggleRecordFlavorTag(this, '焦糖甜感')" class="record-soft-tag-btn">焦糖甜感</button>
-                  <button type="button" data-flavor-tag="高山茶韻" aria-pressed="false" onclick="toggleRecordFlavorTag(this, '高山茶韻')" class="record-soft-tag-btn">高山茶韻</button>
-                  <button type="button" data-flavor-tag="堅果可可" aria-pressed="false" onclick="toggleRecordFlavorTag(this, '堅果可可')" class="record-soft-tag-btn">堅果可可</button>
-                  <button type="button" data-flavor-tag="乾淨清爽" aria-pressed="false" onclick="toggleRecordFlavorTag(this, '乾淨清爽')" class="record-soft-tag-btn">乾淨清爽</button>
+                  <button type="button" data-flavor-tag="明亮果酸" aria-pressed="false" onclick="toggleRecordFlavorTag(this, '明亮果酸')" class="record-soft-tag-btn record-flavor-tag-btn"><span class="tag-btn-main"><span class="tag-swatch tag-swatch-flavor" aria-hidden="true"></span><span class="tag-btn-label">明亮果酸</span></span><span class="tag-check-mark" aria-hidden="true"></span></button>
+                  <button type="button" data-flavor-tag="柑橘清香" aria-pressed="false" onclick="toggleRecordFlavorTag(this, '柑橘清香')" class="record-soft-tag-btn record-flavor-tag-btn"><span class="tag-btn-main"><span class="tag-swatch tag-swatch-flavor" aria-hidden="true"></span><span class="tag-btn-label">柑橘清香</span></span><span class="tag-check-mark" aria-hidden="true"></span></button>
+                  <button type="button" data-flavor-tag="茉莉花香" aria-pressed="false" onclick="toggleRecordFlavorTag(this, '茉莉花香')" class="record-soft-tag-btn record-flavor-tag-btn"><span class="tag-btn-main"><span class="tag-swatch tag-swatch-flavor" aria-hidden="true"></span><span class="tag-btn-label">茉莉花香</span></span><span class="tag-check-mark" aria-hidden="true"></span></button>
+                  <button type="button" data-flavor-tag="莓果熟果" aria-pressed="false" onclick="toggleRecordFlavorTag(this, '莓果熟果')" class="record-soft-tag-btn record-flavor-tag-btn"><span class="tag-btn-main"><span class="tag-swatch tag-swatch-flavor" aria-hidden="true"></span><span class="tag-btn-label">莓果熟果</span></span><span class="tag-check-mark" aria-hidden="true"></span></button>
+                  <button type="button" data-flavor-tag="焦糖甜感" aria-pressed="false" onclick="toggleRecordFlavorTag(this, '焦糖甜感')" class="record-soft-tag-btn record-flavor-tag-btn"><span class="tag-btn-main"><span class="tag-swatch tag-swatch-flavor" aria-hidden="true"></span><span class="tag-btn-label">焦糖甜感</span></span><span class="tag-check-mark" aria-hidden="true"></span></button>
+                  <button type="button" data-flavor-tag="高山茶韻" aria-pressed="false" onclick="toggleRecordFlavorTag(this, '高山茶韻')" class="record-soft-tag-btn record-flavor-tag-btn"><span class="tag-btn-main"><span class="tag-swatch tag-swatch-flavor" aria-hidden="true"></span><span class="tag-btn-label">高山茶韻</span></span><span class="tag-check-mark" aria-hidden="true"></span></button>
+                  <button type="button" data-flavor-tag="堅果可可" aria-pressed="false" onclick="toggleRecordFlavorTag(this, '堅果可可')" class="record-soft-tag-btn record-flavor-tag-btn"><span class="tag-btn-main"><span class="tag-swatch tag-swatch-flavor" aria-hidden="true"></span><span class="tag-btn-label">堅果可可</span></span><span class="tag-check-mark" aria-hidden="true"></span></button>
+                  <button type="button" data-flavor-tag="乾淨清爽" aria-pressed="false" onclick="toggleRecordFlavorTag(this, '乾淨清爽')" class="record-soft-tag-btn record-flavor-tag-btn"><span class="tag-btn-main"><span class="tag-swatch tag-swatch-flavor" aria-hidden="true"></span><span class="tag-btn-label">乾淨清爽</span></span><span class="tag-check-mark" aria-hidden="true"></span></button>
                 </div>
               </div>
 
               <div>
-                <span class="text-[13px] font-bold text-[var(--ink)] block mb-2">口感標籤 <span class="font-normal text-[var(--muted)]">（可複選，純記錄）</span></span>
+                <span class="text-[13px] font-bold text-[var(--ink)] block mb-2">口感標籤 <span class="font-normal text-[var(--muted)]">（菱形質感 · 可複選，純記錄）</span></span>
                 <div class="grid grid-cols-2 gap-1.5" id="record-mouthfeel-picker">
-                  <button type="button" data-mouthfeel="絲滑柔順" aria-pressed="false" onclick="toggleRecordMouthfeelTag(this, '絲滑柔順')" class="record-soft-tag-btn">絲滑柔順</button>
-                  <button type="button" data-mouthfeel="醇厚飽滿" aria-pressed="false" onclick="toggleRecordMouthfeelTag(this, '醇厚飽滿')" class="record-soft-tag-btn">醇厚飽滿</button>
-                  <button type="button" data-mouthfeel="清透茶感" aria-pressed="false" onclick="toggleRecordMouthfeelTag(this, '清透茶感')" class="record-soft-tag-btn">清透茶感</button>
-                  <button type="button" data-mouthfeel="多汁飽水" aria-pressed="false" onclick="toggleRecordMouthfeelTag(this, '多汁飽水')" class="record-soft-tag-btn">多汁飽水</button>
-                  <button type="button" data-mouthfeel="圓潤甜滑" aria-pressed="false" onclick="toggleRecordMouthfeelTag(this, '圓潤甜滑')" class="record-soft-tag-btn">圓潤甜滑</button>
-                  <button type="button" data-mouthfeel="尾韻回甘" aria-pressed="false" onclick="toggleRecordMouthfeelTag(this, '尾韻回甘')" class="record-soft-tag-btn">尾韻回甘</button>
-                  <button type="button" data-mouthfeel="微澀收斂" aria-pressed="false" onclick="toggleRecordMouthfeelTag(this, '微澀收斂')" class="record-soft-tag-btn">微澀收斂</button>
-                  <button type="button" data-mouthfeel="略帶乾苦" aria-pressed="false" onclick="toggleRecordMouthfeelTag(this, '略帶乾苦')" class="record-soft-tag-btn">略帶乾苦</button>
+                  <button type="button" data-mouthfeel="絲滑柔順" aria-pressed="false" onclick="toggleRecordMouthfeelTag(this, '絲滑柔順')" class="record-soft-tag-btn record-mouthfeel-tag-btn"><span class="tag-btn-main"><span class="tag-swatch tag-swatch-mouthfeel" aria-hidden="true"></span><span class="tag-btn-label">絲滑柔順</span></span><span class="tag-check-mark" aria-hidden="true"></span></button>
+                  <button type="button" data-mouthfeel="醇厚飽滿" aria-pressed="false" onclick="toggleRecordMouthfeelTag(this, '醇厚飽滿')" class="record-soft-tag-btn record-mouthfeel-tag-btn"><span class="tag-btn-main"><span class="tag-swatch tag-swatch-mouthfeel" aria-hidden="true"></span><span class="tag-btn-label">醇厚飽滿</span></span><span class="tag-check-mark" aria-hidden="true"></span></button>
+                  <button type="button" data-mouthfeel="清透茶感" aria-pressed="false" onclick="toggleRecordMouthfeelTag(this, '清透茶感')" class="record-soft-tag-btn record-mouthfeel-tag-btn"><span class="tag-btn-main"><span class="tag-swatch tag-swatch-mouthfeel" aria-hidden="true"></span><span class="tag-btn-label">清透茶感</span></span><span class="tag-check-mark" aria-hidden="true"></span></button>
+                  <button type="button" data-mouthfeel="多汁飽水" aria-pressed="false" onclick="toggleRecordMouthfeelTag(this, '多汁飽水')" class="record-soft-tag-btn record-mouthfeel-tag-btn"><span class="tag-btn-main"><span class="tag-swatch tag-swatch-mouthfeel" aria-hidden="true"></span><span class="tag-btn-label">多汁飽水</span></span><span class="tag-check-mark" aria-hidden="true"></span></button>
+                  <button type="button" data-mouthfeel="圓潤甜滑" aria-pressed="false" onclick="toggleRecordMouthfeelTag(this, '圓潤甜滑')" class="record-soft-tag-btn record-mouthfeel-tag-btn"><span class="tag-btn-main"><span class="tag-swatch tag-swatch-mouthfeel" aria-hidden="true"></span><span class="tag-btn-label">圓潤甜滑</span></span><span class="tag-check-mark" aria-hidden="true"></span></button>
+                  <button type="button" data-mouthfeel="尾韻回甘" aria-pressed="false" onclick="toggleRecordMouthfeelTag(this, '尾韻回甘')" class="record-soft-tag-btn record-mouthfeel-tag-btn"><span class="tag-btn-main"><span class="tag-swatch tag-swatch-mouthfeel" aria-hidden="true"></span><span class="tag-btn-label">尾韻回甘</span></span><span class="tag-check-mark" aria-hidden="true"></span></button>
+                  <button type="button" data-mouthfeel="微澀收斂" aria-pressed="false" onclick="toggleRecordMouthfeelTag(this, '微澀收斂')" class="record-soft-tag-btn record-mouthfeel-tag-btn"><span class="tag-btn-main"><span class="tag-swatch tag-swatch-mouthfeel" aria-hidden="true"></span><span class="tag-btn-label">微澀收斂</span></span><span class="tag-check-mark" aria-hidden="true"></span></button>
+                  <button type="button" data-mouthfeel="略帶乾苦" aria-pressed="false" onclick="toggleRecordMouthfeelTag(this, '略帶乾苦')" class="record-soft-tag-btn record-mouthfeel-tag-btn"><span class="tag-btn-main"><span class="tag-swatch tag-swatch-mouthfeel" aria-hidden="true"></span><span class="tag-btn-label">略帶乾苦</span></span><span class="tag-check-mark" aria-hidden="true"></span></button>
                 </div>
               </div>
 
@@ -7605,6 +7850,115 @@
 
     let currentStepsCache = [];
     let totalBrewSeconds = 210;
+    let brewSessionLockedSteps = null;
+    let brewSessionLockedSec = 0;
+
+    function isMidBrewPausedSession() {
+      return !timerRunning && (timerElapsedSec > 0 || timerSeconds > 0);
+    }
+
+    function capturePausedBrewSnapshot() {
+      const elapsed = Math.max(Number(timerElapsedSec) || 0, Number(timerSeconds) || 0);
+      if (elapsed <= 0 || !Array.isArray(currentStepsCache) || currentStepsCache.length === 0) {
+        brewSessionLockedSteps = null;
+        brewSessionLockedSec = 0;
+        return;
+      }
+      const completed = currentStepsCache
+        .filter(st => Number(st.endSec) <= elapsed)
+        .map(st => ({ ...st, _lockedBrewed: true }));
+      brewSessionLockedSteps = completed;
+      brewSessionLockedSec = elapsed;
+    }
+
+    function clearPausedBrewSnapshot() {
+      brewSessionLockedSteps = null;
+      brewSessionLockedSec = 0;
+    }
+
+    function applyPausedMidBrewRecalc(freshSteps) {
+      if (!isMidBrewPausedSession() || state.isCustomSteps) return freshSteps;
+      if (!Array.isArray(freshSteps) || freshSteps.length === 0) return freshSteps;
+      if (!Array.isArray(brewSessionLockedSteps) || brewSessionLockedSteps.length === 0) {
+        // 尚在第一段內暫停（無已沖完段落），保留原本計算並確保總時長不低於已過秒數
+        const elapsedCeil = Math.ceil(Math.max(Number(timerElapsedSec) || 0, Number(timerSeconds) || 0));
+        const freshTotalSec = freshSteps.reduce((sum, s) => sum + (Number(s.durationSec) || 0), 0);
+        if (freshTotalSec > elapsedCeil) return freshSteps;
+        const cloned = freshSteps.map(s => ({ ...s }));
+        const last = cloned[cloned.length - 1];
+        const extra = (elapsedCeil + 15) - freshTotalSec;
+        last.durationSec = Math.max(5, (Number(last.durationSec) || 0) + extra);
+        last.endSec = (Number(last.startSec) || 0) + last.durationSec;
+        return cloned;
+      }
+
+      const locked = brewSessionLockedSteps.map(s => ({ ...s, _lockedBrewed: true }));
+      const lockedEndSec = Number(locked[locked.length - 1].endSec) || 0;
+      const lockedCumWater = Number(locked[locked.length - 1].cumulative) || 0;
+      const freshTotalWater = Number(freshSteps[freshSteps.length - 1].cumulative) || 0;
+      const remainingWater = Math.max(0, Math.round(freshTotalWater - lockedCumWater));
+
+      const candidateUpcoming = freshSteps.length > locked.length
+        ? freshSteps.slice(locked.length).map(s => ({ ...s }))
+        : [{ ...freshSteps[freshSteps.length - 1] }];
+
+      const origWeights = candidateUpcoming.map(s => Math.max(0, Number(s.amount) || 0));
+      const weightSum = origWeights.reduce((a, b) => a + b, 0);
+
+      let allocated = 0;
+      let lastPourIdx = -1;
+      candidateUpcoming.forEach((s, i) => {
+        if (remainingWater <= 0) {
+          s.amount = 0;
+        } else if (weightSum > 0) {
+          if (origWeights[i] > 0) lastPourIdx = i;
+          const part = Math.round((origWeights[i] / weightSum) * remainingWater);
+          s.amount = part;
+          allocated += part;
+        } else {
+          s.amount = i === 0 ? remainingWater : 0;
+          if (i === 0) {
+            allocated = remainingWater;
+            lastPourIdx = 0;
+          }
+        }
+      });
+
+      if (remainingWater > 0 && allocated !== remainingWater) {
+        const adjustIdx = lastPourIdx >= 0 ? lastPourIdx : candidateUpcoming.length - 1;
+        candidateUpcoming[adjustIdx].amount = Math.max(0, candidateUpcoming[adjustIdx].amount + (remainingWater - allocated));
+      }
+
+      let curSec = lockedEndSec;
+      let curCum = lockedCumWater;
+      const rebuiltUpcoming = candidateUpcoming.map(s => {
+        const dur = Math.max(5, Math.round(Number(s.durationSec) || 30));
+        const startSec = curSec;
+        const endSec = startSec + dur;
+        curSec = endSec;
+        const amt = Math.max(0, Math.round(Number(s.amount) || 0));
+        curCum += amt;
+        return {
+          ...s,
+          _lockedBrewed: false,
+          startSec,
+          endSec,
+          durationSec: dur,
+          amount: amt,
+          cumulative: curCum
+        };
+      });
+
+      const elapsedCeil = Math.ceil(Math.max(Number(timerElapsedSec) || 0, Number(timerSeconds) || 0));
+      if (curSec <= elapsedCeil && rebuiltUpcoming.length > 0) {
+        const last = rebuiltUpcoming[rebuiltUpcoming.length - 1];
+        const extra = (elapsedCeil + 15) - curSec;
+        last.durationSec += extra;
+        last.endSec += extra;
+      }
+
+      return [...locked, ...rebuiltUpcoming];
+    }
 
     function calculateAndRender() {
       const roastConf = ROAST_CONFIGS[state.roast] || ROAST_CONFIGS.medium;
@@ -7672,6 +8026,12 @@
         }
       } else {
         steps = generateSteps(state.method, state.dose, effectivePourWater, state.flavor, state.roast, state.dripper, isIced, iceWeight, totalTargetMass);
+        if (isMidBrewPausedSession()) {
+          steps = applyPausedMidBrewRecalc(steps);
+          if (steps.length > 0) {
+            effectivePourWater = steps[steps.length - 1].cumulative;
+          }
+        }
       }
       currentStepsCache = steps;
       totalBrewSeconds = steps.reduce((sum, s) => sum + s.durationSec, 0);
@@ -7749,6 +8109,17 @@
 
       updateLivingRoastAura();
       renderStepTimeline();
+      if (isMidBrewPausedSession() && currentStepsCache.length > 0) {
+        const pausedIdx = currentStepsCache.findIndex(st => timerSeconds >= st.startSec && timerSeconds < st.endSec);
+        const safePausedIdx = pausedIdx >= 0
+          ? pausedIdx
+          : (timerSeconds >= totalBrewSeconds ? currentStepsCache.length : 0);
+        currentActiveStepIndex = safePausedIdx >= currentStepsCache.length ? 999 : safePausedIdx;
+        if (typeof updateTimelineStepHighlight === 'function') {
+          updateTimelineStepHighlight(safePausedIdx);
+        }
+        if (typeof resetZenUiFrameCache === 'function') resetZenUiFrameCache();
+      }
       updateSensoryRadar({
         temp: finalTemp,
         ratio: effectiveRatioVal,
@@ -7757,8 +8128,11 @@
         anchor
       });
       renderWaterCurveSVG();
+      if (isMidBrewPausedSession() && typeof renderZenWaterCurveSVG === 'function') {
+        renderZenWaterCurveSVG();
+      }
       updateMorphingDripperVisuals();
-      syncBrewModeFromClock({ forceChrome: true });
+      syncBrewModeFromClock({ forceChrome: true, syncCurveWhenClosed: true });
       updateCustomStepControlsUI();
       updateCupScalerUI();
       syncL1HeroView();
@@ -9918,6 +10292,9 @@
 
       if (timerSeconds === 0 && timerElapsedSec === 0) {
         playStepChangeSound();
+      } else {
+        resetZenUiFrameCache();
+        if (typeof renderZenWaterCurveSVG === 'function') renderZenWaterCurveSVG();
       }
 
       if (!isZenModeOpen) {
@@ -9947,13 +10324,28 @@
 
     function syncTimerParamLock(locked) {
       const isLocked = !!locked;
+      const isPausedEditable = !isLocked && !timerRunning && (timerElapsedSec > 0 || timerSeconds > 0) && timerSeconds < totalBrewSeconds;
       document.body.classList.toggle('timer-params-locked', isLocked);
       document.querySelectorAll('[data-timer-lock="true"]').forEach(el => {
         el.setAttribute('aria-disabled', isLocked ? 'true' : 'false');
         if ('inert' in el) el.inert = isLocked;
       });
       const lockHint = document.getElementById('bottom-lock-hint');
-      if (lockHint) lockHint.classList.toggle('hidden', !isLocked);
+      const lockHintText = document.getElementById('bottom-lock-hint-text');
+      if (lockHint) {
+        if (isLocked) {
+          lockHint.classList.remove('hidden');
+          lockHint.setAttribute('data-lock-state', 'locked');
+          if (lockHintText) lockHintText.textContent = '計時中參數已鎖定，暫停後可調整';
+        } else if (isPausedEditable) {
+          lockHint.classList.remove('hidden');
+          lockHint.setAttribute('data-lock-state', 'paused');
+          if (lockHintText) lockHintText.textContent = '已暫停：可調整粉量、水溫、研磨、比例或手法，繼續後套用於後續段落（已沖段落維持不變）';
+        } else {
+          lockHint.classList.add('hidden');
+          lockHint.setAttribute('data-lock-state', 'idle');
+        }
+      }
       if (typeof syncBottomBarHeightVar === 'function') syncBottomBarHeightVar();
     }
 
@@ -10064,6 +10456,7 @@
         timerSeconds = Math.floor(timerElapsedSec);
         timerRunning = false;
         stopBrewClockLoop();
+        capturePausedBrewSnapshot();
         syncTimerParamLock(false);
         releaseScreenWakeLock();
         syncBrewModeFromClock({ elapsedSec: timerElapsedSec, forceChrome: true, syncCurveWhenClosed: true });
@@ -10084,6 +10477,7 @@
       timerElapsedSec = 0;
       timerStartTime = 0;
       currentActiveStepIndex = -1;
+      clearPausedBrewSnapshot();
       resetZenPourMarkerState();
       resetZenUiFrameCache();
       syncTimerParamLock(false);
@@ -10178,6 +10572,7 @@
       const elapsedSec = typeof elapsedOverride === 'number' ? elapsedOverride : getLiveBrewElapsedSec();
 
       if (timerSeconds >= totalBrewSeconds) {
+        clearPausedBrewSnapshot();
         syncTimerParamLock(false);
         if (currentActiveStepIndex !== 999) {
           currentActiveStepIndex = 999;
@@ -13110,13 +13505,52 @@
       let leftHtml = '';
       if (ratings.length > 0) {
         const chrono = ratings.slice().reverse();
-        const trendDotsHtml = chrono.map((r, i) => {
+        const chartH = 104;
+        const plotTop = 20;
+        const plotBottom = 76;
+        const plotSpan = plotBottom - plotTop;
+        const axisW = 28;
+        const padX = 20;
+        const minStep = 44;
+        const chartW = chrono.length <= 1
+          ? 260
+          : Math.max(260, axisW + padX * 2 + (chrono.length - 1) * minStep);
+        const plotLeft = axisW + padX;
+        const plotRight = chartW - padX;
+        const stepX = chrono.length > 1 ? (plotRight - plotLeft) / (chrono.length - 1) : 0;
+
+        const pts = chrono.map((r, i) => {
           const score = normalizeRatingValue(r.rating, 4.0);
+          const clamped = Math.max(1.0, Math.min(5.0, score));
+          const x = chrono.length === 1 ? (plotLeft + plotRight) / 2 : plotLeft + i * stepX;
+          const y = plotBottom - ((clamped - 1.0) / 4.0) * plotSpan;
           const isLatest = i === chrono.length - 1;
           const isBest = Boolean(bestRating && r.id === bestRating.id);
-          const liftPx = Math.round(((score - 1.0) / 4.0) * 20);
-          return `<i class="detail-trend-dot${isLatest ? ' is-latest' : ''}${isBest ? ' is-best' : ''}" data-round="${i + 1}" data-score="${score.toFixed(1)}" style="transform: translateY(-${liftPx}px)" title="Round ${i + 1} · ★${score.toFixed(1)}"></i>`;
+          return { x, y, score, round: i + 1, isLatest, isBest };
+        });
+
+        const polylineHtml = pts.length >= 2
+          ? `<polyline class="detail-trend-line" points="${pts.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ')}" />`
+          : '';
+
+        const pointsHtml = pts.map(p => {
+          const bestRing = p.isBest
+            ? `<circle class="detail-trend-best-ring" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="8.2" />`
+            : '';
+          const valY = Math.max(12, p.y - 9);
+          return `
+            ${bestRing}
+            <circle class="detail-trend-dot${p.isLatest ? ' is-latest' : ''}${p.isBest ? ' is-best' : ''}" data-round="${p.round}" data-score="${p.score.toFixed(1)}" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${p.isLatest ? '5.2' : '4.2'}">
+              <title>Round ${p.round} · ★${p.score.toFixed(1)}</title>
+            </circle>
+            <text class="detail-trend-val${p.isLatest ? ' is-latest' : ''}" x="${p.x.toFixed(1)}" y="${valY.toFixed(1)}" text-anchor="middle">${p.score.toFixed(1)}</text>
+            <text class="detail-trend-round" x="${p.x.toFixed(1)}" y="94" text-anchor="middle">R${p.round}</text>
+          `;
         }).join('');
+
+        const trendNote = chrono.length === 1
+          ? '已記錄 1 杯（再沖一杯即可看到走勢折線）'
+          : `共 ${chrono.length} 杯實際評分（左舊 R1 → 右新 R${chrono.length}）`;
 
         leftHtml += `
           <div id="detail-summary-strip" class="detail-summary-box">
@@ -13140,9 +13574,27 @@
                 <div class="text-[12px] text-[var(--muted)] leading-snug break-words">${escapeHtml(swatch.labels.join(' · '))}</div>
               </div>
             ` : ''}
-            <div class="detail-trend-wrap">
-              <div class="detail-trend-dots" aria-label="評分走勢，共 ${ratings.length} 杯">${trendDotsHtml}</div>
-              <div class="text-[11px] text-[var(--muted)] text-center mt-1">評分走勢（左舊 → 右新，焦糖＝最新，光環＝最佳）</div>
+            <div class="detail-trend-wrap" data-trend-count="${chrono.length}">
+              <div class="detail-trend-head">
+                <span class="detail-trend-title">評分走勢（左舊 → 右新）</span>
+                <span class="detail-trend-legend">
+                  <span class="detail-trend-legend-item"><i class="detail-trend-legend-dot is-latest" aria-hidden="true"></i>最新</span>
+                  <span class="detail-trend-legend-item"><i class="detail-trend-legend-dot is-best" aria-hidden="true"></i>最佳</span>
+                </span>
+              </div>
+              <div class="detail-trend-scroll">
+                <svg class="detail-trend-svg" viewBox="0 0 ${chartW} ${chartH}" style="min-width: ${chartW}px;" role="img" aria-label="評分走勢圖，共 ${chrono.length} 杯，左舊右新">
+                  <line class="detail-trend-grid" x1="${axisW}" y1="${plotTop}" x2="${chartW - 6}" y2="${plotTop}" />
+                  <line class="detail-trend-grid" x1="${axisW}" y1="${(plotTop + plotBottom) / 2}" x2="${chartW - 6}" y2="${(plotTop + plotBottom) / 2}" />
+                  <line class="detail-trend-grid" x1="${axisW}" y1="${plotBottom}" x2="${chartW - 6}" y2="${plotBottom}" />
+                  <text class="detail-trend-axis-label" x="${axisW - 6}" y="${plotTop + 3}" text-anchor="end">5</text>
+                  <text class="detail-trend-axis-label" x="${axisW - 6}" y="${(plotTop + plotBottom) / 2 + 3}" text-anchor="end">3</text>
+                  <text class="detail-trend-axis-label" x="${axisW - 6}" y="${plotBottom + 3}" text-anchor="end">1</text>
+                  ${polylineHtml}
+                  ${pointsHtml}
+                </svg>
+              </div>
+              <div class="detail-trend-note">${trendNote}</div>
             </div>
           </div>
         `;
@@ -13150,6 +13602,7 @@
         leftHtml += `
           <div id="detail-summary-strip" class="detail-summary-box text-center text-[14px] text-[var(--muted)] leading-relaxed py-6">
             這支豆還沒有紀錄。<br>沖完第一杯，按下方「＋ 記錄這一杯」建立基準。
+            <div class="detail-trend-empty" data-trend-count="0">評分走勢：尚無紀錄（沖完第一杯後顯示實際評分）</div>
           </div>
         `;
       }

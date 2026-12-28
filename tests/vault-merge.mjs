@@ -1442,6 +1442,208 @@ results.push(
   })
 );
 
+// ---------------------------------------------------------------------------
+// 13. Real-device UI & Mid-brew Paused Adjustment Regressions (5 items)
+// ---------------------------------------------------------------------------
+results.push(
+  runSuite('13. Real-device fixes: search icon padding, WCAG AA bean form, styled tags, trend SVG chart & paused mid-brew adjust', () => {
+    const html = fs.readFileSync(path.join(REPO_ROOT, 'index.html'), 'utf8');
+
+    // (1) Bean shelf search icon padding & 360px-safe box sizing
+    assert.match(html, /\.shelf-search-icon\s*\{[\s\S]*?left:\s*13px;[\s\S]*?width:\s*16px;/, 'search icon must have explicit left inset (13px) and 16px width');
+    assert.match(html, /\.shelf-search-input\s*\{[\s\S]*?box-sizing:\s*border-box;[\s\S]*?padding:\s*8px 12px 8px 38px;/, 'search input must reserve >=38px left padding and border-box');
+    assert.match(html, /<svg class="shelf-search-icon"[\s\S]*?<input type="search" id="vault-search-input"/, 'search box must use .shelf-search-icon instead of missing Tailwind left-3');
+
+    // (2) Add-bean form explicit light contrast & WCAG AA (>= 4.5:1)
+    const tokenVal = (name) => {
+      const m = html.match(new RegExp(`--${name}:\\s*(#[0-9A-Fa-f]{6})`));
+      assert.ok(m, `CSS token --${name} must exist`);
+      return m[1];
+    };
+    const relLum = (hex) => {
+      const [r, g, b] = hex.slice(1).match(/../g).map((c) => {
+        const v = parseInt(c, 16) / 255;
+        return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+      });
+      return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+    };
+    const contrastRatio = (a, b) => {
+      const l1 = relLum(a);
+      const l2 = relLum(b);
+      return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+    };
+    const bgHex = tokenVal('bg');
+    const surfaceHex = tokenVal('surface');
+    const inkHex = tokenVal('ink');
+    const textSubHex = tokenVal('text-sub');
+    assert.ok(contrastRatio(inkHex, bgHex) >= 4.5, 'input text --ink on --bg must meet WCAG AA >= 4.5:1');
+    assert.ok(contrastRatio(textSubHex, bgHex) >= 4.5, 'placeholder --text-sub on --bg must meet WCAG AA >= 4.5:1');
+    assert.ok(contrastRatio(inkHex, surfaceHex) >= 4.5, 'option text --ink on --surface must meet WCAG AA >= 4.5:1');
+    assert.ok(contrastRatio(bgHex, inkHex) >= 4.5, 'submit button --bg on --ink must meet WCAG AA >= 4.5:1');
+    assert.match(html, /\.bean-creator-field\s*\{[\s\S]*?background-color:\s*var\(--bg\);[\s\S]*?color:\s*var\(--ink\);[\s\S]*?color-scheme:\s*light;/, 'bean creator inputs/selects must set explicit light colors');
+    assert.match(html, /\.bean-creator-field::placeholder\s*\{[\s\S]*?color:\s*var\(--text-sub\);[\s\S]*?opacity:\s*1;/, 'bean creator placeholder must use WCAG AA --text-sub');
+    assert.match(html, /\.bean-creator-field option\s*\{[\s\S]*?background-color:\s*var\(--surface\);[\s\S]*?color:\s*var\(--ink\);/, 'bean creator select options must be readable');
+    assert.match(html, /\.bean-creator-submit\s*\{[\s\S]*?background-color:\s*var\(--ink\);[\s\S]*?color:\s*var\(--bg\);/, 'bean creator submit button must use explicit --bg on --ink');
+
+    // (3) Flavor & mouthfeel CSS visual distinction (zero emoji) + toggle select/deselect
+    assert.match(html, /\.tag-swatch-flavor\s*\{[\s\S]*?border-radius:\s*var\(--radius-pill\);/, 'flavor tags must use circular dot swatch');
+    assert.match(html, /\.tag-swatch-mouthfeel\s*\{[\s\S]*?transform:\s*rotate\(45deg\);/, 'mouthfeel tags must use rotated diamond shape to distinguish from flavor');
+    assert.match(html, /\.record-soft-tag-btn\.active \.tag-check-mark::after\s*\{/, 'selected tag must render pure-CSS checkmark indicator');
+
+    const app = loadBrewCraftApp();
+    try {
+      const { ctx, document } = app;
+      const emojiRe = /\p{Extended_Pictographic}/u;
+
+      const flavorPickerHtml = (html.match(/id="record-flavor-picker"[\s\S]*?<\/div>/) || [''])[0];
+      const mouthPickerHtml = (html.match(/id="record-mouthfeel-picker"[\s\S]*?<\/div>/) || [''])[0];
+      assert.equal((flavorPickerHtml.match(/tag-swatch-flavor/g) || []).length, 8, 'all 8 flavor tags must have CSS dot swatch');
+      assert.equal((flavorPickerHtml.match(/tag-check-mark/g) || []).length, 8, 'all 8 flavor tags must have CSS check mark');
+      assert.equal(emojiRe.test(flavorPickerHtml), false, 'flavor picker must not contain emoji');
+      assert.equal((mouthPickerHtml.match(/tag-swatch-mouthfeel/g) || []).length, 8, 'all 8 mouthfeel tags must have CSS diamond swatch');
+      assert.equal((mouthPickerHtml.match(/tag-check-mark/g) || []).length, 8, 'all 8 mouthfeel tags must have CSS check mark');
+      assert.equal(emojiRe.test(mouthPickerHtml), false, 'mouthfeel picker must not contain emoji');
+
+      const flavorBtns = document.querySelectorAll('button[data-flavor-tag]');
+      const mouthBtns = document.querySelectorAll('button[data-mouthfeel]');
+      assert.equal(flavorBtns.length, 8, '8 flavor tag buttons');
+      assert.equal(mouthBtns.length, 8, '8 mouthfeel tag buttons');
+      for (const btn of flavorBtns) {
+        assert.ok(btn.classList.contains('record-flavor-tag-btn'), 'flavor tag must have group class');
+      }
+      for (const btn of mouthBtns) {
+        assert.ok(btn.classList.contains('record-mouthfeel-tag-btn'), 'mouthfeel tag must have group class');
+      }
+
+      // Toggle select & deselect
+      vm.runInContext(`openUnifiedRecordForm({ mode: 'manual' });`, ctx);
+      vm.runInContext(`toggleRecordFlavorTag(document.querySelectorAll('button[data-flavor-tag]')[0], '明亮果酸')`, ctx);
+      assert.equal(flavorBtns[0].classList.contains('active'), true);
+      assert.equal(flavorBtns[0].getAttribute('aria-pressed'), 'true');
+      vm.runInContext(`toggleRecordFlavorTag(document.querySelectorAll('button[data-flavor-tag]')[0], '明亮果酸')`, ctx);
+      assert.equal(flavorBtns[0].classList.contains('active'), false);
+      assert.equal(flavorBtns[0].getAttribute('aria-pressed'), 'false');
+
+      vm.runInContext(`toggleRecordMouthfeelTag(document.querySelectorAll('button[data-mouthfeel]')[1], '醇厚飽滿')`, ctx);
+      assert.equal(mouthBtns[1].classList.contains('active'), true);
+      assert.equal(mouthBtns[1].getAttribute('aria-pressed'), 'true');
+      vm.runInContext(`toggleRecordMouthfeelTag(document.querySelectorAll('button[data-mouthfeel]')[1], '醇厚飽滿')`, ctx);
+      assert.equal(mouthBtns[1].classList.contains('active'), false);
+      assert.equal(mouthBtns[1].getAttribute('aria-pressed'), 'false');
+
+      // (4) Score trend mini-chart: 0 cups, 1 cup, 3 cups
+      const trendBeans = [
+        { id: 'trend_0', name: '零杯豆', country: '衣索比亞', process: '水洗', roastLevel: 'light', methodRatings: [] },
+        {
+          id: 'trend_1',
+          name: '一杯豆',
+          country: '肯亞',
+          process: '水洗',
+          roastLevel: 'light',
+          methodRatings: [{ id: 'r1', methodKey: 'four_six', rating: 4.3, date: '2026-12-01' }],
+        },
+        {
+          id: 'trend_3',
+          name: '三杯豆',
+          country: '巴拿馬',
+          process: '日曬',
+          roastLevel: 'light',
+          methodRatings: [
+            { id: 'r3_new', methodKey: 'four_six', rating: 4.4, date: '2026-12-03' },
+            { id: 'r3_best', methodKey: 'four_six', rating: 4.8, date: '2026-12-02' },
+            { id: 'r3_old', methodKey: 'four_six', rating: 3.6, date: '2026-12-01' },
+          ],
+        },
+      ];
+      vm.runInContext(`saveBeansToStorage(${JSON.stringify(trendBeans)}); openRecipeVaultModal();`, ctx);
+
+      // 0 cups
+      vm.runInContext(`openBeanDetail('trend_0')`, ctx);
+      const detail0 = document.getElementById('bean-detail-content')?.innerHTML || '';
+      assert.match(detail0, /detail-trend-empty/, '0-cup bean must render honest empty trend state');
+      assert.doesNotMatch(detail0, /detail-trend-svg/, '0-cup bean must not render chart SVG');
+
+      // 1 cup
+      vm.runInContext(`openBeanDetail('trend_1')`, ctx);
+      const detail1 = document.getElementById('bean-detail-content')?.innerHTML || '';
+      assert.match(detail1, /detail-trend-svg/, '1-cup bean must render chart SVG');
+      assert.doesNotMatch(detail1, /<polyline/, '1-cup bean must not fabricate a trend polyline');
+      assert.match(detail1, /4\.3/, '1-cup bean must display exact score 4.3');
+      assert.match(detail1, /已記錄 1 杯/, '1-cup bean must explain 1-cup state');
+
+      // 3 cups
+      vm.runInContext(`openBeanDetail('trend_3')`, ctx);
+      const detail3 = document.getElementById('bean-detail-content')?.innerHTML || '';
+      assert.match(detail3, /<polyline class="detail-trend-line"/, '3-cup bean must render trend polyline');
+      assert.match(detail3, /detail-trend-best-ring/, '3-cup bean must highlight best score ring');
+      assert.match(detail3, /左舊 → 右新/, '3-cup bean must label chronological direction');
+      assert.match(detail3, />5<\/text>[\s\S]*?>3<\/text>[\s\S]*?>1<\/text>/, '3-cup bean must show honest 1-5 Y-axis ticks');
+      assert.match(detail3, />3\.6<\/text>[\s\S]*?>4\.8<\/text>[\s\S]*?>4\.4<\/text>/, '3-cup bean must label exact per-cup scores in chronological order');
+      vm.runInContext(`closeRecipeVaultModal()`, ctx);
+
+      // (5) Start brew -> pause -> return to main screen -> adjust params -> resume applies to upcoming steps without rewriting brewed steps
+      vm.runInContext(`resetDefaults();`, ctx);
+      const beforeSteps = vm.runInContext(`JSON.parse(JSON.stringify(currentStepsCache))`, ctx);
+      assert.ok(beforeSteps.length >= 3, 'four_six default should have >= 3 steps');
+      const step0Before = beforeSteps[0];
+      const totalWaterBefore = beforeSteps[beforeSteps.length - 1].cumulative;
+
+      // Start brewing now on the live clock
+      const t0 = vm.runInContext(`getBrewClockNowMs()`, ctx);
+      vm.runInContext(`startBrewTimerNow(${t0});`, ctx);
+      assert.equal(vm.runInContext(`timerRunning`, ctx), true);
+      assert.equal(document.body.classList.contains('timer-params-locked'), true, 'running timer must lock params');
+      assert.equal(document.getElementById('bottom-lock-hint')?.getAttribute('data-lock-state'), 'locked');
+
+      // Advance past step 0 (e.g. step0.endSec + 15s)
+      const pauseSec = step0Before.endSec + 15;
+      vm.runInContext(`tickBrewClock(${t0} + ${pauseSec} * 1000);`, ctx);
+      assert.equal(vm.runInContext(`timerSeconds`, ctx), pauseSec);
+
+      // Pause & close Zen mode back to main screen
+      vm.runInContext(`toggleTimer(); closeZenBaristaMode();`, ctx);
+      assert.equal(vm.runInContext(`timerRunning`, ctx), false);
+      assert.equal(document.body.classList.contains('timer-params-locked'), false, 'paused state must unlock params');
+      const lockedNodes = document.querySelectorAll('[data-timer-lock="true"]');
+      for (const el of lockedNodes) {
+        assert.equal(el.getAttribute('aria-disabled'), 'false', 'paused state must set aria-disabled=false');
+        if ('inert' in el) assert.equal(el.inert, false, 'paused state must set inert=false');
+      }
+      assert.equal(document.getElementById('bottom-lock-hint')?.getAttribute('data-lock-state'), 'paused');
+
+      // Adjust dose (15g -> 18g), ratio (+2), temp (+2°C), grind ('中細研磨') while paused
+      vm.runInContext(`onDoseCommit(18); stepCustomRatio(2); quickTuneTemp(2); onCustomGrindSelect('中細研磨');`, ctx);
+      assert.equal(vm.runInContext(`timerSeconds`, ctx), pauseSec, 'adjusting params while paused must not reset timer');
+
+      const pausedSteps = vm.runInContext(`JSON.parse(JSON.stringify(currentStepsCache))`, ctx);
+      assert.equal(pausedSteps[0].startSec, step0Before.startSec, 'already-brewed step 0 startSec must not be rewritten');
+      assert.equal(pausedSteps[0].endSec, step0Before.endSec, 'already-brewed step 0 endSec must not be rewritten');
+      assert.equal(pausedSteps[0].amount, step0Before.amount, 'already-brewed step 0 amount must not be rewritten');
+      assert.equal(pausedSteps[0].cumulative, step0Before.cumulative, 'already-brewed step 0 cumulative must not be rewritten');
+
+      const totalWaterAfter = pausedSteps[pausedSteps.length - 1].cumulative;
+      assert.ok(totalWaterAfter > totalWaterBefore, `upcoming total water target must reflect adjusted dose/ratio (${totalWaterAfter} > ${totalWaterBefore})`);
+      assert.equal(vm.runInContext(`state.effectiveGrind`, ctx), '中細研磨', 'grind adjustment while paused must apply');
+
+      // Resume brewing -> re-locks params and updates Zen mode total target without corrupting elapsed time
+      vm.runInContext(`toggleTimer();`, ctx);
+      assert.equal(vm.runInContext(`timerRunning`, ctx), true);
+      assert.equal(document.body.classList.contains('timer-params-locked'), true, 'resumed timer must re-lock params');
+      assert.equal(vm.runInContext(`timerSeconds`, ctx), pauseSec, 'resume must continue from paused second');
+      assert.match(document.getElementById('zen-total-water')?.textContent || '', new RegExp(`${totalWaterAfter}g`), 'Zen mode total target must reflect paused adjustment');
+
+      // Clean reset clears locked snapshot
+      vm.runInContext(`resetTimer();`, ctx);
+      assert.equal(vm.runInContext(`brewSessionLockedSteps`, ctx), null, 'resetTimer must clear paused snapshot');
+      assert.equal(document.body.classList.contains('timer-params-locked'), false);
+
+      assert.equal(app.errors.length, 0, `unexpected app errors: ${app.errors.join('; ')}`);
+    } finally {
+      app.destroy();
+    }
+  })
+);
+
 const failed = results.filter((ok) => !ok).length;
 console.log('');
 if (failed > 0) {
