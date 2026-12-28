@@ -1368,6 +1368,80 @@ results.push(
   })
 );
 
+// ---------------------------------------------------------------------------
+// 12. Focus management: opening Bean Shelf / record view must NOT auto-focus inputs (no mobile keyboard pop)
+// ---------------------------------------------------------------------------
+results.push(
+  runSuite('12. Focus management: list & record views avoid auto-focusing inputs/selects/textareas; detail focuses back button', () => {
+    const app = loadBrewCraftApp();
+    try {
+      const { ctx, document } = app;
+      const INPUT_TAGS = new Set(['INPUT', 'SELECT', 'TEXTAREA']);
+      const assertNotFormControl = (label) => {
+        const el = document.activeElement;
+        assert.ok(el, `${label}: activeElement should be set`);
+        assert.notEqual(el.id, 'vault-search-input', `${label}: must NOT focus vault-search-input`);
+        assert.equal(
+          INPUT_TAGS.has(el.tagName),
+          false,
+          `${label}: must NOT focus form input/select/textarea (got <${el.tagName} id="${el.id}">)`
+        );
+      };
+
+      // 1) Open Bean Shelf (list view) -> focus non-input heading (#vault-modal-title with tabindex="-1")
+      vm.runInContext(`openRecipeVaultModal()`, ctx);
+      assertNotFormControl('list view open');
+      assert.equal(document.activeElement.id, 'vault-modal-title');
+      assert.equal(document.getElementById('vault-modal-title').getAttribute('tabindex'), '-1');
+
+      // Search bar still works when user explicitly focuses & types into it
+      const searchEl = document.getElementById('vault-search-input');
+      searchEl.focus();
+      assert.equal(document.activeElement, searchEl, 'explicit focus on search input still works');
+      vm.runInContext(`document.getElementById('vault-search-input').value = '粉紅炸彈'; renderBeansList();`, ctx);
+      const filteredHtml = document.getElementById('beans-list-container')?.innerHTML || '';
+      assert.match(filteredHtml, /粉紅炸彈/);
+      assert.doesNotMatch(filteredHtml, /阿里山/);
+      vm.runInContext(`document.getElementById('vault-search-input').value = ''; renderBeansList();`, ctx);
+
+      // 2) Detail view -> focuses back button (#vault-back-btn)
+      vm.runInContext(`openBeanDetail('bean_default_pink_bomb')`, ctx);
+      assertNotFormControl('detail view');
+      assert.equal(document.activeElement.id, 'vault-back-btn');
+
+      // 3) Manual record view from detail -> focuses non-input (#vault-back-btn)
+      vm.runInContext(`openRecordViewForCurrentBean()`, ctx);
+      assertNotFormControl('manual record view');
+      assert.equal(document.activeElement.id, 'vault-back-btn');
+
+      // 4) Navigate back: record -> detail -> list keeps focus on non-input elements
+      vm.runInContext(`navigateVaultBack()`, ctx);
+      assertNotFormControl('back to detail');
+      assert.equal(document.activeElement.id, 'vault-back-btn');
+
+      vm.runInContext(`navigateVaultBack()`, ctx);
+      assertNotFormControl('back to list');
+      assert.equal(document.activeElement.id, 'vault-modal-title');
+
+      // 5) Post-brew bottom sheet (with beans) -> focuses non-input heading (#record-form-heading with tabindex="-1")
+      vm.runInContext(`openPostBrewRecordSheet(210)`, ctx);
+      assertNotFormControl('postbrew sheet with beans');
+      assert.equal(document.activeElement.id, 'record-form-heading');
+      assert.equal(document.getElementById('record-form-heading').getAttribute('tabindex'), '-1');
+
+      // 6) Post-brew bottom sheet (0 beans, mini creator auto-open) -> still must NOT auto-focus #record-mini-bean-name
+      vm.runInContext(`saveBeansToStorage([]); openPostBrewRecordSheet(195);`, ctx);
+      assert.equal(document.getElementById('record-mini-bean-box')?.classList.contains('hidden'), false);
+      assertNotFormControl('postbrew sheet with 0 beans');
+      assert.equal(document.activeElement.id, 'record-form-heading');
+
+      assert.equal(app.errors.length, 0, `unexpected app errors: ${app.errors.join('; ')}`);
+    } finally {
+      app.destroy();
+    }
+  })
+);
+
 const failed = results.filter((ok) => !ok).length;
 console.log('');
 if (failed > 0) {

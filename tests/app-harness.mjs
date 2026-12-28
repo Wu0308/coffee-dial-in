@@ -437,8 +437,16 @@ class MockElement {
     return true;
   }
 
-  focus() {}
-  blur() {}
+  focus() {
+    if (this.ownerDocument) {
+      this.ownerDocument.activeElement = this;
+    }
+  }
+  blur() {
+    if (this.ownerDocument && this.ownerDocument.activeElement === this) {
+      this.ownerDocument.activeElement = this.ownerDocument.body || null;
+    }
+  }
   select() {}
   click() {
     this.dispatchEvent({ type: 'click', target: this, currentTarget: this, preventDefault() {}, stopPropagation() {} });
@@ -612,6 +620,7 @@ class MockDocument {
     this.body = new MockElement('body', this);
     this.documentElement.appendChild(this.head);
     this.documentElement.appendChild(this.body);
+    this.activeElement = this.body;
 
     this._seedFromHtml(htmlSource);
   }

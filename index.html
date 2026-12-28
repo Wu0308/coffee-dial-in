@@ -4674,7 +4674,7 @@
 
         <div class="vault-topbar-title-wrap">
           <div class="vault-topbar-title-row">
-            <h1 id="vault-modal-title" class="vault-topbar-title">豆架</h1>
+            <h1 id="vault-modal-title" tabindex="-1" class="vault-topbar-title">豆架</h1>
             <span id="vault-list-count" class="vault-count-badge">4</span>
           </div>
           <span id="vault-modal-subtitle" class="vault-topbar-subtitle">豆子 · 沖煮紀錄 · 下一杯建議</span>
@@ -4819,7 +4819,7 @@
         <section id="vault-view-record" class="vault-view hidden" aria-label="記錄這一杯">
           <div id="record-sheet-grab" class="record-grab-handle hidden" aria-hidden="true"></div>
           <div id="record-sheet-head" class="hidden flex items-center justify-between gap-2 mb-3">
-            <h2 id="record-form-heading" class="text-[18px] font-bold text-[var(--ink)] m-0 leading-snug break-words">記錄這一杯</h2>
+            <h2 id="record-form-heading" tabindex="-1" class="text-[18px] font-bold text-[var(--ink)] m-0 leading-snug break-words">記錄這一杯</h2>
             <button type="button" onclick="cancelRecordForm()" aria-label="關閉記錄表單" class="vault-icon-btn">
               <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <line x1="18" y1="6" x2="6" y2="18"></line>
@@ -12422,15 +12422,17 @@
       const view = getCurrentVaultView();
       let target = null;
       if (view === 'list') {
-        target = document.getElementById('vault-search-input');
+        target = document.getElementById('vault-modal-title') || document.getElementById('vault-close-btn');
       } else if (view === 'detail') {
         target = document.getElementById('vault-back-btn');
       } else if (view === 'record') {
-        const miniBox = document.getElementById('record-mini-bean-box');
-        if (miniBox && !miniBox.classList.contains('hidden')) {
-          target = document.getElementById('record-mini-bean-name');
+        if (isVaultPostBrewSheetMode()) {
+          target = document.getElementById('record-form-heading') || document.getElementById('record-submit-btn');
         } else {
-          target = document.getElementById('record-bean-select') || document.getElementById('record-submit-btn');
+          const backBtn = document.getElementById('vault-back-btn');
+          target = (backBtn && !backBtn.classList.contains('hidden'))
+            ? backBtn
+            : (document.getElementById('vault-modal-title') || document.getElementById('record-submit-btn'));
         }
       }
       if (target && typeof target.focus === 'function') {
