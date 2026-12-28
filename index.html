@@ -181,7 +181,7 @@
                   0 6px 18px -3px rgba(14, 116, 144, 0.05);
     }
 
-    /* 計時中鎖定主要參數控制 */
+    /* 沖煮中（含暫停）鎖定主要參數控制 */
     body.timer-params-locked [data-timer-lock="true"] {
       opacity: 0.45;
       pointer-events: none;
@@ -4488,13 +4488,13 @@
               <span>記錄這一杯</span>
             </button>
 
-            <!-- 計時中參數鎖定 / 暫停可調提示（掛載於底部行動列） -->
+            <!-- 沖煮中（含暫停）參數鎖定提示（掛載於底部行動列） -->
             <div id="bottom-lock-hint" data-lock-state="idle" class="hidden px-3 py-1.5 rounded-xl bg-amber-50/90 border border-amber-200/80 text-amber-900 text-[12px] font-medium flex items-center justify-center gap-1.5">
               <svg class="w-3.5 h-3.5 text-amber-700 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
                 <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
               </svg>
-              <span id="bottom-lock-hint-text">計時中參數已鎖定，暫停後可調整</span>
+              <span id="bottom-lock-hint-text">沖煮中參數已鎖定（含暫停）；要調整請先重設，重新開始沖煮</span>
             </div>
           </div>
         </div>
@@ -6028,6 +6028,7 @@
     }
 
     function selectMethod(methodKey) {
+      if (blockParamChangeIfBrewLocked()) return;
       const hadOverrides = (state.tempAdjust !== 0 || state.ratioAdjust !== 0 || state.customGrind !== null || state.customTotalTimeSec !== null || state.isCustomSteps);
       state.method = methodKey;
       state.tempAdjust = 0;
@@ -6052,13 +6053,13 @@
       if (typeof syncMethodCarouselUI === 'function') syncMethodCarouselUI(methodKey, false);
       updateDripperUI();
       calculateAndRender();
-      if (timerRunning) resetTimer();
       if (hadOverrides && typeof showCustomStepToast === 'function') {
         showCustomStepToast('已套用手法起始配置');
       }
     }
 
     function selectFourSixBackPours(count) {
+      if (blockParamChangeIfBrewLocked()) return;
       const next = Math.max(1, Math.min(3, Number(count) || 3));
       state.fourSixBackPours = next;
       state.customTotalTimeSec = null;
@@ -6066,10 +6067,10 @@
       state.isEditingSteps = false;
       state.customStepsData = null;
       calculateAndRender();
-      if (timerRunning) resetTimer();
     }
 
     function applyOriginalMethodConfig() {
+      if (blockParamChangeIfBrewLocked()) return;
       closeInlineTempEdit();
       closeInlineRatioEdit();
       state.tempAdjust = 0;
@@ -6086,13 +6087,13 @@
       activeCupPresetCount = null;
       calculateAndRender();
       if (typeof invalidateActiveBeanSuggestion === 'function') invalidateActiveBeanSuggestion('all');
-      if (timerRunning) resetTimer();
       const mName = getMethodShortName(state.method);
       const anchor = getMethodAnchor(state.method, state.roast, state.fourSixBackPours);
       showCustomStepToast(anchor.isOriginalLocked ? `已套用${mName}原版配置` : `已套用${mName}常見起始配置`);
     }
 
     function selectDripper(dripperKey) {
+      if (blockParamChangeIfBrewLocked()) return;
       if (state.method === 'immersion') return;
       state.dripper = dripperKey;
       state.customGrind = null;
@@ -6103,7 +6104,6 @@
       updateDripperUI();
       calculateAndRender();
       if (typeof invalidateActiveBeanSuggestion === 'function') invalidateActiveBeanSuggestion('grind');
-      if (timerRunning) resetTimer();
     }
 
     function updateDripperUI() {
@@ -6145,6 +6145,7 @@
     }
 
     function selectBrewMode(mode) {
+      if (blockParamChangeIfBrewLocked()) return;
       state.brewMode = mode;
       state.isCustomSteps = false;
       state.isEditingSteps = false;
@@ -6152,7 +6153,6 @@
       activeCupPresetCount = null;
       updateBrewModeUI();
       calculateAndRender();
-      if (timerRunning) resetTimer();
     }
 
     function updateBrewModeUI() {
@@ -6169,6 +6169,7 @@
     }
 
     function selectRoast(roastKey) {
+      if (blockParamChangeIfBrewLocked()) return;
       state.roast = roastKey;
       // 僅在四六法（Philocoffea 三檔）時依烘焙度更新水溫錨點與深焙建議後段 2 注；其餘手法不自動連鎖改比例/研磨
       if (state.method === 'four_six') {
@@ -6183,10 +6184,10 @@
       if (rLbl) rLbl.textContent = ROAST_CONFIGS[roastKey].name;
       if (typeof syncRoastStageUI === 'function') syncRoastStageUI(roastKey);
       calculateAndRender();
-      if (timerRunning) resetTimer();
     }
 
     function selectFlavor(flavorKey) {
+      if (blockParamChangeIfBrewLocked()) return;
       state.flavor = flavorKey;
       state.isCustomSteps = false;
       state.isEditingSteps = false;
@@ -6198,7 +6199,6 @@
       const lbl = document.getElementById('selected-flavor-label');
       if (lbl) lbl.textContent = FLAVOR_CONFIGS[flavorKey].name;
       calculateAndRender();
-      if (timerRunning) resetTimer();
     }
 
     // ========================================================
@@ -6430,6 +6430,7 @@
       };
 
       scrubber.addEventListener('pointerdown', (e) => {
+        if (blockParamChangeIfBrewLocked()) return;
         dragging = true;
         startX = e.clientX;
         startDose = state.dose;
@@ -6464,7 +6465,6 @@
           updateQuickDosePills(snapped);
           syncDoseRulerUI(snapped);
           calculateAndRender();
-          if (timerRunning) resetTimer();
         }
       });
 
@@ -6481,6 +6481,7 @@
       scrubber.addEventListener('pointercancel', endDrag);
 
       scrubber.addEventListener('wheel', (e) => {
+        if (blockParamChangeIfBrewLocked()) return;
         if (Math.abs(e.deltaX) + Math.abs(e.deltaY) === 0) return;
         e.preventDefault();
         const dir = (e.deltaY > 0 || e.deltaX > 0) ? 0.5 : -0.5;
@@ -6494,6 +6495,7 @@
     }
 
     function onDoseInput(val) {
+      if (blockParamChangeIfBrewLocked()) return;
       let num = parseFloat(val);
       if (!isNaN(num) && num >= 8 && num <= 50) {
         if (!isApplyingCupPreset) activeCupPresetCount = null;
@@ -6506,7 +6508,6 @@
         updateQuickDosePills(num);
         syncDoseRulerUI(num);
         calculateAndRender();
-        if (timerRunning) resetTimer();
       }
     }
 
@@ -6522,6 +6523,7 @@
     }
 
     function onDoseCommit(val) {
+      if (blockParamChangeIfBrewLocked()) return;
       let num = parseFloat(val);
       if (isNaN(num)) num = 15.0;
       if (num < 8) num = 8;
@@ -6539,7 +6541,6 @@
       updateQuickDosePills(num);
       syncDoseRulerUI(num);
       calculateAndRender();
-      if (timerRunning) resetTimer();
     }
 
     function onDoseChange(val) {
@@ -6560,11 +6561,13 @@
     }
 
     function quickTuneTemp(delta) {
+      if (blockParamChangeIfBrewLocked()) return;
       state.tempAdjust += delta;
       calculateAndRender();
     }
 
     function recalculate() {
+      if (blockParamChangeIfBrewLocked()) return;
       applyOriginalMethodConfig();
       const timelineElem = document.getElementById('steps-timeline-container');
       if (timelineElem) {
@@ -6574,6 +6577,7 @@
     }
 
     function resetDefaults() {
+      if (blockParamChangeIfBrewLocked()) return;
       closeInlineTempEdit();
       closeInlineRatioEdit();
       state.method = 'four_six';
@@ -6617,6 +6621,7 @@
     }
 
     function stepCustomTemp(delta) {
+      if (blockParamChangeIfBrewLocked()) return;
       closeInlineTempEdit();
       const anchor = getMethodAnchor(state.method, state.roast, state.fourSixBackPours);
       const base = anchor.baseTemp;
@@ -6629,19 +6634,19 @@
       playRatchetClick(false);
       calculateAndRender();
       if (typeof invalidateActiveBeanSuggestion === 'function') invalidateActiveBeanSuggestion('temp');
-      if (timerRunning) resetTimer();
     }
 
     function resetCustomTemp() {
+      if (blockParamChangeIfBrewLocked()) return;
       closeInlineTempEdit();
       state.tempAdjust = 0;
       state.paramSourceTag = null;
       calculateAndRender();
       if (typeof invalidateActiveBeanSuggestion === 'function') invalidateActiveBeanSuggestion('temp');
-      if (timerRunning) resetTimer();
     }
 
     function startInlineTempEdit() {
+      if (blockParamChangeIfBrewLocked()) return;
       const paramTemp = document.getElementById('param-temp');
       const input = document.getElementById('inline-temp-input');
       if (!paramTemp || !input) return;
@@ -6667,6 +6672,7 @@
       const commit = () => {
         if (finished) return;
         finished = true;
+        if (blockParamChangeIfBrewLocked()) { closeInlineTempEdit(); return; }
         let val = parseInt(input.value, 10);
         if (isNaN(val)) val = current;
         let corrected = false;
@@ -6686,7 +6692,6 @@
         closeInlineTempEdit();
         calculateAndRender();
         if (typeof invalidateActiveBeanSuggestion === 'function') invalidateActiveBeanSuggestion('temp');
-        if (timerRunning) resetTimer();
         if (corrected) showCustomStepToast(msg);
       };
 
@@ -6717,6 +6722,7 @@
     }
 
     function onCustomGrindSelect(val) {
+      if (blockParamChangeIfBrewLocked()) return;
       state.customGrind = val;
       state.paramSourceTag = null;
       calculateAndRender();
@@ -6724,6 +6730,7 @@
     }
 
     function resetCustomGrind() {
+      if (blockParamChangeIfBrewLocked()) return;
       state.customGrind = null;
       state.paramSourceTag = null;
       calculateAndRender();
@@ -6738,6 +6745,7 @@
     }
 
     function stepCustomRatio(delta) {
+      if (blockParamChangeIfBrewLocked()) return;
       closeInlineRatioEdit();
       state.isCustomSteps = false;
       state.isEditingSteps = false;
@@ -6754,10 +6762,10 @@
       playRatchetClick(false);
       calculateAndRender();
       if (typeof invalidateActiveBeanSuggestion === 'function') invalidateActiveBeanSuggestion('ratio');
-      if (timerRunning) resetTimer();
     }
 
     function resetCustomRatio() {
+      if (blockParamChangeIfBrewLocked()) return;
       closeInlineRatioEdit();
       state.isCustomSteps = false;
       state.isEditingSteps = false;
@@ -6767,10 +6775,10 @@
       state.paramSourceTag = null;
       calculateAndRender();
       if (typeof invalidateActiveBeanSuggestion === 'function') invalidateActiveBeanSuggestion('ratio');
-      if (timerRunning) resetTimer();
     }
 
     function startInlineRatioEdit() {
+      if (blockParamChangeIfBrewLocked()) return;
       const paramRatio = document.getElementById('param-ratio');
       const wrap = document.getElementById('inline-ratio-wrap');
       const input = document.getElementById('inline-ratio-input');
@@ -6799,6 +6807,7 @@
       const commit = () => {
         if (finished) return;
         finished = true;
+        if (blockParamChangeIfBrewLocked()) { closeInlineRatioEdit(); return; }
         let val = parseFloat(input.value);
         if (isNaN(val)) val = current;
         let corrected = false;
@@ -6823,7 +6832,6 @@
         closeInlineRatioEdit();
         calculateAndRender();
         if (typeof invalidateActiveBeanSuggestion === 'function') invalidateActiveBeanSuggestion('ratio');
-        if (timerRunning) resetTimer();
         if (corrected) showCustomStepToast(msg);
       };
 
@@ -6854,6 +6862,7 @@
     }
 
     function toggleCustomStepsMode() {
+      if (blockParamChangeIfBrewLocked()) return;
       if (state.isEditingSteps) {
         state.isEditingSteps = false;
         state.isCustomSteps = true;
@@ -6871,11 +6880,11 @@
     }
 
     function resetToRecommendedSteps() {
+      if (blockParamChangeIfBrewLocked()) return;
       state.isCustomSteps = false;
       state.isEditingSteps = false;
       state.customStepsData = null;
       calculateAndRender();
-      if (timerRunning) resetTimer();
     }
 
     const ICON_PENCIL_SVG = `<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"></path><path d="m15 5 4 4"></path></svg>`;
@@ -6919,6 +6928,7 @@
     }
 
     function onCustomStepAmountChange(idx, val) {
+      if (blockParamChangeIfBrewLocked()) return;
       if (!state.customStepsData) {
         state.customStepsData = JSON.parse(JSON.stringify(currentStepsCache));
       }
@@ -6933,6 +6943,7 @@
     }
 
     function onCustomStepAmountBlur(idx, inputElem) {
+      if (blockParamChangeIfBrewLocked()) return;
       if (!state.customStepsData || !state.customStepsData[idx]) return;
       let num = parseInt(inputElem.value, 10);
       let corrected = false;
@@ -6955,6 +6966,7 @@
     }
 
     function onCustomStepDurationChange(idx, val) {
+      if (blockParamChangeIfBrewLocked()) return;
       if (!state.customStepsData) {
         state.customStepsData = JSON.parse(JSON.stringify(currentStepsCache));
       }
@@ -6968,6 +6980,7 @@
     }
 
     function onCustomStepDurationBlur(idx, inputElem) {
+      if (blockParamChangeIfBrewLocked()) return;
       if (!state.customStepsData || !state.customStepsData[idx]) return;
       let sec = parseInt(inputElem.value, 10);
       let corrected = false;
@@ -7166,6 +7179,7 @@
     }
 
     function onCustomStepNameChange(idx, val) {
+      if (blockParamChangeIfBrewLocked()) return;
       if (!state.customStepsData) {
         state.customStepsData = JSON.parse(JSON.stringify(currentStepsCache));
       }
@@ -7183,6 +7197,7 @@
     }
 
     function removeCustomStep(idx) {
+      if (blockParamChangeIfBrewLocked()) return;
       if (!state.customStepsData) {
         state.customStepsData = JSON.parse(JSON.stringify(currentStepsCache));
       }
@@ -7198,6 +7213,7 @@
     }
 
     function addCustomStep(type) {
+      if (blockParamChangeIfBrewLocked()) return;
       if (!state.customStepsData) {
         state.customStepsData = JSON.parse(JSON.stringify(currentStepsCache));
       }
@@ -7235,6 +7251,7 @@
     }
 
     function onCustomStepNoteChange(idx, val) {
+      if (blockParamChangeIfBrewLocked()) return;
       if (!state.customStepsData) {
         state.customStepsData = JSON.parse(JSON.stringify(currentStepsCache));
       }
@@ -7251,6 +7268,7 @@
     }
 
     function setCustomStepFlowType(idx, flowType) {
+      if (blockParamChangeIfBrewLocked()) return;
       if (!state.customStepsData) {
         state.customStepsData = JSON.parse(JSON.stringify(currentStepsCache));
       }
@@ -7262,6 +7280,7 @@
     }
 
     function recalculateCustomStepsMetrics() {
+      if (blockParamChangeIfBrewLocked()) return;
       if (!state.customStepsData) return;
       activeCupPresetCount = null;
       let curCum = 0;
@@ -7388,7 +7407,6 @@
       syncBrewModeFromClock({ forceChrome: true });
       updateCupScalerUI();
       syncL1HeroView();
-      if (timerRunning) resetTimer();
     }
 
     function computeBrewWaterAllocation(dose, rawFinalRatioVal, isIced) {
@@ -7850,114 +7868,11 @@
 
     let currentStepsCache = [];
     let totalBrewSeconds = 210;
-    let brewSessionLockedSteps = null;
-    let brewSessionLockedSec = 0;
-
+    // 暫停僅凍結計時，不開放參數調整：沖煮中（含暫停）參數一律鎖定，
+    // 要改參數須先重設計時、重新開始沖煮（isBrewParamLocked 為唯一判準）。
     function isMidBrewPausedSession() {
-      return !timerRunning && (timerElapsedSec > 0 || timerSeconds > 0);
-    }
-
-    function capturePausedBrewSnapshot() {
-      const elapsed = Math.max(Number(timerElapsedSec) || 0, Number(timerSeconds) || 0);
-      if (elapsed <= 0 || !Array.isArray(currentStepsCache) || currentStepsCache.length === 0) {
-        brewSessionLockedSteps = null;
-        brewSessionLockedSec = 0;
-        return;
-      }
-      const completed = currentStepsCache
-        .filter(st => Number(st.endSec) <= elapsed)
-        .map(st => ({ ...st, _lockedBrewed: true }));
-      brewSessionLockedSteps = completed;
-      brewSessionLockedSec = elapsed;
-    }
-
-    function clearPausedBrewSnapshot() {
-      brewSessionLockedSteps = null;
-      brewSessionLockedSec = 0;
-    }
-
-    function applyPausedMidBrewRecalc(freshSteps) {
-      if (!isMidBrewPausedSession() || state.isCustomSteps) return freshSteps;
-      if (!Array.isArray(freshSteps) || freshSteps.length === 0) return freshSteps;
-      if (!Array.isArray(brewSessionLockedSteps) || brewSessionLockedSteps.length === 0) {
-        // 尚在第一段內暫停（無已沖完段落），保留原本計算並確保總時長不低於已過秒數
-        const elapsedCeil = Math.ceil(Math.max(Number(timerElapsedSec) || 0, Number(timerSeconds) || 0));
-        const freshTotalSec = freshSteps.reduce((sum, s) => sum + (Number(s.durationSec) || 0), 0);
-        if (freshTotalSec > elapsedCeil) return freshSteps;
-        const cloned = freshSteps.map(s => ({ ...s }));
-        const last = cloned[cloned.length - 1];
-        const extra = (elapsedCeil + 15) - freshTotalSec;
-        last.durationSec = Math.max(5, (Number(last.durationSec) || 0) + extra);
-        last.endSec = (Number(last.startSec) || 0) + last.durationSec;
-        return cloned;
-      }
-
-      const locked = brewSessionLockedSteps.map(s => ({ ...s, _lockedBrewed: true }));
-      const lockedEndSec = Number(locked[locked.length - 1].endSec) || 0;
-      const lockedCumWater = Number(locked[locked.length - 1].cumulative) || 0;
-      const freshTotalWater = Number(freshSteps[freshSteps.length - 1].cumulative) || 0;
-      const remainingWater = Math.max(0, Math.round(freshTotalWater - lockedCumWater));
-
-      const candidateUpcoming = freshSteps.length > locked.length
-        ? freshSteps.slice(locked.length).map(s => ({ ...s }))
-        : [{ ...freshSteps[freshSteps.length - 1] }];
-
-      const origWeights = candidateUpcoming.map(s => Math.max(0, Number(s.amount) || 0));
-      const weightSum = origWeights.reduce((a, b) => a + b, 0);
-
-      let allocated = 0;
-      let lastPourIdx = -1;
-      candidateUpcoming.forEach((s, i) => {
-        if (remainingWater <= 0) {
-          s.amount = 0;
-        } else if (weightSum > 0) {
-          if (origWeights[i] > 0) lastPourIdx = i;
-          const part = Math.round((origWeights[i] / weightSum) * remainingWater);
-          s.amount = part;
-          allocated += part;
-        } else {
-          s.amount = i === 0 ? remainingWater : 0;
-          if (i === 0) {
-            allocated = remainingWater;
-            lastPourIdx = 0;
-          }
-        }
-      });
-
-      if (remainingWater > 0 && allocated !== remainingWater) {
-        const adjustIdx = lastPourIdx >= 0 ? lastPourIdx : candidateUpcoming.length - 1;
-        candidateUpcoming[adjustIdx].amount = Math.max(0, candidateUpcoming[adjustIdx].amount + (remainingWater - allocated));
-      }
-
-      let curSec = lockedEndSec;
-      let curCum = lockedCumWater;
-      const rebuiltUpcoming = candidateUpcoming.map(s => {
-        const dur = Math.max(5, Math.round(Number(s.durationSec) || 30));
-        const startSec = curSec;
-        const endSec = startSec + dur;
-        curSec = endSec;
-        const amt = Math.max(0, Math.round(Number(s.amount) || 0));
-        curCum += amt;
-        return {
-          ...s,
-          _lockedBrewed: false,
-          startSec,
-          endSec,
-          durationSec: dur,
-          amount: amt,
-          cumulative: curCum
-        };
-      });
-
-      const elapsedCeil = Math.ceil(Math.max(Number(timerElapsedSec) || 0, Number(timerSeconds) || 0));
-      if (curSec <= elapsedCeil && rebuiltUpcoming.length > 0) {
-        const last = rebuiltUpcoming[rebuiltUpcoming.length - 1];
-        const extra = (elapsedCeil + 15) - curSec;
-        last.durationSec += extra;
-        last.endSec += extra;
-      }
-
-      return [...locked, ...rebuiltUpcoming];
+      return !timerRunning && (timerElapsedSec > 0 || timerSeconds > 0)
+        && timerSeconds < totalBrewSeconds;
     }
 
     function calculateAndRender() {
@@ -8026,12 +7941,6 @@
         }
       } else {
         steps = generateSteps(state.method, state.dose, effectivePourWater, state.flavor, state.roast, state.dripper, isIced, iceWeight, totalTargetMass);
-        if (isMidBrewPausedSession()) {
-          steps = applyPausedMidBrewRecalc(steps);
-          if (steps.length > 0) {
-            effectivePourWater = steps[steps.length - 1].cumulative;
-          }
-        }
       }
       currentStepsCache = steps;
       totalBrewSeconds = steps.reduce((sum, s) => sum + s.durationSec, 0);
@@ -10271,6 +10180,7 @@
       syncZenCountdownOverlay();
       if (wasActive && !timerRunning) {
         releaseScreenWakeLock();
+        syncTimerParamLock(isBrewParamLocked());
       }
       if (!silent && wasActive) {
         syncBrewModeFromClock({ forceChrome: true });
@@ -10285,7 +10195,7 @@
     function startBrewTimerNow(nowMsOverride) {
       const nowMs = typeof nowMsOverride === 'number' ? nowMsOverride : getBrewClockNowMs();
       timerRunning = true;
-      syncTimerParamLock(timerSeconds < totalBrewSeconds);
+      syncTimerParamLock(isBrewParamLocked());
       requestScreenWakeLock();
 
       timerStartTime = nowMs - (timerElapsedSec * 1000);
@@ -10308,6 +10218,7 @@
     function startBrewCountdown() {
       cancelBrewCountdown(true);
       brewCountdownActive = true;
+      syncTimerParamLock(true);
       brewCountdownRemaining = 3;
       brewCountdownEndMs = getBrewClockNowMs() + 3000;
       initAudioContext();
@@ -10322,9 +10233,29 @@
       scheduleBrewClockLoop();
     }
 
+    // 沖煮中（含 3 秒倒數與暫停）參數鎖定的唯一判準：
+    // 已開始且尚未完成即鎖定；重設（歸零）或沖煮完成後才解鎖。
+    function isBrewParamLocked() {
+      if (brewCountdownActive || timerRunning) return true;
+      const elapsed = Math.max(Number(timerElapsedSec) || 0, Number(timerSeconds) || 0);
+      return elapsed > 0 && timerSeconds < totalBrewSeconds;
+    }
+
+    // 參數修改入口守衛：鎖定中直接擋下（不自動重設、不部分套用），
+    // 並提示使用者先重設再重新開始沖煮。回傳 true 表示已擋下。
+    function blockParamChangeIfBrewLocked() {
+      if (!isBrewParamLocked()) return false;
+      syncTimerParamLock(true);
+      if (typeof showCustomStepToast === 'function') {
+        showCustomStepToast('沖煮中參數已鎖定（含暫停）；要調整請先重設，重新開始沖煮');
+      }
+      return true;
+    }
+
     function syncTimerParamLock(locked) {
       const isLocked = !!locked;
-      const isPausedEditable = !isLocked && !timerRunning && (timerElapsedSec > 0 || timerSeconds > 0) && timerSeconds < totalBrewSeconds;
+      const isPausedLocked = isLocked && !timerRunning && !brewCountdownActive
+        && (timerElapsedSec > 0 || timerSeconds > 0) && timerSeconds < totalBrewSeconds;
       document.body.classList.toggle('timer-params-locked', isLocked);
       document.querySelectorAll('[data-timer-lock="true"]').forEach(el => {
         el.setAttribute('aria-disabled', isLocked ? 'true' : 'false');
@@ -10333,14 +10264,14 @@
       const lockHint = document.getElementById('bottom-lock-hint');
       const lockHintText = document.getElementById('bottom-lock-hint-text');
       if (lockHint) {
-        if (isLocked) {
+        if (isPausedLocked) {
+          lockHint.classList.remove('hidden');
+          lockHint.setAttribute('data-lock-state', 'paused-locked');
+          if (lockHintText) lockHintText.textContent = '已暫停：參數仍鎖定，要調整請先重設，重新開始沖煮';
+        } else if (isLocked) {
           lockHint.classList.remove('hidden');
           lockHint.setAttribute('data-lock-state', 'locked');
-          if (lockHintText) lockHintText.textContent = '計時中參數已鎖定，暫停後可調整';
-        } else if (isPausedEditable) {
-          lockHint.classList.remove('hidden');
-          lockHint.setAttribute('data-lock-state', 'paused');
-          if (lockHintText) lockHintText.textContent = '已暫停：可調整粉量、水溫、研磨、比例或手法，繼續後套用於後續段落（已沖段落維持不變）';
+          if (lockHintText) lockHintText.textContent = '沖煮中參數已鎖定（含暫停）；要調整請先重設，重新開始沖煮';
         } else {
           lockHint.classList.add('hidden');
           lockHint.setAttribute('data-lock-state', 'idle');
@@ -10456,8 +10387,8 @@
         timerSeconds = Math.floor(timerElapsedSec);
         timerRunning = false;
         stopBrewClockLoop();
-        capturePausedBrewSnapshot();
-        syncTimerParamLock(false);
+        // 暫停不解鎖：參數維持鎖定，要改須重設後重新開始沖煮
+        syncTimerParamLock(isBrewParamLocked());
         releaseScreenWakeLock();
         syncBrewModeFromClock({ elapsedSec: timerElapsedSec, forceChrome: true, syncCurveWhenClosed: true });
         syncBottomActionBar();
@@ -10477,7 +10408,6 @@
       timerElapsedSec = 0;
       timerStartTime = 0;
       currentActiveStepIndex = -1;
-      clearPausedBrewSnapshot();
       resetZenPourMarkerState();
       resetZenUiFrameCache();
       syncTimerParamLock(false);
@@ -10572,7 +10502,6 @@
       const elapsedSec = typeof elapsedOverride === 'number' ? elapsedOverride : getLiveBrewElapsedSec();
 
       if (timerSeconds >= totalBrewSeconds) {
-        clearPausedBrewSnapshot();
         syncTimerParamLock(false);
         if (currentActiveStepIndex !== 999) {
           currentActiveStepIndex = 999;
@@ -10585,7 +10514,7 @@
         return;
       }
 
-      syncTimerParamLock(timerRunning);
+      syncTimerParamLock(isBrewParamLocked());
       let activeIndex = currentStepsCache.findIndex(st => timerSeconds >= st.startSec && timerSeconds < st.endSec);
       if (activeIndex === -1) activeIndex = 0;
 
@@ -12501,6 +12430,7 @@
     }
 
     function applyBeanSuggestion(beanId) {
+      if (blockParamChangeIfBrewLocked()) return;
       const beans = getSavedBeans();
       const bean = beans.find(b => b.id === beanId);
       if (!bean) return;
@@ -12572,7 +12502,6 @@
       saveBeansToStorage(beans);
       calculateAndRender();
       scheduleAutoSaveParams();
-      if (timerRunning) resetTimer();
       closeRecipeVaultModal();
 
       if (typeof toggleFineTuneAccordion === 'function') toggleFineTuneAccordion(true);
@@ -14285,6 +14214,7 @@
     // 套用評分參數（修 fourSix 殘留與無 params 防錯）
     // ========================================================
     function applyMethodRatingParams(beanId, ratingId, options = {}) {
+      if (blockParamChangeIfBrewLocked()) return;
       const beans = getSavedBeans();
       const bean = beans.find(b => b.id === beanId);
       if (!bean) return;
@@ -14298,7 +14228,6 @@
       calculateAndRender();
       renderL1BeanBar();
       scheduleAutoSaveParams();
-      if (timerRunning) resetTimer();
       closeRecipeVaultModal();
       if (!options.silent) {
         const mLabel = rate.methodName || (rate.methodKey ? getMethodShortName(rate.methodKey) : '配方');
@@ -14463,6 +14392,7 @@
     }
 
     function selectActiveBeanFromL1(beanId) {
+      if (blockParamChangeIfBrewLocked()) return;
       closeL1BeanSwitcher();
       if (!beanId) {
         state.selectedBeanId = null;
@@ -14484,7 +14414,6 @@
         if (rLbl) rLbl.textContent = ROAST_CONFIGS[bean.roastLevel].name;
         if (typeof syncRoastStageUI === 'function') syncRoastStageUI(bean.roastLevel);
         calculateAndRender();
-        if (timerRunning) resetTimer();
       }
       renderL1BeanBar();
       scheduleAutoSaveParams();
@@ -14794,6 +14723,7 @@
     }
 
     function applyMoodMatch() {
+      if (blockParamChangeIfBrewLocked()) return;
       if (!currentMoodMatch) {
         currentMoodMatch = pickMoodBrew(currentMoodKey);
       }
@@ -14851,7 +14781,6 @@
       updateDripperUI();
       updateBrewModeUI();
       calculateAndRender();
-      if (timerRunning) resetTimer();
       closeMoodMatcherModal();
 
       const hw = document.getElementById('l1-hero-water');
@@ -15224,6 +15153,7 @@
     }
 
     function selectCupSizeMl(sizeMl) {
+      if (blockParamChangeIfBrewLocked()) return;
       const parsed = parseInt(sizeMl, 10);
       if (!isNaN(parsed) && parsed >= 100 && parsed <= 350) {
         cupScalerSizeMl = parsed;
@@ -15236,6 +15166,7 @@
     }
 
     function applyCupScalerPreset(cups, silent = false) {
+      if (blockParamChangeIfBrewLocked()) return;
       const count = Math.max(1, Math.min(6, parseInt(cups, 10) || 1));
       const targetYieldMl = count * cupScalerSizeMl;
       const ratio = getCurrentEffectiveRatio();
@@ -15475,6 +15406,7 @@
     }
 
     function repeatLastRecipeAndBrew() {
+      if (blockParamChangeIfBrewLocked()) return;
       const last = getLastRecipe();
       if (!last) return;
       state.roast = last.roast;
@@ -15517,7 +15449,6 @@
       updateDripperUI();
       updateBrewModeUI();
       calculateAndRender();
-      if (timerRunning) resetTimer();
       handleBottomPrimaryBrewAction();
     }
 
@@ -16598,6 +16529,7 @@
     }
 
     function resetParamsToDefault() {
+      if (blockParamChangeIfBrewLocked()) return false;
       state.method = 'four_six';
       state.dripper = 'conical';
       state.brewMode = 'hot';
@@ -16644,6 +16576,7 @@
       syncBottomActionBar();
       renderL1BeanBar();
       flushAutoSaveParams();
+      return true;
     }
 
     function confirmResetDefaultParams() {
@@ -16655,8 +16588,9 @@
         danger: true
       }).then((confirmed) => {
         if (!confirmed) return;
-        resetParamsToDefault();
-        showBrewNotice('已還原預設參數', { type: 'success' });
+        if (resetParamsToDefault()) {
+          showBrewNotice('已還原預設參數', { type: 'success' });
+        }
       });
     }
 
@@ -17129,6 +17063,7 @@
     }
 
     function setHonestRangeParam(id, val) {
+      if (blockParamChangeIfBrewLocked()) return;
       const anchor = getMethodAnchor(state.method, state.roast, state.fourSixBackPours);
       state.paramSourceTag = null;
       if (id === 'temp') {
@@ -17160,7 +17095,6 @@
       if ((id === 'grind' || id === 'ratio' || id === 'temp') && typeof invalidateActiveBeanSuggestion === 'function') {
         invalidateActiveBeanSuggestion(id);
       }
-      if (timerRunning) resetTimer();
     }
 
     function nudgeHonestRangeParam(id, dir) {

@@ -1446,7 +1446,7 @@ results.push(
 // 13. Real-device UI & Mid-brew Paused Adjustment Regressions (5 items)
 // ---------------------------------------------------------------------------
 results.push(
-  runSuite('13. Real-device fixes: search icon padding, WCAG AA bean form, styled tags, trend SVG chart & paused mid-brew adjust', () => {
+  runSuite('13. Real-device fixes: search icon padding, WCAG AA bean form, styled tags, trend SVG chart & paused param lock', () => {
     const html = fs.readFileSync(path.join(REPO_ROOT, 'index.html'), 'utf8');
 
     // (1) Bean shelf search icon padding & 360px-safe box sizing
@@ -1581,61 +1581,96 @@ results.push(
       assert.match(detail3, />3\.6<\/text>[\s\S]*?>4\.8<\/text>[\s\S]*?>4\.4<\/text>/, '3-cup bean must label exact per-cup scores in chronological order');
       vm.runInContext(`closeRecipeVaultModal()`, ctx);
 
-      // (5) Start brew -> pause -> return to main screen -> adjust params -> resume applies to upcoming steps without rewriting brewed steps
+      // (5) Start brew -> pause -> params stay LOCKED (incl. paused); only reset + restart unlocks
       vm.runInContext(`resetDefaults();`, ctx);
       const beforeSteps = vm.runInContext(`JSON.parse(JSON.stringify(currentStepsCache))`, ctx);
       assert.ok(beforeSteps.length >= 3, 'four_six default should have >= 3 steps');
       const step0Before = beforeSteps[0];
       const totalWaterBefore = beforeSteps[beforeSteps.length - 1].cumulative;
+      const stateBefore = vm.runInContext(
+        `JSON.stringify({dose: state.dose, method: state.method, roast: state.roast, flavor: state.flavor, dripper: state.dripper, brewMode: state.brewMode, tempAdjust: state.tempAdjust, ratioAdjust: state.ratioAdjust, customGrind: state.customGrind, isCustomSteps: state.isCustomSteps})`,
+        ctx
+      );
+
+      // Paused-adjust machinery must be gone entirely
+      assert.equal(vm.runInContext(`typeof applyPausedMidBrewRecalc`, ctx), 'undefined');
+      assert.equal(vm.runInContext(`typeof brewSessionLockedSteps`, ctx), 'undefined');
+      assert.doesNotMatch(html, /暫停後可調整|暫停後才能改|已暫停：可調整/);
 
       // Start brewing now on the live clock
       const t0 = vm.runInContext(`getBrewClockNowMs()`, ctx);
       vm.runInContext(`startBrewTimerNow(${t0});`, ctx);
       assert.equal(vm.runInContext(`timerRunning`, ctx), true);
+      assert.equal(vm.runInContext(`isBrewParamLocked()`, ctx), true, 'running brew must lock params');
       assert.equal(document.body.classList.contains('timer-params-locked'), true, 'running timer must lock params');
       assert.equal(document.getElementById('bottom-lock-hint')?.getAttribute('data-lock-state'), 'locked');
+
+      // Param changes while RUNNING are blocked too (no auto-reset, no partial apply)
+      vm.runInContext(`onDoseCommit(18); selectMethod('hoffmann');`, ctx);
+      assert.equal(vm.runInContext(`state.dose`, ctx), 15, 'running: dose change must be blocked');
+      assert.equal(vm.runInContext(`state.method`, ctx), 'four_six', 'running: method change must be blocked');
+      assert.equal(vm.runInContext(`timerRunning`, ctx), true, 'blocked change must not reset/stop the timer');
 
       // Advance past step 0 (e.g. step0.endSec + 15s)
       const pauseSec = step0Before.endSec + 15;
       vm.runInContext(`tickBrewClock(${t0} + ${pauseSec} * 1000);`, ctx);
       assert.equal(vm.runInContext(`timerSeconds`, ctx), pauseSec);
 
-      // Pause & close Zen mode back to main screen
+      // Pause & close Zen mode back to main screen: params must STAY locked
       vm.runInContext(`toggleTimer(); closeZenBaristaMode();`, ctx);
       assert.equal(vm.runInContext(`timerRunning`, ctx), false);
-      assert.equal(document.body.classList.contains('timer-params-locked'), false, 'paused state must unlock params');
+      assert.equal(vm.runInContext(`isBrewParamLocked()`, ctx), true, 'paused brew must stay locked');
+      assert.equal(document.body.classList.contains('timer-params-locked'), true, 'paused state must keep params locked');
       const lockedNodes = document.querySelectorAll('[data-timer-lock="true"]');
+      assert.ok(lockedNodes.length > 0, 'timer-lock nodes must exist');
       for (const el of lockedNodes) {
-        assert.equal(el.getAttribute('aria-disabled'), 'false', 'paused state must set aria-disabled=false');
-        if ('inert' in el) assert.equal(el.inert, false, 'paused state must set inert=false');
+        assert.equal(el.getAttribute('aria-disabled'), 'true', 'paused state must keep aria-disabled=true');
+        if ('inert' in el) assert.equal(el.inert, true, 'paused state must keep inert=true');
       }
-      assert.equal(document.getElementById('bottom-lock-hint')?.getAttribute('data-lock-state'), 'paused');
+      assert.equal(document.getElementById('bottom-lock-hint')?.getAttribute('data-lock-state'), 'paused-locked');
+      assert.match(document.getElementById('bottom-lock-hint-text')?.textContent || '', /已暫停：參數仍鎖定，要調整請先重設/);
 
-      // Adjust dose (15g -> 18g), ratio (+2), temp (+2°C), grind ('中細研磨') while paused
-      vm.runInContext(`onDoseCommit(18); stepCustomRatio(2); quickTuneTemp(2); onCustomGrindSelect('中細研磨');`, ctx);
-      assert.equal(vm.runInContext(`timerSeconds`, ctx), pauseSec, 'adjusting params while paused must not reset timer');
-
+      // Every param entry point is blocked while paused (incl. bypass routes)
+      vm.runInContext(`
+        onDoseCommit(18); onDoseInput(20); stepDose(1); stepCustomRatio(2); resetCustomRatio();
+        quickTuneTemp(2); stepCustomTemp(1); resetCustomTemp(); onCustomGrindSelect('中細研磨'); resetCustomGrind();
+        selectMethod('hoffmann'); selectRoast('dark'); selectFlavor('acid'); selectDripper('flat_wave');
+        selectBrewMode('iced'); selectFourSixBackPours(1); applyOriginalMethodConfig(); recalculate();
+        toggleCustomStepsMode(); resetToRecommendedSteps(); addCustomStep('pour'); removeCustomStep(0);
+        onCustomStepAmountChange(0, 99); onCustomStepDurationChange(0, 99);
+        applyCupScalerPreset(2); selectCupSizeMl(220); setHonestRangeParam('temp', 95);
+        applyMoodMatch(); repeatLastRecipeAndBrew(); selectActiveBeanFromL1(null);
+        resetDefaults(); resetParamsToDefault();
+      `, ctx);
+      assert.equal(vm.runInContext(`timerSeconds`, ctx), pauseSec, 'blocked changes must not reset the paused timer');
+      assert.equal(vm.runInContext(`timerRunning`, ctx), false, 'blocked changes must not resume the timer');
+      const stateAfter = vm.runInContext(
+        `JSON.stringify({dose: state.dose, method: state.method, roast: state.roast, flavor: state.flavor, dripper: state.dripper, brewMode: state.brewMode, tempAdjust: state.tempAdjust, ratioAdjust: state.ratioAdjust, customGrind: state.customGrind, isCustomSteps: state.isCustomSteps})`,
+        ctx
+      );
+      assert.equal(stateAfter, stateBefore, 'paused: no param state may change');
       const pausedSteps = vm.runInContext(`JSON.parse(JSON.stringify(currentStepsCache))`, ctx);
-      assert.equal(pausedSteps[0].startSec, step0Before.startSec, 'already-brewed step 0 startSec must not be rewritten');
-      assert.equal(pausedSteps[0].endSec, step0Before.endSec, 'already-brewed step 0 endSec must not be rewritten');
-      assert.equal(pausedSteps[0].amount, step0Before.amount, 'already-brewed step 0 amount must not be rewritten');
-      assert.equal(pausedSteps[0].cumulative, step0Before.cumulative, 'already-brewed step 0 cumulative must not be rewritten');
+      assert.deepEqual(pausedSteps, beforeSteps, 'paused: steps must be untouched');
+      assert.equal(pausedSteps[pausedSteps.length - 1].cumulative, totalWaterBefore);
 
-      const totalWaterAfter = pausedSteps[pausedSteps.length - 1].cumulative;
-      assert.ok(totalWaterAfter > totalWaterBefore, `upcoming total water target must reflect adjusted dose/ratio (${totalWaterAfter} > ${totalWaterBefore})`);
-      assert.equal(vm.runInContext(`state.effectiveGrind`, ctx), '中細研磨', 'grind adjustment while paused must apply');
-
-      // Resume brewing -> re-locks params and updates Zen mode total target without corrupting elapsed time
+      // Resume brewing -> still locked, continues from paused second, same total target
       vm.runInContext(`toggleTimer();`, ctx);
       assert.equal(vm.runInContext(`timerRunning`, ctx), true);
-      assert.equal(document.body.classList.contains('timer-params-locked'), true, 'resumed timer must re-lock params');
+      assert.equal(document.body.classList.contains('timer-params-locked'), true, 'resumed timer must stay locked');
       assert.equal(vm.runInContext(`timerSeconds`, ctx), pauseSec, 'resume must continue from paused second');
-      assert.match(document.getElementById('zen-total-water')?.textContent || '', new RegExp(`${totalWaterAfter}g`), 'Zen mode total target must reflect paused adjustment');
+      assert.match(document.getElementById('zen-total-water')?.textContent || '', new RegExp(`${totalWaterBefore}g`), 'Zen total target must be unchanged');
 
-      // Clean reset clears locked snapshot
+      // Pause again, then reset -> unlocks; only now may params change (restart path)
+      vm.runInContext(`toggleTimer();`, ctx);
+      assert.equal(document.body.classList.contains('timer-params-locked'), true, 'second pause must stay locked');
       vm.runInContext(`resetTimer();`, ctx);
-      assert.equal(vm.runInContext(`brewSessionLockedSteps`, ctx), null, 'resetTimer must clear paused snapshot');
+      assert.equal(vm.runInContext(`isBrewParamLocked()`, ctx), false, 'reset must unlock params');
       assert.equal(document.body.classList.contains('timer-params-locked'), false);
+      assert.equal(document.getElementById('bottom-lock-hint')?.getAttribute('data-lock-state'), 'idle');
+      vm.runInContext(`onDoseCommit(18);`, ctx);
+      assert.equal(vm.runInContext(`state.dose`, ctx), 18, 'after reset, dose change must apply for the restarted brew');
+      vm.runInContext(`resetDefaults();`, ctx);
+      assert.equal(vm.runInContext(`state.dose`, ctx), 15, 'cleanup: resetDefaults works while idle');
 
       assert.equal(app.errors.length, 0, `unexpected app errors: ${app.errors.join('; ')}`);
     } finally {
