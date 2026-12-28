@@ -2381,6 +2381,81 @@
       color: var(--success);
       border: 1px solid rgba(5, 150, 105, 0.30);
     }
+    .finetune-why-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .finetune-why-chip {
+      display: inline-flex;
+      align-items: center;
+      max-width: 100%;
+      padding: 5px 10px;
+      border-radius: var(--radius-btn);
+      font-size: 12px;
+      line-height: 1.35;
+      font-weight: 500;
+      background: var(--surface);
+      color: var(--ink-soft);
+      border: 1px solid var(--line);
+      word-break: break-word;
+    }
+    .finetune-why-chip.is-linked {
+      background: var(--surface-subtle);
+      color: var(--accent-deep);
+      border-color: var(--line-strong);
+      font-weight: 600;
+    }
+    .finetune-why-chip.is-warn {
+      background: rgba(245, 158, 11, 0.14);
+      color: var(--amber-dark);
+      border-color: rgba(217, 119, 6, 0.38);
+      font-weight: 600;
+    }
+    .finetune-why-chip.is-feedback {
+      background: rgba(5, 150, 105, 0.10);
+      color: var(--success);
+      border-color: rgba(5, 150, 105, 0.34);
+      font-weight: 700;
+    }
+    .honest-custom-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-top: 5px;
+      font-size: 11px;
+      line-height: 1.35;
+    }
+    .honest-custom-diff {
+      color: var(--amber-dark);
+      font-weight: 600;
+      min-width: 0;
+      word-break: break-word;
+    }
+    .honest-restore-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      padding: 2px 9px;
+      min-height: 26px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--accent-deep);
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .honest-restore-btn::after {
+      content: '';
+      position: absolute;
+      inset: -6px -4px;
+    }
     .taste-chip-btn {
       min-height: 44px;
       border-radius: 12px;
@@ -4258,6 +4333,9 @@
                     <span id="param-source-pill" class="hidden honest-feedback-tag">依上杯回饋</span>
                   </div>
 
+                  <!-- 連動說明 chip（為什麼變 + 粉量警示） -->
+                  <div id="finetune-why-chips" class="finetune-why-chips" role="status" aria-live="polite"></div>
+
                   <div class="honest-range-wrap">
                     <div id="grind-drag-bubble" class="wheel-value-bubble is-top-anchored" aria-hidden="true"></div>
                     <div id="honest-range-bars-host" class="p-3.5 rounded-[16px] bg-[var(--bg)] border border-[var(--line)]">
@@ -5482,8 +5560,10 @@
       fourSixBackPours: 3,  // 四六法後 60% 注數：1 / 2 / 3 注 (原版預設 3 注)
       tempAdjust: 0,
       ratioAdjust: 0,
+      customTemp: null,         // 使用者自訂水溫絕對值 (°C)，切換烘焙／粉量保留不漂移
+      customRatio: null,        // 使用者自訂粉水比絕對值，切換烘焙／粉量保留不漂移
       customGrind: null,
-      customTotalTimeSec: null, // 使用者拖曳總時間範圍條時生效，null 為原版節奏
+      customTotalTimeSec: null, // 使用者拖曳總時間範圍條時生效，null 為建議節奏
       paramSourceTag: null,     // 例：'依上杯回饋'
       selectedBeanId: null,     // 目前選定於 dial-in 時間線與沖後回饋的豆子 ID
       isCustomSteps: false,
@@ -5525,43 +5605,50 @@
       }
     };
 
-    // 手法原版錨點與來源登記表 (Honest Engine Method Anchors)
+    // 手法原版錨點與來源登記表 (Honest Engine Method Anchors — 微調 B+)
+    // 來源三級分明：原版 / 常見起始 / BrewCraft 綜合起始建議
     const METHOD_ANCHORS = {
       four_six: {
         isOriginalLocked: true,
         origDose: 20,
         ratio: 15.0,
         ratioRange: [14.5, 16.0],
-        ratioSource: '粕谷哲四六法原版 1:15',
+        ratioSource: '原版 · 粕谷哲四六法 1:15（比例不隨烘焙／粉量連動）',
         tempByRoast: { light: 93, medium_light: 93, medium: 88, medium_dark: 83, dark: 83 },
         tempRangeByRoast: {
           light: [91, 95], medium_light: [91, 95],
           medium: [86, 90],
           medium_dark: [81, 85], dark: [81, 85]
         },
-        tempSource: 'Philocoffea 三檔（淺93 / 中88 / 深83°C）',
+        tempSource: '原版 · Philocoffea 三檔（淺93 / 中88 / 深83°C）',
         grind: '粗研磨',
         grindRangeIdx: [6, 7],
-        grindSource: '粕谷哲四六法原版粗研磨',
+        grindSource: '原版 · 粕谷哲四六法粗研磨',
         timeByBackPours: { 1: 135, 2: 180, 3: 210 },
         timeRangeByBackPours: { 1: [120, 150], 2: [165, 195], 3: [195, 225] },
-        timeSource: '原版每段 45s · 五注 3:30'
+        timeSource: '原版 · 每注 45s 等落乾（以落乾為準，時鐘為參考）'
       },
       hoffmann: {
         isOriginalLocked: true,
         origDose: 30,
         ratio: 16.7,
         ratioRange: [16.0, 17.0],
-        ratioSource: 'James Hoffmann V60 原版 60g/L (1:16.7)',
+        ratioSource: '原版 · James Hoffmann V60 1:16.7（比例不隨烘焙／粉量連動）',
         temp: 96,
-        tempRange: [92, 100],
-        tempSource: 'Hoffmann 建議近沸水（深焙沸騰後等 15–25s）',
+        tempRangeByRoast: {
+          light: [96, 100],
+          medium_light: [95, 100],
+          medium: [93, 100],
+          medium_dark: [90, 97],
+          dark: [88, 95]
+        },
+        tempSource: '原版 · Hoffmann 近沸水指示（深焙沸騰後等 15–25s，起始點不換算）',
         grind: '中細研磨',
         grindRangeIdx: [2, 4],
-        grindSource: 'Hoffmann 原版中細研磨',
+        grindSource: '原版 · Hoffmann 中細研磨',
         time: 195,
         timeRange: [165, 210],
-        timeSource: '原版參考總時間 2:45–3:30'
+        timeSource: '原版 · 注水時刻不動（以落乾為準，時鐘為參考）'
       },
       matsuya: {
         isOriginalLocked: true,
@@ -5569,90 +5656,222 @@
         ratio: 10.0,
         extractRatio: 5.0,
         ratioRange: [10.0, 12.0],
-        ratioSource: '松屋流原版 1:5 萃取稀釋至 1:10',
+        ratioSource: '原版 · 松屋流 1:5 萃取稀釋至 1:10（比例不隨烘焙／粉量連動）',
         temp: 96,
         tempRange: [95, 100],
-        tempSource: '松屋流原版 95–100°C',
+        tempSource: '原版 · 松屋流 95–100°C 深悶蒸（原版高溫，深焙慎選此法）',
         grind: '粗研磨',
         grindRangeIdx: [6, 7],
-        grindSource: '松屋流原版粗研磨',
+        grindSource: '原版 · 松屋流粗研磨',
         time: 285,
         timeRange: [260, 310],
-        timeSource: '原版加蓋深悶蒸固定 3:00'
+        timeSource: '原版 · 加蓋深悶蒸固定 3:00'
       },
       single_pour: {
         isOriginalLocked: false,
         origDose: 15,
         ratio: 15.0,
         ratioRange: [14.0, 16.0],
-        ratioSource: '業界常見起始值（亞洲手沖偏好）',
-        temp: 90,
-        tempRange: [88, 93],
-        tempSource: '業界常見起始範圍',
+        ratioSource: '常見起始 · 亞洲手沖 1:15（比例不隨烘焙／粉量連動）',
+        tempByRoast: { light: 93, medium_light: 92, medium: 90, medium_dark: 87, dark: 85 },
+        tempRangeByRoast: {
+          light: [91, 95],
+          medium_light: [90, 94],
+          medium: [88, 92],
+          medium_dark: [85, 90],
+          dark: [83, 88]
+        },
+        tempSource: 'BrewCraft 綜合起始建議（Philocoffea 方向）',
         grind: '中細研磨',
         grindRangeIdx: [2, 4],
-        grindSource: '業界常見起始值',
+        grindSource: '常見起始 · 中細研磨',
         time: 140,
         timeRange: [120, 165],
-        timeSource: '業界常見總時間 2:00–2:45'
+        timeSource: '常見起始 · 總時間 2:00–2:45'
       },
       three_stage: {
         isOriginalLocked: false,
         origDose: 15,
         ratio: 15.0,
         ratioRange: [14.0, 16.0],
-        ratioSource: '業界常見起始值（亞洲手沖偏好）',
-        temp: 90,
-        tempRange: [88, 93],
-        tempSource: '業界常見起始範圍',
+        ratioSource: '常見起始 · 亞洲手沖 1:15（比例不隨烘焙／粉量連動）',
+        tempByRoast: { light: 93, medium_light: 92, medium: 90, medium_dark: 87, dark: 85 },
+        tempRangeByRoast: {
+          light: [91, 95],
+          medium_light: [90, 94],
+          medium: [88, 92],
+          medium_dark: [85, 90],
+          dark: [83, 88]
+        },
+        tempSource: 'BrewCraft 綜合起始建議（Philocoffea 方向）',
         grind: '中度研磨',
         grindRangeIdx: [3, 5],
-        grindSource: '業界常見起始值',
+        grindSource: '常見起始 · 中度研磨',
         time: 150,
         timeRange: [130, 175],
-        timeSource: '業界常見總時間 2:10–2:55'
+        timeSource: '常見起始 · 總時間 2:10–2:55'
       },
       immersion: {
         isOriginalLocked: false,
         origDose: 15,
         ratio: 15.0,
         ratioRange: [14.0, 16.0],
-        ratioSource: '業界常見起始值（Switch / 聰明濾杯）',
-        temp: 92,
-        tempRange: [88, 96],
-        tempSource: '業界常見起始範圍',
+        ratioSource: '常見起始 · Switch / 聰明濾杯 1:15（比例不隨烘焙／粉量連動）',
+        tempByRoast: { light: 94, medium_light: 93, medium: 92, medium_dark: 90, dark: 88 },
+        tempRangeByRoast: {
+          light: [92, 96],
+          medium_light: [91, 95],
+          medium: [90, 94],
+          medium_dark: [88, 92],
+          dark: [86, 90]
+        },
+        tempSource: 'BrewCraft 綜合起始建議（錨 Hario UK 92–94°C）',
         grind: '中度研磨',
         grindRangeIdx: [3, 5],
-        grindSource: '業界常見起始值',
+        grindSource: '常見起始 · 中度研磨',
         time: 150,
         timeRange: [120, 180],
-        timeSource: '業界常見總時間 2:00–3:00'
+        timeSource: '常見起始 · 浸泡時長不隨粉量改'
       }
     };
 
-    function getMethodAnchor(methodKey = state.method, roastKey = state.roast, backPours = state.fourSixBackPours) {
+    function getDoseTailTimeDelta(methodKey, dose) {
+      if (methodKey !== 'three_stage' && methodKey !== 'single_pour') return 0;
+      const d = Number(dose) || 15;
+      if (d <= 11) return -15;
+      if (d <= 22) return 0;
+      if (d <= 32) return 30;
+      return 45;
+    }
+
+    function getMethodAnchor(methodKey = state.method, roastKey = state.roast, backPours = state.fourSixBackPours, dose = state.dose) {
       const a = METHOD_ANCHORS[methodKey] || METHOD_ANCHORS.four_six;
       const bp = Math.max(1, Math.min(3, Number(backPours) || 3));
-      const baseTemp = a.tempByRoast ? (a.tempByRoast[roastKey] || 88) : (a.temp || 90);
-      const tempRange = a.tempRangeByRoast ? (a.tempRangeByRoast[roastKey] || [86, 90]) : (a.tempRange || [88, 93]);
-      const baseTime = a.timeByBackPours ? (a.timeByBackPours[bp] || 210) : (a.time || 150);
-      const timeRange = a.timeRangeByBackPours ? (a.timeRangeByBackPours[bp] || [195, 225]) : (a.timeRange || [120, 180]);
+      const curDose = Math.max(8, Math.min(50, Number(dose) || a.origDose || 15));
+      const origDose = a.origDose || 15;
+      const doseRatio = curDose / origDose;
+
+      // 1. 烘焙 → 水溫（範圍帶同步移動；Hoffmann/松屋原版起始點 96 不變）
+      const baseTemp = a.tempByRoast ? (a.tempByRoast[roastKey] || 90) : (a.temp || 90);
+      const tempRange = a.tempRangeByRoast ? (a.tempRangeByRoast[roastKey] || [88, 92]) : (a.tempRange || [88, 93]);
+      let tempSource = a.tempSource;
+      if (methodKey === 'hoffmann') {
+        if (roastKey === 'dark') {
+          tempSource = '原版 · 近沸水（深焙沸騰後等 15–25s 再注，起始點不換算）';
+        } else if (roastKey === 'medium_dark') {
+          tempSource = '原版 · 近沸水（中深焙沸騰後稍等再注，起始點不換算）';
+        } else {
+          tempSource = '原版 · Hoffmann 近沸水指示（深焙沸騰後等 15–25s）';
+        }
+      }
+
+      // 2. 粉量 → 研磨（倍率門檻：一般 0.75/1.5、浸泡 0.67/2；封頂 ±1；烘焙不移階）
+      const loT = methodKey === 'immersion' ? 0.67 : 0.75;
+      const hiT = methodKey === 'immersion' ? 2.0 : 1.5;
+      let rawGrindShift = 0;
+      if (doseRatio < loT) rawGrindShift = -1;
+      else if (doseRatio >= hiT) rawGrindShift = 1;
+
+      const ladder = (typeof GRIND_LADDER !== 'undefined' && Array.isArray(GRIND_LADDER))
+        ? GRIND_LADDER
+        : ['極細研磨', '細研磨', '中細偏細', '中細研磨', '中度研磨', '中粗研磨', '偏粗研磨', '粗研磨'];
+      const origGrindIdx = Math.max(0, ladder.indexOf(a.grind));
+      const recGrindIdx = Math.max(0, Math.min(ladder.length - 1, origGrindIdx + rawGrindShift));
+      const actualGrindShift = recGrindIdx - origGrindIdx;
+      const baseGrind = ladder[recGrindIdx];
+      const grindRangeIdx = [
+        Math.max(0, a.grindRangeIdx[0] + actualGrindShift),
+        Math.min(ladder.length - 1, a.grindRangeIdx[1] + actualGrindShift)
+      ];
+      const grindCappedAtCoarsest = (rawGrindShift > 0 && actualGrindShift === 0);
+      let grindSource = a.grindSource;
+      if (actualGrindShift !== 0) {
+        grindSource = `BrewCraft 綜合起始建議（粉量 ${curDose}g 較原版 ${origDose}g ${actualGrindShift > 0 ? '調粗一階' : '調細一階'}）`;
+      } else if (grindCappedAtCoarsest) {
+        grindSource = `${a.grindSource}（已是最粗階，靠等落乾／延長時間）`;
+      }
+
+      // 3. 粉量 → 時間（通用滲濾尾段級距真拉長，悶蒸不動；原版／浸泡計時不動改預期落水窗口提示）
+      const rawBaseTime = a.timeByBackPours ? (a.timeByBackPours[bp] || 210) : (a.time || 150);
+      const rawTimeRange = a.timeRangeByBackPours ? (a.timeRangeByBackPours[bp] || [195, 225]) : (a.timeRange || [120, 180]);
+      const tailDeltaSec = getDoseTailTimeDelta(methodKey, curDose);
+      const baseTime = rawBaseTime + tailDeltaSec;
+      let timeRange = [rawTimeRange[0] + tailDeltaSec, rawTimeRange[1] + tailDeltaSec];
+      let timeSource = a.timeSource;
+      let timeWindowLabel = '';
+
+      if (methodKey === 'three_stage' || methodKey === 'single_pour') {
+        if (tailDeltaSec !== 0) {
+          timeSource = `BrewCraft 綜合起始建議（粉量 ${curDose}g 尾段 ${tailDeltaSec > 0 ? '+' : ''}${tailDeltaSec}s，悶蒸不動）`;
+        }
+      } else if (methodKey === 'hoffmann') {
+        if (curDose <= 15) {
+          timeRange = [165, 195];
+          timeWindowLabel = '預期落水約 2:45–3:15';
+        } else if (curDose >= 40) {
+          timeRange = [210, 240];
+          timeWindowLabel = '預期落水約 3:30–4:00';
+        } else {
+          timeRange = [180, 210];
+          timeWindowLabel = '預期落水約 3:00–3:30';
+        }
+        timeSource = `原版 · 注水時刻不動 · ${timeWindowLabel}（以落乾為準）`;
+      } else if (methodKey === 'four_six') {
+        if (curDose >= 30) {
+          timeWindowLabel = '大粉量未落乾就等，不要照表硬注';
+          timeSource = `原版 · 每注 45s 等落乾（${timeWindowLabel}）`;
+        } else if (curDose <= 12) {
+          timeWindowLabel = '小粉量落水可能略快，以落乾為準';
+          timeSource = `原版 · 每注 45s 等落乾（${timeWindowLabel}）`;
+        } else {
+          timeWindowLabel = '每注 45s 等落乾，以落乾為準，時鐘為參考';
+        }
+      } else if (methodKey === 'matsuya') {
+        if (curDose >= 30) {
+          timeWindowLabel = '深悶蒸 3:00 固定，大粉量萃取落水較慢';
+          timeSource = `原版 · ${timeWindowLabel}`;
+        }
+      } else if (methodKey === 'immersion') {
+        if (curDose >= 30) {
+          timeWindowLabel = '浸泡時長不變，開閥落水窗口 +15s 級距';
+          timeSource = `常見起始 · ${timeWindowLabel}`;
+        }
+      }
+
+      // 4. 粉量極端警示（r > 2 或 > 30g；<= 8g）
+      const doseWarnings = [];
+      if (doseRatio > 2 || curDose > 30) {
+        doseWarnings.push('粉量過大（>2倍原版或 >30g）：建議換大濾杯或分兩壺，單靠調研磨難解粉床限制（阻塞可尾段兌水）');
+      }
+      if (curDose <= 8) {
+        doseWarnings.push('粉床過薄（≤8g）：易通道效應且失溫快，水溫取範圍上緣並預熱濾杯');
+      }
+
       return {
         isOriginalLocked: !!a.isOriginalLocked,
-        origDose: a.origDose || 15,
+        origDose,
+        dose: curDose,
+        doseRatio,
         baseTemp,
         tempRange,
-        tempSource: a.tempSource,
+        tempSource,
         baseRatio: a.ratio,
         extractRatio: a.extractRatio || null,
         ratioRange: a.ratioRange,
         ratioSource: a.ratioSource,
-        baseGrind: a.grind,
-        grindRangeIdx: a.grindRangeIdx,
-        grindSource: a.grindSource,
+        origGrind: a.grind,
+        baseGrind,
+        grindRangeIdx,
+        grindShift: actualGrindShift,
+        rawGrindShift,
+        grindCappedAtCoarsest,
+        grindSource,
         baseTime,
+        tailDeltaSec,
         timeRange,
-        timeSource: a.timeSource
+        timeSource,
+        timeWindowLabel,
+        doseWarnings
       };
     }
 
@@ -6029,10 +6248,12 @@
 
     function selectMethod(methodKey) {
       if (blockParamChangeIfBrewLocked()) return;
-      const hadOverrides = (state.tempAdjust !== 0 || state.ratioAdjust !== 0 || state.customGrind !== null || state.customTotalTimeSec !== null || state.isCustomSteps);
+      const hadOverrides = (state.customTemp !== null || state.customRatio !== null || state.tempAdjust !== 0 || state.ratioAdjust !== 0 || state.customGrind !== null || state.customTotalTimeSec !== null || state.isCustomSteps);
       state.method = methodKey;
       state.tempAdjust = 0;
       state.ratioAdjust = 0;
+      state.customTemp = null;
+      state.customRatio = null;
       state.customGrind = null;
       state.customTotalTimeSec = null;
       state.paramSourceTag = null;
@@ -6075,6 +6296,8 @@
       closeInlineRatioEdit();
       state.tempAdjust = 0;
       state.ratioAdjust = 0;
+      state.customTemp = null;
+      state.customRatio = null;
       state.customGrind = null;
       state.customTotalTimeSec = null;
       state.paramSourceTag = null;
@@ -6088,8 +6311,8 @@
       calculateAndRender();
       if (typeof invalidateActiveBeanSuggestion === 'function') invalidateActiveBeanSuggestion('all');
       const mName = getMethodShortName(state.method);
-      const anchor = getMethodAnchor(state.method, state.roast, state.fourSixBackPours);
-      showCustomStepToast(anchor.isOriginalLocked ? `已套用${mName}原版配置` : `已套用${mName}常見起始配置`);
+      const anchor = getMethodAnchor(state.method, state.roast, state.fourSixBackPours, state.dose);
+      showCustomStepToast(anchor.isOriginalLocked ? `已套用${mName}原版配置` : `已套用${mName}建議起始配置`);
     }
 
     function selectDripper(dripperKey) {
@@ -6171,9 +6394,8 @@
     function selectRoast(roastKey) {
       if (blockParamChangeIfBrewLocked()) return;
       state.roast = roastKey;
-      // 僅在四六法（Philocoffea 三檔）時依烘焙度更新水溫錨點與深焙建議後段 2 注；其餘手法不自動連鎖改比例/研磨
+      // 自訂絕對值保留（不清除 customTemp / customRatio / customGrind）；四六法深焙維持預設後段 2 注
       if (state.method === 'four_six') {
-        if (state.tempAdjust !== 0) state.tempAdjust = 0;
         if (roastKey === 'dark') state.fourSixBackPours = 2;
         else if (state.fourSixBackPours === 2 && roastKey !== 'medium_dark') state.fourSixBackPours = 3;
       }
@@ -6562,8 +6784,7 @@
 
     function quickTuneTemp(delta) {
       if (blockParamChangeIfBrewLocked()) return;
-      state.tempAdjust += delta;
-      calculateAndRender();
+      stepCustomTemp(delta);
     }
 
     function recalculate() {
@@ -6590,6 +6811,8 @@
       state.fourSixBackPours = 3;
       state.tempAdjust = 0;
       state.ratioAdjust = 0;
+      state.customTemp = null;
+      state.customRatio = null;
       state.customGrind = null;
       state.customTotalTimeSec = null;
       state.paramSourceTag = null;
@@ -6623,13 +6846,14 @@
     function stepCustomTemp(delta) {
       if (blockParamChangeIfBrewLocked()) return;
       closeInlineTempEdit();
-      const anchor = getMethodAnchor(state.method, state.roast, state.fourSixBackPours);
+      const anchor = getMethodAnchor(state.method, state.roast, state.fourSixBackPours, state.dose);
       const base = anchor.baseTemp;
-      let current = base + state.tempAdjust;
-      let target = current + delta;
+      const current = state.customTemp !== null ? state.customTemp : (base + (Number(state.tempAdjust) || 0));
+      let target = Math.round(current + delta);
       if (target < MIN_TEMP) target = MIN_TEMP;
       if (target > MAX_TEMP) target = MAX_TEMP;
-      state.tempAdjust = target - base;
+      state.customTemp = (target === base) ? null : target;
+      state.tempAdjust = (state.customTemp === null) ? 0 : (target - base);
       state.paramSourceTag = null;
       playRatchetClick(false);
       calculateAndRender();
@@ -6639,6 +6863,7 @@
     function resetCustomTemp() {
       if (blockParamChangeIfBrewLocked()) return;
       closeInlineTempEdit();
+      state.customTemp = null;
       state.tempAdjust = 0;
       state.paramSourceTag = null;
       calculateAndRender();
@@ -6686,8 +6911,9 @@
           corrected = true;
           msg = `水溫最高為 ${MAX_TEMP}°C，已自動校正`;
         }
-        const anchor = getMethodAnchor(state.method, state.roast, state.fourSixBackPours);
-        state.tempAdjust = val - anchor.baseTemp;
+        const anchor = getMethodAnchor(state.method, state.roast, state.fourSixBackPours, state.dose);
+        state.customTemp = (val === anchor.baseTemp) ? null : val;
+        state.tempAdjust = (state.customTemp === null) ? 0 : (val - anchor.baseTemp);
         state.paramSourceTag = null;
         closeInlineTempEdit();
         calculateAndRender();
@@ -6737,6 +6963,16 @@
       if (typeof invalidateActiveBeanSuggestion === 'function') invalidateActiveBeanSuggestion('grind');
     }
 
+    function resetCustomTime() {
+      if (blockParamChangeIfBrewLocked()) return;
+      state.customTotalTimeSec = null;
+      state.isCustomSteps = false;
+      state.isEditingSteps = false;
+      state.customStepsData = null;
+      state.paramSourceTag = null;
+      calculateAndRender();
+    }
+
     function closeInlineRatioEdit() {
       const paramRatio = document.getElementById('param-ratio');
       const wrap = document.getElementById('inline-ratio-wrap');
@@ -6751,13 +6987,16 @@
       state.isEditingSteps = false;
       state.customStepsData = null;
       activeCupPresetCount = null;
-      const anchor = getMethodAnchor(state.method, state.roast, state.fourSixBackPours);
+      const anchor = getMethodAnchor(state.method, state.roast, state.fourSixBackPours, state.dose);
       const baseRatio = anchor.baseRatio;
-      let current = Math.round((baseRatio + state.ratioAdjust) * 10) / 10;
+      const current = state.customRatio !== null
+        ? Math.round(Number(state.customRatio) * 10) / 10
+        : Math.round((baseRatio + (Number(state.ratioAdjust) || 0)) * 10) / 10;
       let target = Math.round((current + delta) * 10) / 10;
       if (target < MIN_RATIO) target = MIN_RATIO;
       if (target > MAX_RATIO) target = MAX_RATIO;
-      state.ratioAdjust = Math.round((target - baseRatio) * 10) / 10;
+      state.customRatio = (target === baseRatio) ? null : target;
+      state.ratioAdjust = (state.customRatio === null) ? 0 : Math.round((target - baseRatio) * 10) / 10;
       state.paramSourceTag = null;
       playRatchetClick(false);
       calculateAndRender();
@@ -6771,6 +7010,7 @@
       state.isEditingSteps = false;
       state.customStepsData = null;
       activeCupPresetCount = null;
+      state.customRatio = null;
       state.ratioAdjust = 0;
       state.paramSourceTag = null;
       calculateAndRender();
@@ -6826,8 +7066,9 @@
         state.isEditingSteps = false;
         state.customStepsData = null;
         activeCupPresetCount = null;
-        const anchor = getMethodAnchor(state.method, state.roast, state.fourSixBackPours);
-        state.ratioAdjust = Math.round((val - anchor.baseRatio) * 10) / 10;
+        const anchor = getMethodAnchor(state.method, state.roast, state.fourSixBackPours, state.dose);
+        state.customRatio = (val === anchor.baseRatio) ? null : val;
+        state.ratioAdjust = (state.customRatio === null) ? 0 : Math.round((val - anchor.baseRatio) * 10) / 10;
         state.paramSourceTag = null;
         closeInlineRatioEdit();
         calculateAndRender();
@@ -7694,6 +7935,9 @@
       } else if (method === 'single_pour') {
         const bloomWater = Math.min(Math.round(dose * 2.0), Math.round(totalWater * 0.30));
         const mainPour = Math.max(0, totalWater - bloomWater);
+        const tailDelta = getDoseTailTimeDelta('single_pour', dose);
+        const drainDur = Math.max(MIN_STEP_DURATION, 35 + tailDelta);
+        const tailHint = tailDelta !== 0 ? `（粉量 ${dose}g 尾段 ${tailDelta > 0 ? '+' : ''}${tailDelta}s）` : '';
         rawSteps = [
           {
             name: '悶蒸',
@@ -7722,14 +7966,14 @@
           {
             name: '滴濾收尾',
             amount: 0,
-            durationSec: 35,
+            durationSec: drainDur,
             flowType: 'drain',
-            note: '停止注水，等待水層自然濾乾後移開濾杯',
+            note: `停止注水，等待水層自然濾乾後移開濾杯${tailHint}`,
             animType: 'drain_rest',
             actionTitle: '靜待自然滴濾',
-            actionTip: '靜置等待水層平穩濾乾，移開濾杯。',
+            actionTip: `靜置等待水層平穩濾乾，移開濾杯${tailHint}。`,
             defaultAmount: 0,
-            defaultDuration: 35
+            defaultDuration: drainDur
           }
         ];
       } else if (method === 'three_stage') {
@@ -7737,6 +7981,9 @@
         const rest = Math.max(0, totalWater - bloomWater);
         const pour1 = Math.round(rest * 0.55);
         const pour2 = Math.max(0, rest - pour1);
+        const tailDelta = getDoseTailTimeDelta('three_stage', dose);
+        const lastDur = Math.max(MIN_STEP_DURATION, 55 + tailDelta);
+        const tailHint = tailDelta !== 0 ? `（粉量 ${dose}g 尾段 ${tailDelta > 0 ? '+' : ''}${tailDelta}s）` : '';
         rawSteps = [
           {
             name: '悶蒸',
@@ -7765,14 +8012,14 @@
           {
             name: '第二段注水與收尾',
             amount: pour2,
-            durationSec: 55,
+            durationSec: lastDur,
             flowType: 'gentle',
-            note: '中心柔和補足目標水量，滴濾完成後移開濾杯',
+            note: `中心柔和補足目標水量，滴濾完成後移開濾杯${tailHint}`,
             animType: 'steady_center',
             actionTitle: '中心柔和補水與滴濾',
-            actionTip: `回到中心柔和補滿 ${pour2}g，落乾後移開濾杯。`,
+            actionTip: `回到中心柔和補滿 ${pour2}g，落乾後移開濾杯${tailHint}。`,
             defaultAmount: pour2,
-            defaultDuration: 55
+            defaultDuration: lastDur
           }
         ];
       } else if (method === 'immersion') {
@@ -7862,7 +8109,7 @@
     }
 
     function getStandardBalanceTotalSeconds(method = state.method) {
-      const anchor = getMethodAnchor(method, state.roast, state.fourSixBackPours);
+      const anchor = getMethodAnchor(method, state.roast, state.fourSixBackPours, state.dose);
       return anchor.baseTime || 150;
     }
 
@@ -7879,29 +8126,43 @@
       const roastConf = ROAST_CONFIGS[state.roast] || ROAST_CONFIGS.medium;
       const methodConf = METHOD_CONFIGS[state.method] || METHOD_CONFIGS.four_six;
       const flavorConf = FLAVOR_CONFIGS[state.flavor] || FLAVOR_CONFIGS.balance;
-      const anchor = getMethodAnchor(state.method, state.roast, state.fourSixBackPours);
+      const anchor = getMethodAnchor(state.method, state.roast, state.fourSixBackPours, state.dose);
 
-      // 1. 水溫計算（依手法原版錨點 + 使用者手動微調；冰沖不自動加溫）
-      let finalTemp = anchor.baseTemp + state.tempAdjust;
-      if (finalTemp > MAX_TEMP) {
-        finalTemp = MAX_TEMP;
-        state.tempAdjust = MAX_TEMP - anchor.baseTemp;
-      }
-      if (finalTemp < MIN_TEMP) {
-        finalTemp = MIN_TEMP;
-        state.tempAdjust = MIN_TEMP - anchor.baseTemp;
+      // 1. 水溫計算（自訂絕對值優先，改烘焙／粉量不漂移；未自訂時跟隨建議起始點）
+      let finalTemp;
+      if (state.customTemp !== null && Number.isFinite(Number(state.customTemp))) {
+        finalTemp = Math.max(MIN_TEMP, Math.min(MAX_TEMP, Math.round(Number(state.customTemp))));
+        state.customTemp = finalTemp;
+        state.tempAdjust = finalTemp - anchor.baseTemp;
+      } else {
+        finalTemp = anchor.baseTemp + (Number(state.tempAdjust) || 0);
+        if (finalTemp > MAX_TEMP) {
+          finalTemp = MAX_TEMP;
+          state.tempAdjust = MAX_TEMP - anchor.baseTemp;
+        }
+        if (finalTemp < MIN_TEMP) {
+          finalTemp = MIN_TEMP;
+          state.tempAdjust = MIN_TEMP - anchor.baseTemp;
+        }
       }
 
-      // 2. 粉水比計算（依手法原版錨點 + 使用者手動微調；移除烘焙/手法無依據乘數）
+      // 2. 粉水比計算（自訂絕對值優先；不隨烘焙／粉量自動聯動）
       const isIced = (state.brewMode === 'iced');
-      let rawFinalRatio = Math.round((anchor.baseRatio + state.ratioAdjust) * 10) / 10;
-      if (rawFinalRatio > MAX_RATIO) {
-        rawFinalRatio = MAX_RATIO;
-        state.ratioAdjust = Math.round((MAX_RATIO - anchor.baseRatio) * 10) / 10;
-      }
-      if (rawFinalRatio < MIN_RATIO) {
-        rawFinalRatio = MIN_RATIO;
-        state.ratioAdjust = Math.round((MIN_RATIO - anchor.baseRatio) * 10) / 10;
+      let rawFinalRatio;
+      if (state.customRatio !== null && Number.isFinite(Number(state.customRatio))) {
+        rawFinalRatio = Math.max(MIN_RATIO, Math.min(MAX_RATIO, Math.round(Number(state.customRatio) * 10) / 10));
+        state.customRatio = rawFinalRatio;
+        state.ratioAdjust = Math.round((rawFinalRatio - anchor.baseRatio) * 10) / 10;
+      } else {
+        rawFinalRatio = Math.round((anchor.baseRatio + (Number(state.ratioAdjust) || 0)) * 10) / 10;
+        if (rawFinalRatio > MAX_RATIO) {
+          rawFinalRatio = MAX_RATIO;
+          state.ratioAdjust = Math.round((MAX_RATIO - anchor.baseRatio) * 10) / 10;
+        }
+        if (rawFinalRatio < MIN_RATIO) {
+          rawFinalRatio = MIN_RATIO;
+          state.ratioAdjust = Math.round((MIN_RATIO - anchor.baseRatio) * 10) / 10;
+        }
       }
 
       // 3. 總水量與冰手沖拆分計算（冰 40% / 熱水 60%，總比維持原比）
@@ -7916,7 +8177,7 @@
       }
       let effectivePourWater = hotWaterTotal;
 
-      // 4. 研磨度計算（手法原版起始研磨 + 使用者自訂；不自動依烘焙/濾杯/冰沖套係數偏移）
+      // 4. 研磨度計算（自訂絕對值優先；未自訂時跟隨粉量倍率起始階，封頂 ±1）
       const finalGrind = state.customGrind !== null ? state.customGrind : anchor.baseGrind;
       state.effectiveGrind = finalGrind;
       const bandStr = GRIND_REFERENCE_BANDS[finalGrind] || '';
@@ -7965,14 +8226,18 @@
       } else {
         if (paramWaterElem) setOdometerValue(paramWaterElem, `${effectivePourWater}g`);
         if (paramWaterNoteElem) {
-          const extrapHint = (state.dose !== anchor.origDose) ? ' · 比例外推，實際落水依粉床調整' : '';
+          const origWater = Math.round(anchor.origDose * finalRatioVal);
+          const extrapHint = (state.dose !== anchor.origDose)
+            ? ` · 比例 1:${finalRatioVal} 不變，總水量 ${origWater}→${effectivePourWater}g`
+            : ` · 比例 1:${finalRatioVal} 基準水量`;
           paramWaterNoteElem.textContent = state.isCustomSteps ? '自訂加總' : `${state.dose}g 粉${extrapHint}`;
         }
       }
 
       // 更新範圍條 UI 與四六法後段注數 UI
       if (typeof renderHonestRangeBars === 'function') {
-        renderHonestRangeBars(finalTemp, finalRatioVal, finalGrind, totalBrewSeconds, anchor, roastConf, isIced);
+        const displayIceW = isIced ? (state.isCustomSteps ? (state.currentIceWeight || 0) : iceWeight) : 0;
+        renderHonestRangeBars(finalTemp, finalRatioVal, finalGrind, totalBrewSeconds, anchor, roastConf, isIced, effectivePourWater, displayIceW);
       }
 
       // 更新風味提示文案（經驗提示語氣）
@@ -7980,9 +8245,11 @@
       if (flavorTipElem) {
         let tip = flavorConf.note;
         if (state.method === 'hoffmann' && (state.roast === 'medium_dark' || state.roast === 'dark')) {
-          tip += ' Hoffmann 深焙經驗提示：沸騰後靜置約 15–25 秒再注水。';
+          tip += ' Hoffmann 深焙指示：沸騰後靜置 15–25 秒再注水（起始點維持 96°C 不換算）。';
+        } else if (state.method === 'matsuya' && (state.roast === 'medium_dark' || state.roast === 'dark')) {
+          tip += ' 松屋流原版高溫深悶蒸，深焙慎選此法或自行降溫。';
         } else if (!anchor.isOriginalLocked) {
-          tip += ` ${roastConf.tempHint}；${roastConf.grindHint}。`;
+          tip += ` 水溫建議起始 ${anchor.baseTemp}°C（範圍 ${anchor.tempRange[0]}–${anchor.tempRange[1]}°C）；${roastConf.grindHint}。`;
         }
         if (isIced) {
           tip += ' 冰手沖採冰 40%／熱水 60%，水溫不自動加溫，研磨可依口味略調細。';
@@ -8810,14 +9077,18 @@
       const method = state.method || 'four_six';
       const flavor = state.flavor || 'balance';
       const dripper = state.dripper || 'conical';
-      const anchor = (ctx && ctx.anchor) || getMethodAnchor(method, roast, state.fourSixBackPours);
+      const anchor = (ctx && ctx.anchor) || getMethodAnchor(method, roast, state.fourSixBackPours, state.dose);
 
       const curTemp = (ctx && typeof ctx.temp === 'number')
         ? ctx.temp
-        : Math.max(MIN_TEMP, Math.min(MAX_TEMP, anchor.baseTemp + (state.tempAdjust || 0)));
+        : (state.customTemp !== null
+          ? Math.max(MIN_TEMP, Math.min(MAX_TEMP, Math.round(state.customTemp)))
+          : Math.max(MIN_TEMP, Math.min(MAX_TEMP, anchor.baseTemp + (state.tempAdjust || 0))));
       const curRatio = (ctx && typeof ctx.ratio === 'number')
         ? ctx.ratio
-        : Math.max(MIN_RATIO, Math.min(MAX_RATIO, Math.round((anchor.baseRatio + (state.ratioAdjust || 0)) * 10) / 10));
+        : (state.customRatio !== null
+          ? Math.max(MIN_RATIO, Math.min(MAX_RATIO, Math.round(state.customRatio * 10) / 10))
+          : Math.max(MIN_RATIO, Math.min(MAX_RATIO, Math.round((anchor.baseRatio + (state.ratioAdjust || 0)) * 10) / 10)));
       const curGrind = (ctx && ctx.grind) || state.customGrind || state.effectiveGrind || anchor.baseGrind;
       const curGrindIdx = Math.max(0, GRIND_LADDER.indexOf(curGrind));
       const baseGrindIdx = Math.max(0, GRIND_LADDER.indexOf(anchor.baseGrind));
@@ -12192,12 +12463,16 @@
       const fourSixBackPours = p.fourSixBackPours !== undefined
         ? Math.max(1, Math.min(3, Number(p.fourSixBackPours) || 3))
         : (methodKey === 'four_six' && roastKey === 'dark' ? 2 : 3);
-      const anchor = getMethodAnchor(methodKey, roastKey, fourSixBackPours);
+      const dose = (hasParams && p.dose !== undefined && Number.isFinite(Number(p.dose)))
+        ? Number(p.dose)
+        : (Number(state.dose) || 15);
+      // 以當下（該手法／烘焙／粉量）建議起始點為基準，避免與烘焙／粉量連動雙重扣減
+      const anchor = getMethodAnchor(methodKey, roastKey, fourSixBackPours, dose);
 
       let rawGrind = anchor.baseGrind;
       if (hasParams) {
         if (p.customGrind && GRIND_LADDER.includes(p.customGrind)) rawGrind = p.customGrind;
-        else if (p.grind && GRIND_LADDER.includes(p.grind)) rawGrind = p.grind;
+        else if (p.customGrind === undefined && p.grind && GRIND_LADDER.includes(p.grind)) rawGrind = p.grind;
       } else if (state.customGrind && GRIND_LADDER.includes(state.customGrind)) {
         rawGrind = state.customGrind;
       }
@@ -12208,12 +12483,16 @@
 
       let rawRatio = anchor.baseRatio;
       if (hasParams) {
-        if (p.ratioAdjust !== undefined && Number.isFinite(Number(p.ratioAdjust))) {
+        if (p.customRatio !== undefined && p.customRatio !== null && Number.isFinite(Number(p.customRatio))) {
+          rawRatio = Number(p.customRatio);
+        } else if (p.ratioAdjust !== undefined && Number.isFinite(Number(p.ratioAdjust))) {
           rawRatio = anchor.baseRatio + Number(p.ratioAdjust);
         } else if (typeof p.ratio === 'string' && p.ratio.includes('1:')) {
           const parsed = parseFloat(p.ratio.replace(/^1:/, ''));
           if (Number.isFinite(parsed)) rawRatio = parsed;
         }
+      } else if (state.customRatio !== null && Number.isFinite(Number(state.customRatio))) {
+        rawRatio = Number(state.customRatio);
       } else {
         rawRatio = anchor.baseRatio + (Number(state.ratioAdjust) || 0);
       }
@@ -12397,8 +12676,20 @@
           syncDoseRulerUI(state.dose);
         }
 
-        state.tempAdjust = rate.params.tempAdjust !== undefined ? Number(rate.params.tempAdjust) || 0 : 0;
-        state.ratioAdjust = rate.params.ratioAdjust !== undefined ? Number(rate.params.ratioAdjust) || 0 : 0;
+        if (rate.params.customTemp !== undefined && rate.params.customTemp !== null && Number.isFinite(Number(rate.params.customTemp))) {
+          state.customTemp = Math.max(MIN_TEMP, Math.min(MAX_TEMP, Math.round(Number(rate.params.customTemp))));
+          state.tempAdjust = 0;
+        } else {
+          state.customTemp = null;
+          state.tempAdjust = rate.params.tempAdjust !== undefined ? Number(rate.params.tempAdjust) || 0 : 0;
+        }
+        if (rate.params.customRatio !== undefined && rate.params.customRatio !== null && Number.isFinite(Number(rate.params.customRatio))) {
+          state.customRatio = Math.max(MIN_RATIO, Math.min(MAX_RATIO, Math.round(Number(rate.params.customRatio) * 10) / 10));
+          state.ratioAdjust = 0;
+        } else {
+          state.customRatio = null;
+          state.ratioAdjust = rate.params.ratioAdjust !== undefined ? Number(rate.params.ratioAdjust) || 0 : 0;
+        }
         state.customGrind = rate.params.customGrind !== undefined ? rate.params.customGrind : null;
         state.customTotalTimeSec = rate.params.customTotalTimeSec !== undefined ? rate.params.customTotalTimeSec : null;
         // 修正 fourSixBackPours 殘留：舊紀錄缺欄位時一律重設為預設 3 注
@@ -12418,6 +12709,8 @@
           state.customStepsData = null;
         }
       } else {
+        state.customTemp = null;
+        state.customRatio = null;
         state.tempAdjust = 0;
         state.ratioAdjust = 0;
         state.customGrind = null;
@@ -12470,7 +12763,7 @@
         if (typeof syncMethodCarouselUI === 'function') syncMethodCarouselUI(latest.methodKey, true);
       }
 
-      const anchor = getMethodAnchor(state.method, state.roast, state.fourSixBackPours);
+      const anchor = getMethodAnchor(state.method, state.roast, state.fourSixBackPours, state.dose);
       const act = sug.action;
       if (act === 'grind_finer') {
         const nextIdx = Math.max(0, base.baseGrindIdx - 1);
@@ -12480,6 +12773,7 @@
         state.customGrind = GRIND_LADDER[nextIdx];
       } else if (act === 'ratio_narrow') {
         const nextRatio = Math.max(MIN_RATIO, Math.round((base.baseRatio - 0.5) * 10) / 10);
+        state.customRatio = (nextRatio === anchor.baseRatio) ? null : nextRatio;
         state.ratioAdjust = Math.round((nextRatio - anchor.baseRatio) * 10) / 10;
         state.isCustomSteps = false;
         state.customStepsData = null;
@@ -12487,6 +12781,7 @@
         activeCupPresetCount = null;
       } else if (act === 'ratio_wider') {
         const nextRatio = Math.min(MAX_RATIO, Math.round((base.baseRatio + 0.5) * 10) / 10);
+        state.customRatio = (nextRatio === anchor.baseRatio) ? null : nextRatio;
         state.ratioAdjust = Math.round((nextRatio - anchor.baseRatio) * 10) / 10;
         state.isCustomSteps = false;
         state.customStepsData = null;
@@ -14135,6 +14430,8 @@
           || state.customGrind
           || '標準研磨';
         const isCustomParams = state.isCustomSteps
+          || state.customTemp !== null
+          || state.customRatio !== null
           || state.tempAdjust !== 0
           || state.ratioAdjust !== 0
           || state.customGrind !== null
@@ -14166,6 +14463,8 @@
             grind: curGrind,
             tempAdjust: state.tempAdjust,
             ratioAdjust: state.ratioAdjust,
+            customTemp: state.customTemp,
+            customRatio: state.customRatio,
             customGrind: state.customGrind,
             customTotalTimeSec: state.customTotalTimeSec,
             fourSixBackPours: state.fourSixBackPours,
@@ -14736,7 +15035,10 @@
       state.dose = m.dose;
       state.tempAdjust = 0;
       state.ratioAdjust = 0;
+      state.customTemp = null;
+      state.customRatio = null;
       state.customGrind = null;
+      state.customTotalTimeSec = null;
       state.isCustomSteps = false;
       state.isEditingSteps = false;
       state.customStepsData = null;
@@ -15091,8 +15393,10 @@
     let isApplyingCupPreset = false;
 
     function getCurrentEffectiveRatio() {
-      const anchor = getMethodAnchor(state.method, state.roast, state.fourSixBackPours);
-      const ratioVal = Math.round((anchor.baseRatio + state.ratioAdjust) * 10) / 10;
+      const anchor = getMethodAnchor(state.method, state.roast, state.fourSixBackPours, state.dose);
+      const ratioVal = state.customRatio !== null
+        ? Math.round(Number(state.customRatio) * 10) / 10
+        : Math.round((anchor.baseRatio + (Number(state.ratioAdjust) || 0)) * 10) / 10;
       return Math.min(MAX_RATIO, Math.max(MIN_RATIO, ratioVal));
     }
 
@@ -15370,6 +15674,8 @@
         flavor: state.flavor,
         tempAdjust: state.tempAdjust,
         ratioAdjust: state.ratioAdjust,
+        customTemp: state.customTemp,
+        customRatio: state.customRatio,
         customGrind: state.customGrind
       };
       try {
@@ -15415,8 +15721,20 @@
       state.dripper = last.dripper || 'conical';
       state.brewMode = last.brewMode || 'hot';
       state.flavor = last.flavor || 'balance';
-      state.tempAdjust = Number(last.tempAdjust) || 0;
-      state.ratioAdjust = Number(last.ratioAdjust) || 0;
+      if (last.customTemp !== undefined && last.customTemp !== null && Number.isFinite(Number(last.customTemp))) {
+        state.customTemp = Math.max(MIN_TEMP, Math.min(MAX_TEMP, Math.round(Number(last.customTemp))));
+        state.tempAdjust = 0;
+      } else {
+        state.customTemp = null;
+        state.tempAdjust = Number(last.tempAdjust) || 0;
+      }
+      if (last.customRatio !== undefined && last.customRatio !== null && Number.isFinite(Number(last.customRatio))) {
+        state.customRatio = Math.max(MIN_RATIO, Math.min(MAX_RATIO, Math.round(Number(last.customRatio) * 10) / 10));
+        state.ratioAdjust = 0;
+      } else {
+        state.customRatio = null;
+        state.ratioAdjust = Number(last.ratioAdjust) || 0;
+      }
       state.customGrind = last.customGrind || null;
       state.isCustomSteps = false;
       state.isEditingSteps = false;
@@ -16446,6 +16764,12 @@
         fourSixBackPours: Math.max(1, Math.min(3, Math.round(Number(state.fourSixBackPours) || 3))),
         tempAdjust: Number(state.tempAdjust) || 0,
         ratioAdjust: Number(state.ratioAdjust) || 0,
+        customTemp: (state.customTemp !== null && Number.isFinite(Number(state.customTemp)))
+          ? Math.max(MIN_TEMP, Math.min(MAX_TEMP, Math.round(Number(state.customTemp))))
+          : null,
+        customRatio: (state.customRatio !== null && Number.isFinite(Number(state.customRatio)))
+          ? Math.max(MIN_RATIO, Math.min(MAX_RATIO, Math.round(Number(state.customRatio) * 10) / 10))
+          : null,
         customGrind: state.customGrind && GRIND_LADDER.includes(state.customGrind) ? state.customGrind : null,
         customTotalTimeSec: (typeof state.customTotalTimeSec === 'number' && Number.isFinite(state.customTotalTimeSec))
           ? state.customTotalTimeSec
@@ -16540,6 +16864,8 @@
       state.fourSixBackPours = 3;
       state.tempAdjust = 0;
       state.ratioAdjust = 0;
+      state.customTemp = null;
+      state.customRatio = null;
       state.customGrind = null;
       state.customTotalTimeSec = null;
       state.paramSourceTag = null;
@@ -16667,14 +16993,26 @@
         state.fourSixBackPours = backPoursNum;
       }
 
-      const tempAdj = Number(parsed.tempAdjust);
-      if (Number.isFinite(tempAdj)) {
-        state.tempAdjust = Math.max(-30, Math.min(30, Math.round(tempAdj)));
+      if (parsed.customTemp !== undefined && parsed.customTemp !== null && Number.isFinite(Number(parsed.customTemp))) {
+        state.customTemp = Math.max(MIN_TEMP, Math.min(MAX_TEMP, Math.round(Number(parsed.customTemp))));
+        state.tempAdjust = 0;
+      } else {
+        state.customTemp = null;
+        const tempAdj = Number(parsed.tempAdjust);
+        if (Number.isFinite(tempAdj)) {
+          state.tempAdjust = Math.max(-30, Math.min(30, Math.round(tempAdj)));
+        }
       }
 
-      const ratioAdj = Number(parsed.ratioAdjust);
-      if (Number.isFinite(ratioAdj)) {
-        state.ratioAdjust = Math.max(-10, Math.min(10, Math.round(ratioAdj * 10) / 10));
+      if (parsed.customRatio !== undefined && parsed.customRatio !== null && Number.isFinite(Number(parsed.customRatio))) {
+        state.customRatio = Math.max(MIN_RATIO, Math.min(MAX_RATIO, Math.round(Number(parsed.customRatio) * 10) / 10));
+        state.ratioAdjust = 0;
+      } else {
+        state.customRatio = null;
+        const ratioAdj = Number(parsed.ratioAdjust);
+        if (Number.isFinite(ratioAdj)) {
+          state.ratioAdjust = Math.max(-10, Math.min(10, Math.round(ratioAdj * 10) / 10));
+        }
       }
 
       state.customGrind = (typeof parsed.customGrind === 'string' && GRIND_LADDER.includes(parsed.customGrind))
@@ -16861,16 +17199,171 @@
     });
 
     // ========================================================
-    // 誠實引擎範圍條 (Range Bars: 水溫 / 粉水比 / 研磨 / 總時間)
+    // 誠實引擎範圍條 (Range Bars: 水溫 / 粉水比 / 研磨 / 總時間) + 「為什麼變」chip
     // ========================================================
-    function renderHonestRangeBars(finalTemp, finalRatioVal, finalGrind, totalSec, anchor, roastConf, isIced) {
+    function buildFinetuneWhyChips(anchor, roastConf, finalRatioVal, effectivePourWater, iceWeight, isIced) {
+      const chips = [];
+      const roastName = (roastConf && roastConf.name) || '中焙';
+      const waterVal = Number.isFinite(Number(effectivePourWater))
+        ? Math.round(Number(effectivePourWater))
+        : Math.round(anchor.dose * finalRatioVal);
+      const iceVal = Number.isFinite(Number(iceWeight)) ? Math.round(Number(iceWeight)) : 0;
+
+      // 上杯回饋優先顯示
+      if (state.paramSourceTag) {
+        chips.push({ tone: 'is-feedback', text: `${state.paramSourceTag} · 以當下建議起始點為基準` });
+      }
+
+      // 粉量極端警示（>2 倍原版或 >30g；<=8g）
+      if (Array.isArray(anchor.doseWarnings)) {
+        anchor.doseWarnings.forEach(w => chips.push({ tone: 'is-warn', text: w }));
+      }
+
+      // 烘焙 → 水溫
+      if (state.method === 'three_stage' || state.method === 'single_pour') {
+        chips.push({
+          tone: 'is-linked',
+          text: `${roastName} → 水溫起始 ${anchor.baseTemp}°C（範圍 ${anchor.tempRange[0]}–${anchor.tempRange[1]}°C）`
+        });
+      } else if (state.method === 'immersion') {
+        chips.push({
+          tone: 'is-linked',
+          text: `${roastName} → 浸泡水溫 ${anchor.baseTemp}°C（範圍 ${anchor.tempRange[0]}–${anchor.tempRange[1]}°C，溫差較窄）`
+        });
+      } else if (state.method === 'four_six') {
+        const bpNote = (state.roast === 'dark' && Number(state.fourSixBackPours) === 2)
+          ? ' · 深焙預設後段 2 注（3:00）'
+          : '';
+        chips.push({
+          tone: 'is-linked',
+          text: `四六法原版三檔：${roastName} ${anchor.baseTemp}°C${bpNote}`
+        });
+      } else if (state.method === 'hoffmann') {
+        if (state.roast === 'dark') {
+          chips.push({
+            tone: 'is-linked',
+            text: '深焙 → 沸騰後等 15–25s 再注（原版指示，起始點維持 96°C 不換算）'
+          });
+        } else if (state.roast === 'medium_dark') {
+          chips.push({
+            tone: 'is-linked',
+            text: '中深焙 → 沸騰後稍等降溫再注（原版指示，起始點維持 96°C 不換算）'
+          });
+        } else {
+          chips.push({
+            tone: '',
+            text: `Hoffmann 原版近沸水 96°C（範圍 ${anchor.tempRange[0]}–${anchor.tempRange[1]}°C）`
+          });
+        }
+      } else if (state.method === 'matsuya') {
+        const isDarkLike = state.roast === 'dark' || state.roast === 'medium_dark';
+        chips.push({
+          tone: isDarkLike ? 'is-warn' : '',
+          text: isDarkLike
+            ? '松屋流原版 96°C 高溫深悶蒸不隨烘焙改（深焙慎選此法）'
+            : '松屋流原版 96°C 深悶蒸，水溫不隨烘焙改'
+        });
+      }
+
+      // 烘焙 → 研磨（只提示取粗／細端，不移階）
+      if (state.roast === 'light' || state.roast === 'medium_light') {
+        chips.push({ tone: '', text: `${roastName} → 研磨不移階，可取範圍細端` });
+      } else if (state.roast === 'medium_dark' || state.roast === 'dark') {
+        chips.push({ tone: '', text: `${roastName} → 研磨不移階，可取範圍粗端` });
+      }
+
+      // 粉量 → 研磨
+      if (anchor.grindShift !== 0) {
+        chips.push({
+          tone: 'is-linked',
+          text: `粉量 ${anchor.dose}g（原版 ${anchor.origDose}g 的 ${anchor.doseRatio.toFixed(1)} 倍）→ 研磨 ${anchor.origGrind}→${anchor.baseGrind}`
+        });
+      } else if (anchor.grindCappedAtCoarsest) {
+        chips.push({
+          tone: 'is-linked',
+          text: `粉量 ${anchor.dose}g 粉床較厚，已是最粗階 → 靠等落乾／延長時間`
+        });
+      } else if (anchor.doseRatio > 1.25) {
+        chips.push({
+          tone: '',
+          text: `粉量偏大 → 研磨維持 ${anchor.baseGrind}，可取範圍粗端`
+        });
+      }
+
+      // 粉量 → 時間
+      if ((state.method === 'three_stage' || state.method === 'single_pour') && anchor.tailDeltaSec !== 0) {
+        chips.push({
+          tone: 'is-linked',
+          text: `粉量 ${anchor.dose}g → 計時尾段 ${anchor.tailDeltaSec > 0 ? '+' : ''}${anchor.tailDeltaSec}s（悶蒸不動）`
+        });
+      } else if (state.method === 'hoffmann') {
+        chips.push({
+          tone: '',
+          text: `Hoffmann 注水時刻不動 · ${anchor.timeWindowLabel}（以落乾為準）`
+        });
+      } else if (state.method === 'four_six' && anchor.dose >= 30) {
+        chips.push({ tone: 'is-linked', text: '四六法大粉量：未落乾就等，不要照表硬注' });
+      } else if (state.method === 'matsuya' && anchor.dose >= 30) {
+        chips.push({ tone: '', text: '松屋流深悶蒸 3:00 固定，大粉量萃取落水較慢' });
+      } else if (state.method === 'immersion' && anchor.dose >= 30) {
+        chips.push({ tone: 'is-linked', text: '浸泡時長不變，開閥落水窗口約 +15s 級距' });
+      }
+
+      // 比例不隨粉量／烘焙聯動
+      chips.push({
+        tone: '',
+        text: isIced
+          ? `比例 1:${finalRatioVal} 不變（濃度定義），總液 ${waterVal + iceVal}g（熱 ${waterVal}g＋冰 ${iceVal}g）`
+          : `比例 1:${finalRatioVal} 不變（濃度定義），總水量 ${waterVal}g`
+      });
+
+      // 粉量 → 水溫範圍上／下緣提示（不動起始點）
+      if (anchor.dose <= 12) {
+        chips.push({ tone: '', text: '小粉量失溫快 → 水溫取範圍上緣、預熱濾杯' });
+      } else if (anchor.dose >= 30) {
+        chips.push({ tone: '', text: '大粉量保溫佳 → 水溫取範圍下緣即可' });
+      }
+
+      return chips;
+    }
+
+    function renderHonestRangeBars(finalTemp, finalRatioVal, finalGrind, totalSec, anchor, roastConf, isIced, effectivePourWater, iceWeight) {
       const host = document.getElementById('honest-range-bars-host');
       if (!host) return;
 
+      const chipsHost = document.getElementById('finetune-why-chips');
+      if (chipsHost) {
+        const whyChips = buildFinetuneWhyChips(anchor, roastConf, finalRatioVal, effectivePourWater, iceWeight, isIced);
+        chipsHost.innerHTML = whyChips.map(c =>
+          `<span class="finetune-why-chip${c.tone ? ` ${c.tone}` : ''}">${escapeHtml(c.text)}</span>`
+        ).join('');
+      }
+
       const grindIdx = Math.max(0, GRIND_LADDER.indexOf(finalGrind));
+      const recGrindIdx = Math.max(0, GRIND_LADDER.indexOf(anchor.baseGrind));
       const grindBand = GRIND_REFERENCE_BANDS[GRIND_LADDER[grindIdx]] || '';
       const timeMin = state.method === 'matsuya' ? 210 : 90;
       const timeMax = state.method === 'matsuya' ? 360 : 270;
+
+      const isCustomTemp = state.customTemp !== null || state.tempAdjust !== 0;
+      const isCustomRatio = state.customRatio !== null || state.ratioAdjust !== 0 || state.isCustomSteps;
+      const isCustomGrind = state.customGrind !== null;
+      const isCustomTime = state.customTotalTimeSec !== null || state.isCustomSteps;
+
+      const tempDiff = finalTemp - anchor.baseTemp;
+      const ratioDiff = Math.round((finalRatioVal - anchor.baseRatio) * 10) / 10;
+      const grindDiff = grindIdx - recGrindIdx;
+      const timeDiff = totalSec - anchor.baseTime;
+
+      const roastGrindEndHint = (state.roast === 'light' || state.roast === 'medium_light')
+        ? ' · 淺焙可取細端'
+        : ((state.roast === 'dark' || state.roast === 'medium_dark') ? ' · 深焙可取粗端' : '');
+      const icedGrindHint = isIced ? ' · 冰沖可依口味略細' : '';
+
+      const fmtSigned = (n, unit = '') => (n > 0 ? `+${n}${unit}` : `${n}${unit}`);
+      const grindDiffText = grindDiff === 0
+        ? '差 0 階'
+        : (grindDiff > 0 ? `粗 ${grindDiff} 階` : `細 ${Math.abs(grindDiff)} 階`);
 
       const items = [
         {
@@ -16882,7 +17375,11 @@
           lo: anchor.tempRange[0],
           hi: anchor.tempRange[1],
           val: finalTemp,
-          custom: state.tempAdjust !== 0,
+          custom: isCustomTemp,
+          customDiffText: `自訂 · 建議 ${anchor.baseTemp}°C（差 ${fmtSigned(tempDiff, '°C')}）`,
+          resetFn: 'resetCustomTemp()',
+          skipOutAlert: state.method === 'hoffmann' && !isCustomTemp,
+          rightNote: (state.method === 'hoffmann' && !isCustomTemp && state.roast === 'dark') ? '沸騰後等 15–25s' : '',
           src: anchor.tempSource,
           fmt: v => `${v}°C`,
           rangeFmt: (a, b) => `${a}–${b}°C`
@@ -16896,7 +17393,11 @@
           lo: anchor.ratioRange[0],
           hi: anchor.ratioRange[1],
           val: finalRatioVal,
-          custom: state.ratioAdjust !== 0 || state.isCustomSteps,
+          custom: isCustomRatio,
+          customDiffText: `自訂 · 建議 1:${anchor.baseRatio}（差 ${fmtSigned(ratioDiff)}）`,
+          resetFn: 'resetCustomRatio()',
+          skipOutAlert: false,
+          rightNote: '',
           src: anchor.ratioSource,
           fmt: v => `1:${v}`,
           rangeFmt: (a, b) => `1:${a}–1:${b}`
@@ -16910,8 +17411,12 @@
           lo: anchor.grindRangeIdx[0],
           hi: anchor.grindRangeIdx[1],
           val: grindIdx,
-          custom: state.customGrind !== null,
-          src: `${grindBand ? `${grindBand} · ` : ''}${isIced ? `${anchor.grindSource}（冰沖可依口味略細）` : anchor.grindSource}`,
+          custom: isCustomGrind,
+          customDiffText: `自訂 · 建議 ${anchor.baseGrind}（${grindDiffText}）`,
+          resetFn: 'resetCustomGrind()',
+          skipOutAlert: false,
+          rightNote: '',
+          src: `${grindBand ? `${grindBand} · ` : ''}${anchor.grindSource}${roastGrindEndHint}${icedGrindHint}`,
           fmt: idx => GRIND_LADDER[idx],
           rangeFmt: (a, b) => `${GRIND_LADDER[a]}–${GRIND_LADDER[b]}`
         },
@@ -16924,7 +17429,11 @@
           lo: anchor.timeRange[0],
           hi: anchor.timeRange[1],
           val: Math.max(timeMin, Math.min(timeMax, totalSec)),
-          custom: state.customTotalTimeSec !== null || state.isCustomSteps,
+          custom: isCustomTime,
+          customDiffText: `自訂 · 建議 ${formatTime(anchor.baseTime)}（差 ${fmtSigned(timeDiff, 's')}）`,
+          resetFn: 'resetCustomTime()',
+          skipOutAlert: state.method === 'hoffmann' && !isCustomTime,
+          rightNote: '',
           src: anchor.timeSource,
           fmt: v => formatTime(v),
           rangeFmt: (a, b) => `${formatTime(a)}–${formatTime(b)}`
@@ -16936,7 +17445,13 @@
         const zoneLeft = pct(p.lo);
         const zoneWidth = Math.max(4, pct(p.hi) - zoneLeft);
         const dotLeft = pct(p.val);
-        const isOut = p.val < p.lo || p.val > p.hi;
+        const isOut = !p.skipOutAlert && (p.val < p.lo || p.val > p.hi);
+        const rightStatusHtml = isOut
+          ? '<span class="font-semibold text-red-600 flex-shrink-0">超出常見範圍</span>'
+          : (p.rightNote ? `<span class="font-semibold text-[var(--amber-dark)] flex-shrink-0">${escapeHtml(p.rightNote)}</span>` : '<span class="font-semibold text-red-600 flex-shrink-0"></span>');
+        const customMetaHtml = p.custom
+          ? `<div class="honest-custom-meta"><span class="honest-custom-diff">${escapeHtml(p.customDiffText)}</span><button type="button" class="honest-restore-btn" onclick="${p.resetFn}">還原建議</button></div>`
+          : '';
         return `
           <div class="honest-range-item">
             <div class="honest-range-header">
@@ -16958,9 +17473,10 @@
                    aria-label="${p.name}" aria-valuemin="${p.min}" aria-valuemax="${p.max}" aria-valuenow="${p.val}"></div>
             </div>
             <div class="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5 text-[11px] leading-snug">
-              <span class="text-[var(--muted)] min-w-0 break-words">${p.src} · 建議 ${p.rangeFmt(p.lo, p.hi)}</span>
-              <span class="font-semibold text-red-600 flex-shrink-0">${isOut ? '超出常見範圍' : ''}</span>
+              <span class="text-[var(--muted)] min-w-0 break-words">${escapeHtml(p.src)} · 建議 ${p.rangeFmt(p.lo, p.hi)}</span>
+              ${rightStatusHtml}
             </div>
+            ${customMetaHtml}
           </div>
         `;
       }).join('');
@@ -17044,7 +17560,7 @@
         }
       }
 
-      // 套用原版配置按鈕文字
+      // 套用原版／建議配置按鈕文字
       const origBtn = document.getElementById('apply-original-config-btn');
       if (origBtn) {
         const mName = getMethodShortName(state.method);
@@ -17055,37 +17571,43 @@
         } else if (state.method === 'hoffmann') {
           origBtn.textContent = `套用原版配置（Hoffmann 1:16.7 · 悶蒸 2x · ${anchor.baseGrind}）`;
         } else if (state.method === 'matsuya') {
-          origBtn.textContent = `套用原版配置（松屋流 1:5 萃取→1:10 · ${anchor.baseTemp}°C · 粗研磨）`;
+          origBtn.textContent = `套用原版配置（松屋流 1:5 萃取→1:10 · ${anchor.baseTemp}°C · ${anchor.baseGrind}）`;
         } else {
-          origBtn.textContent = `套用常見起始配置（${mName} 1:${anchor.baseRatio} · ${anchor.baseTemp}°C · ${formatTime(anchor.baseTime)}）`;
+          origBtn.textContent = `套用綜合起始建議（${mName} 1:${anchor.baseRatio} · ${anchor.baseTemp}°C · ${anchor.baseGrind} · ${formatTime(anchor.baseTime)}）`;
         }
       }
     }
 
     function setHonestRangeParam(id, val) {
       if (blockParamChangeIfBrewLocked()) return;
-      const anchor = getMethodAnchor(state.method, state.roast, state.fourSixBackPours);
+      const anchor = getMethodAnchor(state.method, state.roast, state.fourSixBackPours, state.dose);
       state.paramSourceTag = null;
       if (id === 'temp') {
         const next = Math.max(MIN_TEMP, Math.min(MAX_TEMP, Math.round(val)));
-        if (anchor.baseTemp + state.tempAdjust === next) return;
-        state.tempAdjust = next - anchor.baseTemp;
+        const curTemp = state.customTemp !== null ? state.customTemp : (anchor.baseTemp + (Number(state.tempAdjust) || 0));
+        if (curTemp === next && (state.customTemp !== null) === (next !== anchor.baseTemp)) return;
+        state.customTemp = (next === anchor.baseTemp) ? null : next;
+        state.tempAdjust = (state.customTemp === null) ? 0 : (next - anchor.baseTemp);
       } else if (id === 'ratio') {
         const next = Math.max(MIN_RATIO, Math.min(MAX_RATIO, Math.round(val * 10) / 10));
-        if (Math.round((anchor.baseRatio + state.ratioAdjust) * 10) / 10 === next && !state.isCustomSteps) return;
+        const curRatio = state.customRatio !== null
+          ? Math.round(Number(state.customRatio) * 10) / 10
+          : Math.round((anchor.baseRatio + (Number(state.ratioAdjust) || 0)) * 10) / 10;
+        if (curRatio === next && !state.isCustomSteps && (state.customRatio !== null) === (next !== anchor.baseRatio)) return;
         state.isCustomSteps = false;
         state.isEditingSteps = false;
         state.customStepsData = null;
         activeCupPresetCount = null;
-        state.ratioAdjust = Math.round((next - anchor.baseRatio) * 10) / 10;
+        state.customRatio = (next === anchor.baseRatio) ? null : next;
+        state.ratioAdjust = (state.customRatio === null) ? 0 : Math.round((next - anchor.baseRatio) * 10) / 10;
       } else if (id === 'grind') {
         const idx = Math.max(0, Math.min(GRIND_LADDER.length - 1, Math.round(val)));
         const nextGrind = GRIND_LADDER[idx];
-        if ((state.customGrind || anchor.baseGrind) === nextGrind) return;
+        if ((state.customGrind || anchor.baseGrind) === nextGrind && (state.customGrind !== null) === (nextGrind !== anchor.baseGrind)) return;
         state.customGrind = (nextGrind === anchor.baseGrind) ? null : nextGrind;
       } else if (id === 'time') {
         const nextSec = Math.max(60, Math.min(360, Math.round(val / 5) * 5));
-        if (totalBrewSeconds === nextSec && !state.isCustomSteps) return;
+        if (totalBrewSeconds === nextSec && !state.isCustomSteps && (state.customTotalTimeSec !== null) === (nextSec !== anchor.baseTime)) return;
         state.isCustomSteps = false;
         state.isEditingSteps = false;
         state.customStepsData = null;
@@ -17099,11 +17621,13 @@
 
     function nudgeHonestRangeParam(id, dir) {
       if (document.body && document.body.classList.contains('timer-params-locked')) return;
-      const anchor = getMethodAnchor(state.method, state.roast, state.fourSixBackPours);
+      const anchor = getMethodAnchor(state.method, state.roast, state.fourSixBackPours, state.dose);
       if (id === 'temp') {
-        setHonestRangeParam('temp', anchor.baseTemp + state.tempAdjust + dir);
+        const curTemp = state.customTemp !== null ? state.customTemp : (anchor.baseTemp + (Number(state.tempAdjust) || 0));
+        setHonestRangeParam('temp', curTemp + dir);
       } else if (id === 'ratio') {
-        setHonestRangeParam('ratio', anchor.baseRatio + state.ratioAdjust + dir * 0.5);
+        const curRatio = state.customRatio !== null ? state.customRatio : (anchor.baseRatio + (Number(state.ratioAdjust) || 0));
+        setHonestRangeParam('ratio', curRatio + dir * 0.5);
       } else if (id === 'grind') {
         const curGrind = state.customGrind || anchor.baseGrind;
         const curIdx = Math.max(0, GRIND_LADDER.indexOf(curGrind));

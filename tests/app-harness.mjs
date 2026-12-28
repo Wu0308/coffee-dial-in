@@ -1027,6 +1027,8 @@ export function loadBrewCraftApp({
         state.dripper = 'conical';
         state.tempAdjust = 0;
         state.ratioAdjust = 0;
+        state.customTemp = null;
+        state.customRatio = null;
         state.customGrind = null;
         state.customTotalTimeSec = null;
         state.isCustomSteps = false;
