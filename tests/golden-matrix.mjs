@@ -149,6 +149,139 @@ function checkInvariants(key, snap) {
   return issues.map((msg) => `[${key}] ${msg}`);
 }
 
+const GRIND_ORDER = [
+  '極細研磨',
+  '細研磨',
+  '中細偏細',
+  '中細研磨',
+  '中度研磨',
+  '中粗研磨',
+  '偏粗研磨',
+  '粗研磨',
+];
+
+function checkMatrixDirectionalInvariants(cases) {
+  const issues = [];
+
+  for (const method of MATRIX_METHODS) {
+    for (const brewMode of MATRIX_BREW_MODES) {
+      // 1. 比例不變式：同一手法跨所有烘焙與粉量，ratio 必須完全恆定
+      const baseCase = cases[caseKey({ method, roast: 'medium', dose: 15, brewMode })];
+      if (!baseCase) continue;
+      const expectedRatio = baseCase.ratio;
+      for (const roast of MATRIX_ROASTS) {
+        for (const dose of MATRIX_DOSES) {
+          const k = caseKey({ method, roast, dose, brewMode });
+          const c = cases[k];
+          if (!c) continue;
+          if (c.ratio !== expectedRatio) {
+            issues.push(`[DIRECTION][${k}] ratio invariant violated: got ${c.ratio}, expected ${expectedRatio}`);
+          }
+        }
+      }
+
+      // 2. 溫度隨烘焙單調不增（淺→深），且通用手法嚴格遞減、Hoffmann/松屋原版恆定 96°C、水溫不隨粉量變
+      for (const dose of MATRIX_DOSES) {
+        let prevTemp = Infinity;
+        let prevRoast = null;
+        for (const roast of MATRIX_ROASTS) {
+          const k = caseKey({ method, roast, dose, brewMode });
+          const c = cases[k];
+          if (!c) continue;
+          if (c.waterTemp > prevTemp) {
+            issues.push(
+              `[DIRECTION][${k}] waterTemp must be monotonically non-increasing with roast (${prevRoast}=${prevTemp} -> ${roast}=${c.waterTemp})`
+            );
+          }
+          if ((method === 'hoffmann' || method === 'matsuya') && c.waterTemp !== 96) {
+            issues.push(`[DIRECTION][${k}] original-locked ${method} waterTemp must remain 96°C, got ${c.waterTemp}`);
+          }
+          const refDoseCase = cases[caseKey({ method, roast, dose: MATRIX_DOSES[0], brewMode })];
+          if (refDoseCase && c.waterTemp !== refDoseCase.waterTemp) {
+            issues.push(
+              `[DIRECTION][${k}] waterTemp must not change with dose (${MATRIX_DOSES[0]}g=${refDoseCase.waterTemp} vs ${dose}g=${c.waterTemp})`
+            );
+          }
+          prevTemp = c.waterTemp;
+          prevRoast = roast;
+        }
+        if (method === 'three_stage' || method === 'single_pour' || method === 'immersion') {
+          const lightC = cases[caseKey({ method, roast: 'light', dose, brewMode })];
+          const darkC = cases[caseKey({ method, roast: 'dark', dose, brewMode })];
+          if (lightC && darkC && !(lightC.waterTemp > darkC.waterTemp)) {
+            issues.push(
+              `[DIRECTION][${method}|${dose}g|${brewMode}] generic method light temp (${lightC.waterTemp}) must be strictly higher than dark temp (${darkC.waterTemp})`
+            );
+          }
+        }
+      }
+
+      // 3. 研磨隨粉量單調不減（10→15→20→30g），且烘焙不移階、與基準差封頂 ±1 階
+      for (const roast of MATRIX_ROASTS) {
+        let prevIdx = -1;
+        let prevDose = null;
+        for (const dose of MATRIX_DOSES) {
+          const k = caseKey({ method, roast, dose, brewMode });
+          const c = cases[k];
+          if (!c) continue;
+          const idx = GRIND_ORDER.indexOf(c.grind);
+          if (idx === -1) {
+            issues.push(`[DIRECTION][${k}] unknown grind "${c.grind}"`);
+            continue;
+          }
+          if (idx < prevIdx) {
+            issues.push(
+              `[DIRECTION][${k}] grind must be monotonically non-decreasing with dose (${prevDose}g=${GRIND_ORDER[prevIdx]} -> ${dose}g=${c.grind})`
+            );
+          }
+          const refRoastCase = cases[caseKey({ method, roast: 'medium', dose, brewMode })];
+          if (refRoastCase && c.grind !== refRoastCase.grind) {
+            issues.push(
+              `[DIRECTION][${k}] roast must not shift grind step (medium=${refRoastCase.grind} vs ${roast}=${c.grind})`
+            );
+          }
+          prevIdx = idx;
+          prevDose = dose;
+        }
+      }
+
+      // 4. 總時間隨粉量單調不減（通用滲濾尾段拉長、悶蒸不動；原版／浸泡計時不動）
+      for (const roast of MATRIX_ROASTS) {
+        let prevDur = -1;
+        let prevDose = null;
+        const firstBloom = cases[caseKey({ method, roast, dose: MATRIX_DOSES[0], brewMode })]?.steps?.[0]?.durationSec;
+        for (const dose of MATRIX_DOSES) {
+          const k = caseKey({ method, roast, dose, brewMode });
+          const c = cases[k];
+          if (!c) continue;
+          if (c.totalDurationSec < prevDur) {
+            issues.push(
+              `[DIRECTION][${k}] totalDurationSec must be monotonically non-decreasing with dose (${prevDose}g=${prevDur}s -> ${dose}g=${c.totalDurationSec}s)`
+            );
+          }
+          if (c.steps?.[0]?.durationSec !== firstBloom) {
+            issues.push(
+              `[DIRECTION][${k}] bloom step duration must not change with dose (${firstBloom}s vs ${c.steps?.[0]?.durationSec}s)`
+            );
+          }
+          if (method === 'hoffmann' || method === 'four_six' || method === 'matsuya' || method === 'immersion') {
+            const refTimeCase = cases[caseKey({ method, roast, dose: MATRIX_DOSES[0], brewMode })];
+            if (refTimeCase && c.totalDurationSec !== refTimeCase.totalDurationSec) {
+              issues.push(
+                `[DIRECTION][${k}] ${method} schedule must stay fixed across doses (${refTimeCase.totalDurationSec}s vs ${c.totalDurationSec}s)`
+              );
+            }
+          }
+          prevDur = c.totalDurationSec;
+          prevDose = dose;
+        }
+      }
+    }
+  }
+
+  return issues;
+}
+
 function stripTransientFields(snap) {
   const { domCheck: _omit, ...persisted } = snap;
   return persisted;
@@ -185,6 +318,7 @@ function runMatrix(htmlPath) {
         }
       }
     }
+    invariantErrors.push(...checkMatrixDirectionalInvariants(cases));
   } finally {
     app.destroy();
   }
