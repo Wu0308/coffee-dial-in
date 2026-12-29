@@ -2354,8 +2354,21 @@
       transform: translate(-50%, -50%) scale(1.1);
     }
     .honest-range-dot.is-out {
-      border-color: var(--danger);
-      box-shadow: 0 2px 8px rgba(220, 38, 38, 0.28);
+      border-color: var(--amber-dark);
+      box-shadow: 0 2px 8px rgba(217, 119, 6, 0.26);
+    }
+    .honest-out-tag {
+      display: inline-flex;
+      align-items: center;
+      flex-shrink: 0;
+      white-space: nowrap;
+      padding: 1px 6px;
+      border-radius: var(--radius-pill);
+      font-size: 11px;
+      font-weight: 700;
+      background: rgba(245, 158, 11, 0.14);
+      color: var(--amber-dark);
+      border: 1px solid rgba(217, 119, 6, 0.34);
     }
     .honest-custom-tag {
       display: inline-flex;
@@ -2385,6 +2398,9 @@
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
+    }
+    .finetune-why-chips:empty {
+      display: none;
     }
     .finetune-why-chip {
       display: inline-flex;
@@ -2455,6 +2471,48 @@
       content: '';
       position: absolute;
       inset: -6px -4px;
+    }
+    .finetune-basis-details {
+      border-radius: var(--radius-btn);
+      border: 1px solid var(--line);
+      background: var(--bg);
+    }
+    .finetune-basis-summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-height: 36px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      list-style: none;
+      user-select: none;
+    }
+    .finetune-basis-summary::-webkit-details-marker {
+      display: none;
+    }
+    .finetune-basis-chevron {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+      transition: transform 160ms ease;
+    }
+    .finetune-basis-details[open] .finetune-basis-chevron {
+      transform: rotate(180deg);
+    }
+    .finetune-basis-list {
+      margin: 0;
+      padding: 0 12px 10px 24px;
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--ink-soft);
+      list-style: disc;
+    }
+    .finetune-basis-list li {
+      word-break: break-word;
     }
     .taste-chip-btn {
       min-height: 44px;
@@ -2856,7 +2914,7 @@
       }
     }
 
-    /* ===== v2.15.0：豆架三視圖、L1 豆子細條、詳情頁與統一表單樣式（全面沿用 v2.14 tokens） ===== */
+    /* ===== v2.15.0：豆架三視圖、L1 精簡豆條（卡內烘焙上方 ≤48px）、詳情頁與統一表單樣式 ===== */
     .l1-bean-bar-wrap {
       position: relative;
     }
@@ -2864,13 +2922,14 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      padding: 8px 10px 8px 14px;
-      border-radius: var(--radius-card);
-      background: var(--surface);
+      gap: 6px;
+      padding: 0 4px 0 10px;
+      border-radius: var(--radius-btn);
+      background: var(--bg);
       border: 1px solid var(--line);
-      box-shadow: var(--shadow-card);
-      min-height: 52px;
+      height: 44px;
+      max-height: 48px;
+      min-width: 0;
     }
     .l1-bean-bar.is-selected {
       border-color: var(--accent);
@@ -2880,43 +2939,68 @@
       min-width: 0;
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       background: transparent;
       border: 0;
-      padding: 4px 0;
-      min-height: 44px;
+      padding: 0;
+      height: 42px;
       text-align: left;
       cursor: pointer;
       color: var(--ink);
+      overflow: hidden;
     }
     .l1-bean-bar-label {
-      font-size: var(--text-caption);
+      font-size: 12px;
       font-weight: 600;
       color: var(--muted);
       flex-shrink: 0;
+      white-space: nowrap;
     }
     .l1-bean-bar-info {
       flex: 1;
       min-width: 0;
       display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
-      column-gap: 6px;
-      row-gap: 2px;
+      flex-wrap: nowrap;
+      align-items: center;
+      gap: 6px;
+      overflow: hidden;
     }
     .l1-bean-bar-name {
-      font-size: var(--text-body);
+      font-size: 13px;
       font-weight: 700;
       color: var(--ink);
-      word-break: break-word;
-      overflow-wrap: anywhere;
-      line-height: 1.35;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
+      flex: 0 1 auto;
+      line-height: 1.3;
     }
     .l1-bean-bar-meta {
-      font-size: var(--text-caption);
+      font-size: 12px;
       color: var(--text-sub);
-      font-variant-numeric: tabular-nums;
-      word-break: break-word;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
+    }
+    .l1-bean-roast-hint {
+      flex-shrink: 0;
+      white-space: nowrap;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 1px 6px;
+      border-radius: var(--radius-pill);
+      background: rgba(245, 158, 11, 0.14);
+      color: var(--amber-dark);
+      border: 1px solid rgba(217, 119, 6, 0.34);
+    }
+    .l1-bean-sug-tag {
+      flex-shrink: 0;
+      max-width: 116px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     .l1-bean-bar-actions {
       display: flex;
@@ -2925,24 +3009,35 @@
       flex-shrink: 0;
     }
     .l1-bean-switch-btn {
-      min-height: 44px;
-      padding: 0 11px;
+      position: relative;
+      height: 36px;
+      padding: 0 10px;
       border-radius: var(--radius-btn);
       border: 1px solid var(--line);
-      background: var(--bg);
+      background: var(--surface);
       color: var(--ink);
-      font-size: var(--text-caption);
+      font-size: 12px;
       font-weight: 600;
       cursor: pointer;
       white-space: nowrap;
+      flex-shrink: 0;
       transition: background-color 140ms ease, border-color 140ms ease;
+    }
+    .l1-bean-switch-btn::after {
+      content: '';
+      position: absolute;
+      inset: -4px -2px;
     }
     .l1-bean-switch-btn:hover {
       background: var(--surface-subtle);
       border-color: var(--line-strong);
     }
     .l1-bean-switcher-menu {
-      margin-top: 6px;
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      right: 0;
+      z-index: 40;
       padding: 6px;
       border-radius: var(--radius-card);
       background: var(--surface);
@@ -2970,6 +3065,14 @@
       cursor: pointer;
       font-size: var(--text-caption);
       transition: background-color 140ms ease;
+      min-width: 0;
+    }
+    .l1-bean-switcher-item-name {
+      flex: 1;
+      min-width: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     .l1-bean-switcher-item:hover {
       background: var(--bg);
@@ -4128,6 +4231,14 @@
             </button>
           </div>
 
+          <!-- 決策 0：選豆精簡豆條（烘焙度上方，≤48px，浮層換豆不推擠版面） -->
+          <div id="l1-bean-bar-wrap" class="l1-bean-bar-wrap" data-timer-lock="true">
+            <div id="l1-bean-bar" class="l1-bean-bar" role="region" aria-label="目前沖煮豆子">
+              <!-- 由 renderL1BeanBar() 動態渲染 -->
+            </div>
+            <div id="l1-bean-switcher-menu" class="l1-bean-switcher-menu hidden" role="listbox" aria-label="快速切換豆子"></div>
+          </div>
+
           <!-- 決策 1：按住烘焙 -->
           <div>
             <div class="flex items-center justify-between mb-2">
@@ -4328,12 +4439,9 @@
 
                 <!-- 1. 誠實引擎範圍條：水溫 / 粉水比 / 研磨 / 總時間 -->
                 <div class="space-y-3" data-timer-lock="true">
-                  <div class="flex items-center justify-between gap-2 flex-wrap">
-                    <span class="text-[12px] text-[var(--muted)]">粗線＝建議範圍，圓點＝你的選擇（超出僅提示不禁止）</span>
-                    <span id="param-source-pill" class="hidden honest-feedback-tag">依上杯回饋</span>
-                  </div>
+                  <span id="param-source-pill" class="hidden honest-feedback-tag">依上杯回饋</span>
 
-                  <!-- 連動說明 chip（為什麼變 + 粉量警示） -->
+                  <!-- P0 異常／回饋與暫態連動提示（常態 0 顆） -->
                   <div id="finetune-why-chips" class="finetune-why-chips" role="status" aria-live="polite"></div>
 
                   <div class="honest-range-wrap">
@@ -4342,6 +4450,17 @@
                       <!-- 由 renderHonestRangeBars() 動態渲染 4 條範圍條 -->
                     </div>
                   </div>
+
+                  <!-- 建議依據摺疊列（收折連動理由與來源說明） -->
+                  <details id="finetune-basis-details" class="finetune-basis-details">
+                    <summary id="finetune-basis-summary" class="finetune-basis-summary">
+                      <span>建議依據</span>
+                      <svg class="finetune-basis-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="6 9 12 15 18 9"></polyline>
+                      </svg>
+                    </summary>
+                    <ul id="finetune-basis-list" class="finetune-basis-list"></ul>
+                  </details>
 
                   <!-- 四六法專屬：後 60% 注數選擇 (1 / 2 / 3 注) -->
                   <div id="four-six-back-pours-box" class="p-3 rounded-[16px] bg-[var(--bg)] border border-[var(--line)] space-y-2">
@@ -4355,12 +4474,6 @@
                       <button type="button" data-back-pours="3" onclick="selectFourSixBackPours(3)" class="dial-btn active min-h-[44px] py-1.5 px-2 rounded-[10px] text-[13px] font-semibold text-center cursor-pointer">3 注（原版）</button>
                     </div>
                   </div>
-
-                  <!-- 一鍵套用原版配置 -->
-                  <button type="button" id="apply-original-config-btn" onclick="applyOriginalMethodConfig()"
-                          class="w-full min-h-[44px] px-4 py-2.5 rounded-[12px] bg-[#F3EAE0] hover:bg-[var(--line)] border border-[#CFC2B7] text-[var(--accent-deep)] font-bold text-[13px] transition cursor-pointer">
-                    套用原版配置（四六法 1:15 · 粗研磨 · 五注 · 3:30）
-                  </button>
 
                   <!-- 同步狀態欄位（供首屏大數字、複製配方、評分庫與沖煮模式讀取） -->
                   <div class="hidden" aria-hidden="true">
@@ -4475,14 +4588,6 @@
               </div>
             </div>
           </div>
-        </div>
-
-        <!-- L1 豆子細條（配方卡上方：回答「在沖哪支豆」，選豆僅帶烘焙度，允許散沖） -->
-        <div id="l1-bean-bar-wrap" class="l1-bean-bar-wrap" data-timer-lock="true">
-          <div id="l1-bean-bar" class="l1-bean-bar" role="region" aria-label="目前沖煮豆子">
-            <!-- 由 renderL1BeanBar() 動態渲染 -->
-          </div>
-          <div id="l1-bean-switcher-menu" class="l1-bean-switcher-menu hidden" role="listbox" aria-label="快速切換豆子"></div>
         </div>
 
         <!-- 配方大數字卡：你的配方 -->
@@ -6257,6 +6362,7 @@
       state.customGrind = null;
       state.customTotalTimeSec = null;
       state.paramSourceTag = null;
+      if (typeof setTransientWhyChip === 'function') setTransientWhyChip('');
       if (methodKey === 'four_six' && state.roast === 'dark') {
         state.fourSixBackPours = 2;
       } else if (methodKey === 'four_six') {
@@ -6301,6 +6407,7 @@
       state.customGrind = null;
       state.customTotalTimeSec = null;
       state.paramSourceTag = null;
+      if (typeof setTransientWhyChip === 'function') setTransientWhyChip('');
       if (state.method === 'four_six') {
         state.fourSixBackPours = (state.roast === 'dark') ? 2 : 3;
       }
@@ -6393,11 +6500,29 @@
 
     function selectRoast(roastKey) {
       if (blockParamChangeIfBrewLocked()) return;
+      const prevRoast = state.roast;
+      const prevAnchor = getMethodAnchor(state.method, prevRoast, state.fourSixBackPours, state.dose);
       state.roast = roastKey;
       // 自訂絕對值保留（不清除 customTemp / customRatio / customGrind）；四六法深焙維持預設後段 2 注
       if (state.method === 'four_six') {
         if (roastKey === 'dark') state.fourSixBackPours = 2;
         else if (state.fourSixBackPours === 2 && roastKey !== 'medium_dark') state.fourSixBackPours = 3;
+      }
+      if (!isHydratingSavedParams && prevRoast !== roastKey && typeof setTransientWhyChip === 'function') {
+        const nextAnchor = getMethodAnchor(state.method, roastKey, state.fourSixBackPours, state.dose);
+        const bandMoved = nextAnchor.baseTemp !== prevAnchor.baseTemp
+          || nextAnchor.tempRange[0] !== prevAnchor.tempRange[0]
+          || nextAnchor.tempRange[1] !== prevAnchor.tempRange[1];
+        if (bandMoved) {
+          const rName = (ROAST_CONFIGS[roastKey] && ROAST_CONFIGS[roastKey].name) || '中焙';
+          if (nextAnchor.baseTemp !== prevAnchor.baseTemp) {
+            setTransientWhyChip(`${rName} → 水溫 ${nextAnchor.baseTemp}°C`);
+          } else {
+            setTransientWhyChip(`${rName} → 範圍 ${nextAnchor.tempRange[0]}–${nextAnchor.tempRange[1]}°C`);
+          }
+        } else {
+          setTransientWhyChip('');
+        }
       }
       document.querySelectorAll('button[data-roast]').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.roast === roastKey);
@@ -6406,6 +6531,7 @@
       if (rLbl) rLbl.textContent = ROAST_CONFIGS[roastKey].name;
       if (typeof syncRoastStageUI === 'function') syncRoastStageUI(roastKey);
       calculateAndRender();
+      if (typeof renderL1BeanBar === 'function') renderL1BeanBar();
     }
 
     function selectFlavor(flavorKey) {
@@ -6751,11 +6877,23 @@
       if (num < 8) num = 8;
       if (num > 50) num = 50;
       num = Math.round(num * 10) / 10;
+      const prevDose = state.dose;
+      const prevAnchor = getMethodAnchor(state.method, state.roast, state.fourSixBackPours, prevDose);
       if (!isApplyingCupPreset) activeCupPresetCount = null;
       state.dose = num;
       state.isCustomSteps = false;
       state.isEditingSteps = false;
       state.customStepsData = null;
+      if (!isHydratingSavedParams && prevDose !== num && typeof setTransientWhyChip === 'function') {
+        const nextAnchor = getMethodAnchor(state.method, state.roast, state.fourSixBackPours, num);
+        if (nextAnchor.baseGrind !== prevAnchor.baseGrind) {
+          setTransientWhyChip(`${num}g → 研磨${nextAnchor.baseGrind}`);
+        } else if (nextAnchor.tailDeltaSec !== prevAnchor.tailDeltaSec) {
+          setTransientWhyChip(`${num}g → 尾段 ${nextAnchor.tailDeltaSec > 0 ? '+' : ''}${nextAnchor.tailDeltaSec}s`);
+        } else {
+          setTransientWhyChip('');
+        }
+      }
       const doseInp = document.getElementById('dose-input');
       if (doseInp) doseInp.value = num;
       const doseRange = document.getElementById('dose-range');
@@ -6816,6 +6954,7 @@
       state.customGrind = null;
       state.customTotalTimeSec = null;
       state.paramSourceTag = null;
+      if (typeof setTransientWhyChip === 'function') setTransientWhyChip('');
       state.isCustomSteps = false;
       state.isEditingSteps = false;
       state.customStepsData = null;
@@ -10525,6 +10664,9 @@
 
     function syncTimerParamLock(locked) {
       const isLocked = !!locked;
+      if (isLocked && typeof closeL1BeanSwitcher === 'function') {
+        closeL1BeanSwitcher();
+      }
       const isPausedLocked = isLocked && !timerRunning && !brewCountdownActive
         && (timerElapsedSec > 0 || timerSeconds > 0) && timerSeconds < totalBrewSeconds;
       document.body.classList.toggle('timer-params-locked', isLocked);
@@ -13229,6 +13371,13 @@
       if (event.key !== 'Escape') return;
       const confirmOverlay = document.getElementById('brew-confirm-overlay');
       if (confirmOverlay) return;
+      const beanMenu = document.getElementById('l1-bean-switcher-menu');
+      if (beanMenu && !beanMenu.classList.contains('hidden')) {
+        if (event.defaultPrevented) return;
+        event.preventDefault();
+        closeL1BeanSwitcher({ restoreFocus: true });
+        return;
+      }
       const modal = document.getElementById('recipe-vault-modal');
       const isOpen = modal && (modal.open || (!modal.classList.contains('hidden') && typeof modal.showModal !== 'function'));
       if (!isOpen) return;
@@ -14578,7 +14727,7 @@
     }
 
     // ========================================================
-    // L1 豆子細條（配方卡上方：只帶烘焙度、允許散沖、點名進詳情、換豆選單）
+    // L1 精簡豆條（今天喝什麼卡內、烘焙度上方：≤48px、單行截斷、浮層換豆、本杯覆寫提示）
     // ========================================================
     function renderL1BeanBar() {
       const bar = document.getElementById('l1-bean-bar');
@@ -14596,9 +14745,9 @@
           <button type="button" class="l1-bean-bar-main" onclick="openRecipeVaultModal(this); toggleBeanCreatorDrawer(true);">
             <span class="l1-bean-bar-label">豆子</span>
             <span class="l1-bean-bar-info">
-              <span class="l1-bean-bar-meta">尚未建立豆子，點此新增</span>
+              <span class="l1-bean-bar-meta">尚未建立，點此新增</span>
             </span>
-            <span class="text-[18px] text-[var(--muted)]" aria-hidden="true">›</span>
+            <span class="text-[16px] text-[var(--muted)] flex-shrink-0" aria-hidden="true">›</span>
           </button>
         `;
         closeL1BeanSwitcher();
@@ -14610,45 +14759,61 @@
         bar.classList.remove('is-selected');
         bar.innerHTML = `
           <button type="button" class="l1-bean-bar-main" onclick="openRecipeVaultModal(this)">
-            <span class="l1-bean-bar-label">豆子</span>
             <span class="l1-bean-bar-info">
-              <span class="l1-bean-bar-name">散沖（未選豆）</span>
-              <span class="l1-bean-bar-meta">沖完可再選豆或新建</span>
+              <span class="l1-bean-bar-name">散沖</span>
             </span>
           </button>
           <div class="l1-bean-bar-actions">
-            <button type="button" id="l1-bean-switch-btn" class="l1-bean-switch-btn" aria-expanded="false" aria-controls="l1-bean-switcher-menu" onclick="toggleL1BeanSwitcher(event)">選豆 ▾</button>
+            <button type="button" id="l1-bean-switch-btn" class="l1-bean-switch-btn" aria-expanded="false" aria-controls="l1-bean-switcher-menu" onclick="toggleL1BeanSwitcher(event)">選豆 ›</button>
           </div>
         `;
         return;
       }
 
       bar.classList.add('is-selected');
-      const count = (activeBean.methodRatings || []).length;
-      const avgVal = getBeanAvgRating(activeBean);
       const sug = getBeanNextCupSuggestion(activeBean);
       const hasPendingSug = Boolean(sug && sug.isActionable);
-      const metaText = count > 0 ? `★${avgVal.toFixed(1)} · 已沖 ${count} 杯` : '尚無紀錄';
+      const beanRoastConf = activeBean.roastLevel ? ROAST_CONFIGS[activeBean.roastLevel] : null;
+      const isRoastOverride = Boolean(beanRoastConf && state.roast !== activeBean.roastLevel);
       const escapedId = escapeHtml(activeBean.id);
 
       bar.innerHTML = `
         <button type="button" id="l1-bean-detail-link" class="l1-bean-bar-main" onclick="openBeanDetail('${escapedId}', this)">
-          <span class="l1-bean-bar-label">豆子</span>
           <span class="l1-bean-bar-info">
             <span class="l1-bean-bar-name">${escapeHtml(activeBean.name)}</span>
-            <span class="l1-bean-bar-meta font-mono-num">${metaText}</span>
-            ${hasPendingSug ? `<span class="shelf-tag" data-badge="l1-suggestion" title="${escapeHtml(sug.displayTitle || sug.title)}">建議：${escapeHtml(sug.shortLabel)}</span>` : ''}
+            ${isRoastOverride ? `<span class="l1-bean-roast-hint" data-badge="roast-override">豆標${escapeHtml(beanRoastConf.name)}</span>` : ''}
+            ${hasPendingSug ? `<span class="shelf-tag l1-bean-sug-tag" data-badge="l1-suggestion" title="${escapeHtml(sug.displayTitle || sug.title)}">建議：${escapeHtml(sug.shortLabel)}</span>` : ''}
           </span>
         </button>
         <div class="l1-bean-bar-actions">
-          <button type="button" id="l1-bean-switch-btn" class="l1-bean-switch-btn" aria-expanded="false" aria-controls="l1-bean-switcher-menu" onclick="toggleL1BeanSwitcher(event)">換豆 ▾</button>
-          <button type="button" class="vault-icon-btn" style="min-width:36px;" aria-label="開啟豆子詳情" onclick="openBeanDetail('${escapedId}', this)">›</button>
+          <button type="button" id="l1-bean-switch-btn" class="l1-bean-switch-btn" aria-expanded="false" aria-controls="l1-bean-switcher-menu" onclick="toggleL1BeanSwitcher(event)">換豆 ›</button>
         </div>
       `;
     }
 
+    function handleL1BeanSwitcherKeydown(event) {
+      const menu = document.getElementById('l1-bean-switcher-menu');
+      if (!menu || menu.classList.contains('hidden')) return;
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        closeL1BeanSwitcher({ restoreFocus: true });
+        return;
+      }
+      if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp' && event.key !== 'Home' && event.key !== 'End') return;
+      const items = Array.from(menu.querySelectorAll('button.l1-bean-switcher-item'));
+      if (items.length === 0) return;
+      event.preventDefault();
+      const idx = items.indexOf(document.activeElement);
+      let nextIdx = 0;
+      if (event.key === 'ArrowDown') nextIdx = idx < 0 ? 0 : (idx + 1) % items.length;
+      else if (event.key === 'ArrowUp') nextIdx = idx <= 0 ? items.length - 1 : idx - 1;
+      else if (event.key === 'End') nextIdx = items.length - 1;
+      if (items[nextIdx] && typeof items[nextIdx].focus === 'function') items[nextIdx].focus();
+    }
+
     function toggleL1BeanSwitcher(event) {
       if (event && typeof event.stopPropagation === 'function') event.stopPropagation();
+      if (blockParamChangeIfBrewLocked()) return;
       const menu = document.getElementById('l1-bean-switcher-menu');
       const btn = document.getElementById('l1-bean-switch-btn');
       if (!menu) return;
@@ -14663,15 +14828,15 @@
         const avgVal = getBeanAvgRating(b);
         return `
           <button type="button" role="option" aria-selected="${isSel}" class="l1-bean-switcher-item${isSel ? ' is-active' : ''}" onclick="selectActiveBeanFromL1('${escapeHtml(b.id)}')">
-            <span class="min-w-0 break-words">${escapeHtml(b.name)}</span>
+            <span class="l1-bean-switcher-item-name">${escapeHtml(b.name)}</span>
             <span class="text-[12px] text-[var(--muted)] font-mono-num flex-shrink-0">${escapeHtml(roastLabel)}${avgVal !== null ? ' · ★' + avgVal.toFixed(1) : ''}</span>
           </button>
         `;
       }).join('');
       menu.innerHTML = `
         <button type="button" role="option" aria-selected="${!state.selectedBeanId}" class="l1-bean-switcher-item${!state.selectedBeanId ? ' is-active' : ''}" onclick="selectActiveBeanFromL1(null)">
-          <span>不選豆（散沖）</span>
-          <span class="text-[12px] text-[var(--muted)]">不套用烘焙度</span>
+          <span class="l1-bean-switcher-item-name">散沖（不選豆）</span>
+          <span class="text-[12px] text-[var(--muted)] flex-shrink-0">不帶烘焙度</span>
         </button>
         ${itemsHtml}
         <button type="button" class="l1-bean-switcher-item text-[var(--accent)] font-bold" onclick="closeL1BeanSwitcher(); openRecipeVaultModal(); toggleBeanCreatorDrawer(true);">
@@ -14679,15 +14844,21 @@
           <span>›</span>
         </button>
       `;
+      menu.onkeydown = handleL1BeanSwitcherKeydown;
       menu.classList.remove('hidden');
       if (btn) btn.setAttribute('aria-expanded', 'true');
     }
 
-    function closeL1BeanSwitcher() {
+    function closeL1BeanSwitcher(options = {}) {
       const menu = document.getElementById('l1-bean-switcher-menu');
       const btn = document.getElementById('l1-bean-switch-btn');
       if (menu) menu.classList.add('hidden');
-      if (btn) btn.setAttribute('aria-expanded', 'false');
+      if (btn) {
+        btn.setAttribute('aria-expanded', 'false');
+        if (options && options.restoreFocus && typeof btn.focus === 'function') {
+          btn.focus();
+        }
+      }
     }
 
     function selectActiveBeanFromL1(beanId) {
@@ -17199,132 +17370,151 @@
     });
 
     // ========================================================
-    // 誠實引擎範圍條 (Range Bars: 水溫 / 粉水比 / 研磨 / 總時間) + 「為什麼變」chip
+    // 誠實引擎範圍條 (Range Bars: 水溫 / 粉水比 / 研磨 / 總時間) + 精簡提示與建議依據
     // ========================================================
+    let transientWhyChipText = '';
+    let transientWhyChipTimer = null;
+
+    function setTransientWhyChip(text) {
+      if (transientWhyChipTimer) {
+        clearTimeout(transientWhyChipTimer);
+        transientWhyChipTimer = null;
+      }
+      transientWhyChipText = text ? String(text).slice(0, 16) : '';
+      if (transientWhyChipText) {
+        transientWhyChipTimer = setTimeout(() => {
+          transientWhyChipText = '';
+          transientWhyChipTimer = null;
+          const chipsHost = document.getElementById('finetune-why-chips');
+          if (chipsHost) {
+            const el = chipsHost.querySelector('.finetune-why-chip.is-transient');
+            if (el) el.remove();
+          }
+        }, 4500);
+      }
+    }
+
+    function shortSourceTag(src) {
+      const s = String(src || '');
+      if (s.startsWith('原版')) return '原版';
+      if (s.startsWith('常見')) return '常見';
+      return '綜合';
+    }
+
     function buildFinetuneWhyChips(anchor, roastConf, finalRatioVal, effectivePourWater, iceWeight, isIced) {
       const chips = [];
+      const isExtremeLargeDose = anchor.doseRatio > 2 || anchor.dose > 30;
+
+      // P0-1: 上杯回饋出處（常駐，優先置頂）
+      if (state.paramSourceTag) {
+        chips.push({ tone: 'is-feedback', text: state.paramSourceTag });
+      }
+
+      // P0-2: 粉量極端警示（>2倍原版或 >30g；≤8g）
+      if (Array.isArray(anchor.doseWarnings)) {
+        anchor.doseWarnings.forEach(w => chips.push({ tone: 'is-warn', text: w }));
+      }
+
+      // P0-3: 極端大粉量（如 40g/50g）必留：研磨封頂說明 + 各手法時間指示
+      if (isExtremeLargeDose) {
+        if (anchor.grindCappedAtCoarsest) {
+          chips.push({ tone: 'is-linked', text: '已是最粗階，靠等落乾／延長時間' });
+        } else if (anchor.grindShift > 0) {
+          chips.push({ tone: 'is-linked', text: `研磨封頂 +1 階（${anchor.baseGrind}）` });
+        }
+
+        if ((state.method === 'three_stage' || state.method === 'single_pour') && anchor.tailDeltaSec !== 0) {
+          chips.push({ tone: 'is-linked', text: `尾段 ${anchor.tailDeltaSec > 0 ? '+' : ''}${anchor.tailDeltaSec}s（悶蒸不動）` });
+        } else if (state.method === 'hoffmann') {
+          chips.push({ tone: 'is-linked', text: `${anchor.timeWindowLabel}（以落乾為準）` });
+        } else if (state.method === 'four_six') {
+          chips.push({ tone: 'is-linked', text: '未落乾就等，不要照表硬注' });
+        } else if (state.method === 'matsuya') {
+          chips.push({ tone: 'is-linked', text: '深悶蒸 3:00 固定，落水較慢' });
+        } else if (state.method === 'immersion') {
+          chips.push({ tone: 'is-linked', text: '浸泡不變，落水窗口約 +15s' });
+        }
+      }
+
+      // P0-4: Hoffmann 深焙等 15–25s
+      if (state.method === 'hoffmann' && state.roast === 'dark') {
+        chips.push({ tone: 'is-linked', text: '深焙：沸騰後等 15–25s 再注' });
+      }
+
+      // P0-5: 松屋深焙慎選
+      if (state.method === 'matsuya' && (state.roast === 'dark' || state.roast === 'medium_dark')) {
+        chips.push({ tone: 'is-warn', text: '松屋 96°C 不降溫 · 深焙慎選' });
+      }
+
+      // 暫態 why chip（僅在剛改烘焙/粉量使建議帶移動時浮現最多 1 顆，≤16 字；極端粉量已有完整 P0 時不重複）
+      if (transientWhyChipText && !isExtremeLargeDose && anchor.dose > 8) {
+        chips.push({ tone: 'is-linked is-transient', text: transientWhyChipText });
+      }
+
+      return chips;
+    }
+
+    function buildFinetuneBasisItems(anchor, roastConf, finalRatioVal, effectivePourWater, iceWeight, isIced) {
+      const items = [];
       const roastName = (roastConf && roastConf.name) || '中焙';
       const waterVal = Number.isFinite(Number(effectivePourWater))
         ? Math.round(Number(effectivePourWater))
         : Math.round(anchor.dose * finalRatioVal);
       const iceVal = Number.isFinite(Number(iceWeight)) ? Math.round(Number(iceWeight)) : 0;
 
-      // 上杯回饋優先顯示
-      if (state.paramSourceTag) {
-        chips.push({ tone: 'is-feedback', text: `${state.paramSourceTag} · 以當下建議起始點為基準` });
-      }
-
-      // 粉量極端警示（>2 倍原版或 >30g；<=8g）
-      if (Array.isArray(anchor.doseWarnings)) {
-        anchor.doseWarnings.forEach(w => chips.push({ tone: 'is-warn', text: w }));
-      }
-
-      // 烘焙 → 水溫
-      if (state.method === 'three_stage' || state.method === 'single_pour') {
-        chips.push({
-          tone: 'is-linked',
-          text: `${roastName} → 水溫起始 ${anchor.baseTemp}°C（範圍 ${anchor.tempRange[0]}–${anchor.tempRange[1]}°C）`
-        });
-      } else if (state.method === 'immersion') {
-        chips.push({
-          tone: 'is-linked',
-          text: `${roastName} → 浸泡水溫 ${anchor.baseTemp}°C（範圍 ${anchor.tempRange[0]}–${anchor.tempRange[1]}°C，溫差較窄）`
-        });
-      } else if (state.method === 'four_six') {
-        const bpNote = (state.roast === 'dark' && Number(state.fourSixBackPours) === 2)
-          ? ' · 深焙預設後段 2 注（3:00）'
-          : '';
-        chips.push({
-          tone: 'is-linked',
-          text: `四六法原版三檔：${roastName} ${anchor.baseTemp}°C${bpNote}`
-        });
+      // 1. 水溫依據（每條 ≤30 字）
+      if (state.method === 'four_six') {
+        items.push(`水溫：原版三檔 ${roastName} ${anchor.baseTemp}°C`);
       } else if (state.method === 'hoffmann') {
-        if (state.roast === 'dark') {
-          chips.push({
-            tone: 'is-linked',
-            text: '深焙 → 沸騰後等 15–25s 再注（原版指示，起始點維持 96°C 不換算）'
-          });
-        } else if (state.roast === 'medium_dark') {
-          chips.push({
-            tone: 'is-linked',
-            text: '中深焙 → 沸騰後稍等降溫再注（原版指示，起始點維持 96°C 不換算）'
-          });
-        } else {
-          chips.push({
-            tone: '',
-            text: `Hoffmann 原版近沸水 96°C（範圍 ${anchor.tempRange[0]}–${anchor.tempRange[1]}°C）`
-          });
-        }
+        items.push('水溫：原版近沸 96°C，深焙等 15–25s');
       } else if (state.method === 'matsuya') {
-        const isDarkLike = state.roast === 'dark' || state.roast === 'medium_dark';
-        chips.push({
-          tone: isDarkLike ? 'is-warn' : '',
-          text: isDarkLike
-            ? '松屋流原版 96°C 高溫深悶蒸不隨烘焙改（深焙慎選此法）'
-            : '松屋流原版 96°C 深悶蒸，水溫不隨烘焙改'
-        });
+        items.push('水溫：松屋原版 96°C 深悶蒸不降溫');
+      } else {
+        items.push(`水溫：綜合建議 ${roastName} ${anchor.baseTemp}°C`);
       }
 
-      // 烘焙 → 研磨（只提示取粗／細端，不移階）
+      // 2. 比例依據
+      items.push(isIced
+        ? `比例：1:${finalRatioVal} 不變，總液 ${waterVal + iceVal}g`
+        : `比例：1:${finalRatioVal} 不變，總水量 ${waterVal}g`);
+
+      // 3. 研磨依據
+      if (anchor.grindCappedAtCoarsest) {
+        items.push('研磨：已是最粗階，靠等落乾延長時間');
+      } else if (anchor.grindShift !== 0) {
+        items.push(`研磨：${anchor.dose}g ${anchor.grindShift > 0 ? '調粗' : '調細'}1階（封頂±1）`);
+      } else {
+        items.push(`研磨：${shortSourceTag(anchor.grindSource)}起始 ${anchor.baseGrind}`);
+      }
       if (state.roast === 'light' || state.roast === 'medium_light') {
-        chips.push({ tone: '', text: `${roastName} → 研磨不移階，可取範圍細端` });
+        items.push(`烘焙研磨：${roastName}不移階，可取細端`);
       } else if (state.roast === 'medium_dark' || state.roast === 'dark') {
-        chips.push({ tone: '', text: `${roastName} → 研磨不移階，可取範圍粗端` });
+        items.push(`烘焙研磨：${roastName}不移階，可取粗端`);
       }
 
-      // 粉量 → 研磨
-      if (anchor.grindShift !== 0) {
-        chips.push({
-          tone: 'is-linked',
-          text: `粉量 ${anchor.dose}g（原版 ${anchor.origDose}g 的 ${anchor.doseRatio.toFixed(1)} 倍）→ 研磨 ${anchor.origGrind}→${anchor.baseGrind}`
-        });
-      } else if (anchor.grindCappedAtCoarsest) {
-        chips.push({
-          tone: 'is-linked',
-          text: `粉量 ${anchor.dose}g 粉床較厚，已是最粗階 → 靠等落乾／延長時間`
-        });
-      } else if (anchor.doseRatio > 1.25) {
-        chips.push({
-          tone: '',
-          text: `粉量偏大 → 研磨維持 ${anchor.baseGrind}，可取範圍粗端`
-        });
-      }
-
-      // 粉量 → 時間
+      // 4. 時間依據
       if ((state.method === 'three_stage' || state.method === 'single_pour') && anchor.tailDeltaSec !== 0) {
-        chips.push({
-          tone: 'is-linked',
-          text: `粉量 ${anchor.dose}g → 計時尾段 ${anchor.tailDeltaSec > 0 ? '+' : ''}${anchor.tailDeltaSec}s（悶蒸不動）`
-        });
+        items.push(`時間：尾段 ${anchor.tailDeltaSec > 0 ? '+' : ''}${anchor.tailDeltaSec}s，悶蒸不動`);
       } else if (state.method === 'hoffmann') {
-        chips.push({
-          tone: '',
-          text: `Hoffmann 注水時刻不動 · ${anchor.timeWindowLabel}（以落乾為準）`
-        });
-      } else if (state.method === 'four_six' && anchor.dose >= 30) {
-        chips.push({ tone: 'is-linked', text: '四六法大粉量：未落乾就等，不要照表硬注' });
-      } else if (state.method === 'matsuya' && anchor.dose >= 30) {
-        chips.push({ tone: '', text: '松屋流深悶蒸 3:00 固定，大粉量萃取落水較慢' });
-      } else if (state.method === 'immersion' && anchor.dose >= 30) {
-        chips.push({ tone: 'is-linked', text: '浸泡時長不變，開閥落水窗口約 +15s 級距' });
+        items.push(`時間：注水不動，${anchor.timeWindowLabel}`);
+      } else if (state.method === 'four_six') {
+        items.push(anchor.dose >= 30 ? '時間：大粉量未落乾就等，勿硬注' : '時間：原版每注 45s，以落乾為準');
+      } else if (state.method === 'matsuya') {
+        items.push('時間：原版深悶蒸 3:00 固定');
+      } else if (state.method === 'immersion') {
+        items.push(anchor.dose >= 30 ? '時間：浸泡固定，開閥落水約 +15s' : '時間：常見起始浸泡 2:30');
+      } else {
+        items.push(`時間：${shortSourceTag(anchor.timeSource)}起始 ${formatTime(anchor.baseTime)}`);
       }
 
-      // 比例不隨粉量／烘焙聯動
-      chips.push({
-        tone: '',
-        text: isIced
-          ? `比例 1:${finalRatioVal} 不變（濃度定義），總液 ${waterVal + iceVal}g（熱 ${waterVal}g＋冰 ${iceVal}g）`
-          : `比例 1:${finalRatioVal} 不變（濃度定義），總水量 ${waterVal}g`
-      });
-
-      // 粉量 → 水溫範圍上／下緣提示（不動起始點）
+      // 5. 小/大粉量水溫緣提示
       if (anchor.dose <= 12) {
-        chips.push({ tone: '', text: '小粉量失溫快 → 水溫取範圍上緣、預熱濾杯' });
+        items.push('小粉量失溫快：水溫取範圍上緣');
       } else if (anchor.dose >= 30) {
-        chips.push({ tone: '', text: '大粉量保溫佳 → 水溫取範圍下緣即可' });
+        items.push('大粉量保溫佳：水溫取範圍下緣');
       }
 
-      return chips;
+      return items;
     }
 
     function renderHonestRangeBars(finalTemp, finalRatioVal, finalGrind, totalSec, anchor, roastConf, isIced, effectivePourWater, iceWeight) {
@@ -17337,6 +17527,12 @@
         chipsHost.innerHTML = whyChips.map(c =>
           `<span class="finetune-why-chip${c.tone ? ` ${c.tone}` : ''}">${escapeHtml(c.text)}</span>`
         ).join('');
+      }
+
+      const basisList = document.getElementById('finetune-basis-list');
+      if (basisList) {
+        const basisItems = buildFinetuneBasisItems(anchor, roastConf, finalRatioVal, effectivePourWater, iceWeight, isIced);
+        basisList.innerHTML = basisItems.map(line => `<li>${escapeHtml(line)}</li>`).join('');
       }
 
       const grindIdx = Math.max(0, GRIND_LADDER.indexOf(finalGrind));
@@ -17355,15 +17551,10 @@
       const grindDiff = grindIdx - recGrindIdx;
       const timeDiff = totalSec - anchor.baseTime;
 
-      const roastGrindEndHint = (state.roast === 'light' || state.roast === 'medium_light')
-        ? ' · 淺焙可取細端'
-        : ((state.roast === 'dark' || state.roast === 'medium_dark') ? ' · 深焙可取粗端' : '');
-      const icedGrindHint = isIced ? ' · 冰沖可依口味略細' : '';
-
       const fmtSigned = (n, unit = '') => (n > 0 ? `+${n}${unit}` : `${n}${unit}`);
       const grindDiffText = grindDiff === 0
-        ? '差 0 階'
-        : (grindDiff > 0 ? `粗 ${grindDiff} 階` : `細 ${Math.abs(grindDiff)} 階`);
+        ? '同階'
+        : (grindDiff > 0 ? `粗${grindDiff}階` : `細${Math.abs(grindDiff)}階`);
 
       const items = [
         {
@@ -17376,11 +17567,11 @@
           hi: anchor.tempRange[1],
           val: finalTemp,
           custom: isCustomTemp,
-          customDiffText: `自訂 · 建議 ${anchor.baseTemp}°C（差 ${fmtSigned(tempDiff, '°C')}）`,
+          customDiffText: `自訂 ${fmtSigned(tempDiff, '°')}`,
           resetFn: 'resetCustomTemp()',
           skipOutAlert: state.method === 'hoffmann' && !isCustomTemp,
           rightNote: (state.method === 'hoffmann' && !isCustomTemp && state.roast === 'dark') ? '沸騰後等 15–25s' : '',
-          src: anchor.tempSource,
+          src: shortSourceTag(anchor.tempSource),
           fmt: v => `${v}°C`,
           rangeFmt: (a, b) => `${a}–${b}°C`
         },
@@ -17394,11 +17585,11 @@
           hi: anchor.ratioRange[1],
           val: finalRatioVal,
           custom: isCustomRatio,
-          customDiffText: `自訂 · 建議 1:${anchor.baseRatio}（差 ${fmtSigned(ratioDiff)}）`,
+          customDiffText: `自訂 ${fmtSigned(ratioDiff)}`,
           resetFn: 'resetCustomRatio()',
           skipOutAlert: false,
           rightNote: '',
-          src: anchor.ratioSource,
+          src: shortSourceTag(anchor.ratioSource),
           fmt: v => `1:${v}`,
           rangeFmt: (a, b) => `1:${a}–1:${b}`
         },
@@ -17412,11 +17603,11 @@
           hi: anchor.grindRangeIdx[1],
           val: grindIdx,
           custom: isCustomGrind,
-          customDiffText: `自訂 · 建議 ${anchor.baseGrind}（${grindDiffText}）`,
+          customDiffText: `自訂 ${grindDiffText}`,
           resetFn: 'resetCustomGrind()',
           skipOutAlert: false,
           rightNote: '',
-          src: `${grindBand ? `${grindBand} · ` : ''}${anchor.grindSource}${roastGrindEndHint}${icedGrindHint}`,
+          src: `${shortSourceTag(anchor.grindSource)}${grindBand ? ` · ${grindBand}` : ''}`,
           fmt: idx => GRIND_LADDER[idx],
           rangeFmt: (a, b) => `${GRIND_LADDER[a]}–${GRIND_LADDER[b]}`
         },
@@ -17430,11 +17621,11 @@
           hi: anchor.timeRange[1],
           val: Math.max(timeMin, Math.min(timeMax, totalSec)),
           custom: isCustomTime,
-          customDiffText: `自訂 · 建議 ${formatTime(anchor.baseTime)}（差 ${fmtSigned(timeDiff, 's')}）`,
+          customDiffText: `自訂 ${fmtSigned(timeDiff, 's')}`,
           resetFn: 'resetCustomTime()',
           skipOutAlert: state.method === 'hoffmann' && !isCustomTime,
           rightNote: '',
-          src: anchor.timeSource,
+          src: shortSourceTag(anchor.timeSource),
           fmt: v => formatTime(v),
           rangeFmt: (a, b) => `${formatTime(a)}–${formatTime(b)}`
         }
@@ -17447,8 +17638,8 @@
         const dotLeft = pct(p.val);
         const isOut = !p.skipOutAlert && (p.val < p.lo || p.val > p.hi);
         const rightStatusHtml = isOut
-          ? '<span class="font-semibold text-red-600 flex-shrink-0">超出常見範圍</span>'
-          : (p.rightNote ? `<span class="font-semibold text-[var(--amber-dark)] flex-shrink-0">${escapeHtml(p.rightNote)}</span>` : '<span class="font-semibold text-red-600 flex-shrink-0"></span>');
+          ? '<span class="honest-out-tag">帶外</span>'
+          : (p.rightNote ? `<span class="font-semibold text-[var(--amber-dark)] flex-shrink-0">${escapeHtml(p.rightNote)}</span>` : '');
         const customMetaHtml = p.custom
           ? `<div class="honest-custom-meta"><span class="honest-custom-diff">${escapeHtml(p.customDiffText)}</span><button type="button" class="honest-restore-btn" onclick="${p.resetFn}">還原建議</button></div>`
           : '';
@@ -17557,23 +17748,6 @@
           srcPill.classList.remove('hidden');
         } else {
           srcPill.classList.add('hidden');
-        }
-      }
-
-      // 套用原版／建議配置按鈕文字
-      const origBtn = document.getElementById('apply-original-config-btn');
-      if (origBtn) {
-        const mName = getMethodShortName(state.method);
-        if (state.method === 'four_six') {
-          const bp = Number(state.fourSixBackPours) || 3;
-          const totalPours = 2 + bp;
-          origBtn.textContent = `套用原版配置（四六法 1:${anchor.baseRatio} · ${anchor.baseGrind} · ${totalPours}注 · ${formatTime(anchor.baseTime)}）`;
-        } else if (state.method === 'hoffmann') {
-          origBtn.textContent = `套用原版配置（Hoffmann 1:16.7 · 悶蒸 2x · ${anchor.baseGrind}）`;
-        } else if (state.method === 'matsuya') {
-          origBtn.textContent = `套用原版配置（松屋流 1:5 萃取→1:10 · ${anchor.baseTemp}°C · ${anchor.baseGrind}）`;
-        } else {
-          origBtn.textContent = `套用綜合起始建議（${mName} 1:${anchor.baseRatio} · ${anchor.baseTemp}°C · ${anchor.baseGrind} · ${formatTime(anchor.baseTime)}）`;
         }
       }
     }

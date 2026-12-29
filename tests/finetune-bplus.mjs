@@ -135,6 +135,7 @@ results.push(
               totalSec: totalBrewSeconds,
               bloomSec: currentStepsCache[0]?.durationSec,
               chips: document.getElementById('finetune-why-chips')?.textContent || '',
+              basis: document.getElementById('finetune-basis-list')?.textContent || '',
               bars: document.getElementById('honest-range-bars-host')?.textContent || '',
               waterNote: document.getElementById('param-water-note')?.textContent || '',
             };
@@ -152,6 +153,9 @@ results.push(
       assert.equal(ts50.ratio, 15, 'ratio invariant at 50g');
       assert.equal(ts50.water, 750, 'water scales proportionally at 50g');
       assert.match(ts50.chips, /換大濾杯|分兩壺/, '50g must warn to switch dripper or split pot');
+      assert.match(ts50.chips, /封頂/, '50g generic method must explicitly explain grind cap');
+      assert.match(ts50.chips, /尾段 \+45s/, '50g generic method must display tail time instruction');
+      assert.match(ts50.waterNote, /比例 1:15 不變/, '50g must preserve ratio invariance note');
 
       // 8g thin bed warning
       const ts8 = evalCase('three_stage', 'medium', 8);
@@ -159,7 +163,7 @@ results.push(
       assert.equal(ts8.ratio, 15);
       assert.equal(ts8.water, 120);
       assert.match(ts8.chips, /粉床過薄/, '8g must show thin-bed warning');
-      assert.match(ts8.chips, /範圍上緣/, 'small dose must hint upper temp edge');
+      assert.match(ts8.chips, /上緣/, 'small dose must hint upper temp edge');
 
       // four_six 40g capped at 粗研磨 + hint + large dose warning
       const fs40 = evalCase('four_six', 'medium', 40);
@@ -180,20 +184,20 @@ results.push(
       const imm30 = evalCase('immersion', 'medium', 30);
       assert.equal(imm30.grind, '中粗研磨');
       assert.equal(imm30.totalSec, 150, 'immersion steep timer stays fixed at 150s');
-      assert.match(imm30.chips, /\+15s/, 'immersion 30g must show +15s drawdown window hint');
+      assert.match(imm30.basis, /\+15s/, 'immersion 30g must preserve +15s drawdown window hint in basis drawer');
 
-      // Roast does not shift grind, only hints fine/coarse end
+      // Roast does not shift grind, only hints fine/coarse end in basis drawer
       const tsLight15 = evalCase('three_stage', 'light', 15);
       const tsDark15 = evalCase('three_stage', 'dark', 15);
       assert.equal(tsLight15.grind, '中度研磨');
       assert.equal(tsDark15.grind, '中度研磨');
-      assert.match(tsLight15.chips, /細端/);
-      assert.match(tsDark15.chips, /粗端/);
+      assert.match(tsLight15.basis, /細端/);
+      assert.match(tsDark15.basis, /粗端/);
 
-      // Water note explicitly explains ratio invariance when dose !== origDose
+      // Water note & basis drawer explicitly explain ratio invariance when dose !== origDose
       const ts30 = evalCase('three_stage', 'medium', 30);
       assert.match(ts30.waterNote, /比例 1:15 不變/, 'param-water-note must explain ratio stays unchanged');
-      assert.match(ts30.chips, /比例 1:15 不變/, 'why chip must explain ratio stays unchanged');
+      assert.match(ts30.basis, /比例：1:15 不變/, 'basis drawer must explain ratio stays unchanged');
 
       assert.equal(app.errors.length, 0, `unexpected app errors: ${app.errors.join('; ')}`);
     } finally {
@@ -288,7 +292,9 @@ results.push(
       assert.equal(document.getElementById('param-temp')?.textContent, '90°C', 'custom 90°C must not drift when switching to dark');
       assert.equal(vm.runInContext(`state.customTemp`, ctx), 90);
       const barsDark = document.getElementById('honest-range-bars-host')?.innerHTML || '';
-      assert.match(barsDark, /自訂 · 建議 85°C（差 \+5°C）/, 'must show recommended 85°C and +5°C diff');
+      assert.match(barsDark, /自訂 \+5°/, 'must show concise +5° custom status');
+      assert.match(barsDark, /class="honest-out-tag">帶外</, 'out-of-band must use neutral amber 帶外 tag');
+      assert.doesNotMatch(barsDark, /超出常見範圍|text-red-600/, 'red out-of-range wording must be retired');
       assert.match(barsDark, /onclick="resetCustomTemp\(\)"[^>]*>還原建議</, 'must render one-click restore button for temp');
 
       // Click restore -> snaps back to recommended 85°C
@@ -304,7 +310,7 @@ results.push(
         selectRoast('dark');
       `, ctx);
       assert.equal(document.getElementById('param-temp')?.textContent, '90°C', 'four_six roast switch must preserve custom temp');
-      assert.match(document.getElementById('honest-range-bars-host')?.innerHTML || '', /自訂 · 建議 83°C（差 \+7°C）/);
+      assert.match(document.getElementById('honest-range-bars-host')?.innerHTML || '', /自訂 \+7°/);
 
       // Custom ratio, grind & time persist across dose change and each has one-click restore
       vm.runInContext(`
@@ -320,9 +326,9 @@ results.push(
       assert.equal(vm.runInContext(`state.effectiveGrind`, ctx), '中細研磨', 'custom grind preserved across dose change');
       assert.equal(vm.runInContext(`totalBrewSeconds`, ctx), 175, 'custom time preserved across dose change');
       const bars30 = document.getElementById('honest-range-bars-host')?.innerHTML || '';
-      assert.match(bars30, /自訂 · 建議 1:15（差 \+1）/);
-      assert.match(bars30, /自訂 · 建議 中粗研磨（細 2 階）/);
-      assert.match(bars30, /自訂 · 建議 3:00（差 -5s）/);
+      assert.match(bars30, /自訂 \+1/);
+      assert.match(bars30, /自訂 細2階/);
+      assert.match(bars30, /自訂 -5s/);
       assert.match(bars30, /onclick="resetCustomRatio\(\)"/);
       assert.match(bars30, /onclick="resetCustomGrind\(\)"/);
       assert.match(bars30, /onclick="resetCustomTime\(\)"/);
@@ -348,14 +354,14 @@ results.push(
     try {
       const { ctx, document } = app;
 
-      // Verify three distinct source tiers appear appropriately
+      // Verify three distinct concise 2-char source tiers appear appropriately
       vm.runInContext(`selectMethod('four_six'); selectRoast('medium'); onDoseCommit(20);`, ctx);
       assert.match(document.getElementById('honest-range-bars-host')?.textContent || '', /原版 ·/);
 
       vm.runInContext(`selectMethod('three_stage'); selectRoast('dark'); onDoseCommit(15);`, ctx);
       const ts15Text = document.getElementById('honest-range-bars-host')?.textContent || '';
-      assert.match(ts15Text, /BrewCraft 綜合起始建議/);
-      assert.match(ts15Text, /常見起始 ·/);
+      assert.match(ts15Text, /綜合 ·/);
+      assert.match(ts15Text, /常見 ·/);
 
       // Anti-double-deduction: brew 30g three_stage dark (recommended: 85°C, 中粗研磨, 180s),
       // record '苦乾' (suggests grind_coarser). Applying suggestion must step ONCE from 中粗研磨 -> 偏粗研磨,
@@ -489,6 +495,115 @@ results.push(
           }
         }
       }
+      assert.equal(app.errors.length, 0, `unexpected app errors: ${app.errors.join('; ')}`);
+    } finally {
+      app.destroy();
+    }
+  })
+);
+
+// ---------------------------------------------------------------------------
+// 8. UI Polish: Legend removed, 0 normal chips, transient chip <=16 chars, basis drawer <=30 chars,
+//    no duplicate reset btn, compact bean bar above roast inside card, roast override & timer-lock
+// ---------------------------------------------------------------------------
+results.push(
+  runSuite('8. UI Polish: streamlined finetune copy, compact bean bar above roast & timer-lock', () => {
+    const html = fs.readFileSync(path.join(REPO_ROOT, 'index.html'), 'utf8');
+
+    // (a) Legend sentence removed, red out-of-range wording removed, duplicate apply-original-config-btn removed
+    assert.equal(html.includes('粗線＝建議範圍，圓點＝你的選擇（超出僅提示不禁止）'), false, 'legend sentence must be removed');
+    assert.equal(html.includes('超出常見範圍'), false, 'red out-of-range wording must be retired');
+    assert.equal(html.includes('id="apply-original-config-btn"'), false, 'duplicate apply-original-config-btn must be removed');
+    assert.match(html, /還原推薦/, '還原推薦 button must remain');
+
+    // (b) Bean bar exists ONCE, inside "今天喝什麼" card and ABOVE roast-stage, NOT in old spot between finetune & hero
+    const beanWrapMatches = html.match(/id="l1-bean-bar-wrap"/g) || [];
+    assert.equal(beanWrapMatches.length, 1, 'must have exactly one #l1-bean-bar-wrap (no duplicate entry)');
+    const cardIdx = html.indexOf('今天喝什麼');
+    const beanIdx = html.indexOf('id="l1-bean-bar-wrap"');
+    const roastIdx = html.indexOf('id="roast-stage"');
+    const fineTuneIdx = html.indexOf('id="finetune-accordion"');
+    const heroIdx = html.indexOf('id="l1-hero-card"');
+    assert.ok(cardIdx > 0 && beanIdx > cardIdx && beanIdx < roastIdx, 'bean bar must sit inside 今天喝什麼 card above roast-stage');
+    assert.ok(roastIdx < fineTuneIdx && fineTuneIdx < heroIdx, 'order must be bean -> roast -> method/dose -> finetune -> hero');
+    const betweenFineTuneAndHero = html.slice(fineTuneIdx, heroIdx);
+    assert.equal(betweenFineTuneAndHero.includes('l1-bean-bar'), false, 'old bean bar slot between finetune and hero must be gone');
+
+    // (c) Bean bar CSS: <=48px height, single-line truncation, floating overlay menu
+    assert.match(html, /\.l1-bean-bar\s*\{[^}]*height:\s*44px;[^}]*max-height:\s*48px;/, 'bean bar height must be <=48px');
+    assert.match(html, /\.l1-bean-bar-name\s*\{[^}]*white-space:\s*nowrap;[^}]*text-overflow:\s*ellipsis;/, 'bean name must truncate single-line');
+    assert.match(html, /\.l1-bean-switcher-menu\s*\{[^}]*position:\s*absolute;/, 'bean switcher menu must float without pushing layout');
+
+    const app = loadBrewCraftApp();
+    try {
+      const { ctx, document } = app;
+
+      // (d) Normal state has 0 why chips
+      const initialChips = document.getElementById('finetune-why-chips')?.querySelectorAll('.finetune-why-chip') || [];
+      assert.equal(initialChips.length, 0, 'normal initial state must render 0 why chips');
+
+      // Transient chip on roast change moving band: <=1 chip and <=16 chars
+      vm.runInContext(`selectMethod('three_stage'); onDoseCommit(15); selectRoast('light');`, ctx);
+      const transChips = document.getElementById('finetune-why-chips')?.querySelectorAll('.finetune-why-chip') || [];
+      assert.equal(transChips.length, 1, 'roast change moving temp band must show at most 1 transient chip');
+      assert.ok(transChips[0].textContent.length <= 16, `transient chip "${transChips[0].textContent}" must be <=16 chars`);
+
+      // Basis drawer collapsed by default, every item <=30 chars
+      const basisDetails = document.getElementById('finetune-basis-details');
+      assert.ok(basisDetails, '#finetune-basis-details must exist');
+      assert.equal(Boolean(basisDetails.open), false, '建議依據 must be collapsed by default');
+      const basisItems = Array.from(document.getElementById('finetune-basis-list')?.querySelectorAll('li') || []);
+      assert.ok(basisItems.length >= 3, '建議依據 must contain linkage reasons');
+      for (const li of basisItems) {
+        assert.ok(li.textContent.length <= 30, `basis line "${li.textContent}" must be <=30 chars`);
+      }
+
+      // (e) Bean bar content: no rating/cup count on bar, roast override shows 豆標○焙 without unselecting bean
+      vm.runInContext(`selectActiveBeanFromL1('bean_default_pink_bomb');`, ctx); // light roast bean
+      const barHtmlLight = document.getElementById('l1-bean-bar')?.innerHTML || '';
+      assert.match(barHtmlLight, /耶加雪菲 粉紅炸彈/);
+      assert.match(barHtmlLight, /換豆/);
+      assert.doesNotMatch(barHtmlLight, /★|已沖/, 'bean bar must not display rating or cup count');
+      assert.doesNotMatch(barHtmlLight, /豆標/, 'matching roast must not show override hint');
+
+      // Manually override roast to dark -> keeps bean selected, does NOT mutate bean card, shows 豆標淺焙
+      vm.runInContext(`selectRoast('dark');`, ctx);
+      assert.equal(vm.runInContext(`state.selectedBeanId`, ctx), 'bean_default_pink_bomb', 'roast override must keep bean selected');
+      const beanRoastInStore = vm.runInContext(`getSavedBeans().find(b => b.id === 'bean_default_pink_bomb')?.roastLevel`, ctx);
+      assert.equal(beanRoastInStore, 'light', 'roast override must NOT write back to bean card');
+      assert.match(document.getElementById('l1-bean-bar')?.innerHTML || '', /豆標淺焙/, 'mismatched roast must show 豆標淺焙 hint');
+
+      // (f) Esc closes bean switcher menu
+      vm.runInContext(`toggleL1BeanSwitcher();`, ctx);
+      const menu = document.getElementById('l1-bean-switcher-menu');
+      assert.equal(menu.classList.contains('hidden'), false, 'bean switcher menu must open');
+      document.dispatchEvent({ type: 'keydown', key: 'Escape', defaultPrevented: false, preventDefault() { this.defaultPrevented = true; } });
+      assert.equal(menu.classList.contains('hidden'), true, 'Esc must close bean switcher menu');
+
+      // (g) data-timer-lock locks bean bar (running & paused) and closes open switcher when brew starts
+      const beanWrap = document.getElementById('l1-bean-bar-wrap');
+      assert.equal(beanWrap?.getAttribute('data-timer-lock'), 'true', '#l1-bean-bar-wrap must carry data-timer-lock="true"');
+      vm.runInContext(`toggleL1BeanSwitcher();`, ctx);
+      assert.equal(menu.classList.contains('hidden'), false, 'menu open before brew start');
+      const t0 = vm.runInContext(`getBrewClockNowMs()`, ctx);
+      vm.runInContext(`startBrewTimerNow(${t0});`, ctx);
+      assert.equal(menu.classList.contains('hidden'), true, 'starting brew must close open bean switcher menu');
+      assert.equal(beanWrap.getAttribute('aria-disabled'), 'true', 'running brew must lock bean bar');
+      vm.runInContext(`selectActiveBeanFromL1(null); toggleL1BeanSwitcher();`, ctx);
+      assert.equal(vm.runInContext(`state.selectedBeanId`, ctx), 'bean_default_pink_bomb', 'brew lock must block bean change');
+      assert.equal(menu.classList.contains('hidden'), true, 'brew lock must block opening bean switcher');
+
+      // Paused brew keeps bean bar locked
+      vm.runInContext(`tickBrewClock(${t0} + 5000); toggleTimer();`, ctx);
+      assert.equal(vm.runInContext(`timerRunning`, ctx), false);
+      assert.equal(beanWrap.getAttribute('aria-disabled'), 'true', 'paused brew must keep bean bar locked');
+      vm.runInContext(`selectActiveBeanFromL1(null);`, ctx);
+      assert.equal(vm.runInContext(`state.selectedBeanId`, ctx), 'bean_default_pink_bomb', 'paused brew lock must block bean change');
+
+      // Reset unlocks bean bar
+      vm.runInContext(`resetTimer();`, ctx);
+      assert.equal(beanWrap.getAttribute('aria-disabled'), 'false', 'reset must unlock bean bar');
+
       assert.equal(app.errors.length, 0, `unexpected app errors: ${app.errors.join('; ')}`);
     } finally {
       app.destroy();
