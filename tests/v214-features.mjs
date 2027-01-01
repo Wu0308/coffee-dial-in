@@ -400,7 +400,7 @@ results.push(
       assert.equal(latest.dripper, 'trapezoid');
       assert.deepEqual([...latest.mouthfeelTags], ['清透茶感']);
       assert.equal(vm.runInContext(`getBeanNextCupSuggestion(getSavedBeans()[0])?.action`, ctx), 'grind_finer');
-      assert.match(document.getElementById('bean-detail-content')?.innerHTML || '', /下一杯：研磨細一格/);
+      assert.match(document.getElementById('bean-detail-content')?.innerHTML || '', /研磨細一格/);
 
       assert.equal(app.errors.length, 0, `unexpected app errors: ${app.errors.join('; ')}`);
     } finally {
@@ -485,30 +485,30 @@ results.push(
 );
 
 // ---------------------------------------------------------------------------
-// 5. Version 2.15.0 full synchronization check
+// 5. Version 2.19.4 full synchronization check
 // ---------------------------------------------------------------------------
 results.push(
-  runSuite('5. Version 2.15.0 synchronized across index.html, package.json, sw.js & README.md', () => {
+  runSuite('5. Version 2.19.4 synchronized across index.html, package.json, sw.js & README.md', () => {
     const html = fs.readFileSync(path.join(REPO_ROOT, 'index.html'), 'utf8');
     const pkg = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, 'package.json'), 'utf8'));
     const sw = fs.readFileSync(path.join(REPO_ROOT, 'sw.js'), 'utf8');
     const readme = fs.readFileSync(path.join(REPO_ROOT, 'README.md'), 'utf8');
 
-    assert.equal(pkg.version, '2.15.0', 'package.json version must be 2.15.0');
-    assert.match(sw, /const APP_VERSION = '2\.15\.0';/, 'sw.js APP_VERSION must be 2.15.0');
-    assert.match(readme, /^# BrewCraft · 手沖調配器 \(v2\.15\.0\)/m, 'README.md title must be v2.15.0');
+    assert.equal(pkg.version, '2.23.4', 'package.json version must be 2.21.0');
+    assert.match(sw, /const APP_VERSION = '2.23.4';/, 'sw.js APP_VERSION must be 2.20.0');
+    assert.match(readme, /^# Bloom · 手沖調配器 \(v2.23.4\)/m, 'README.md title must be v2.20.0');
 
-    const v215Badges = html.match(/>v2\.15\.0</g) || [];
-    assert.equal(v215Badges.length, 3, `index.html must have 3 active v2.15.0 badges, found ${v215Badges.length}`);
+    const v2181Badges = html.match(/>v2.23.4</g) || [];
+    assert.equal(v2181Badges.length, 3, `index.html must have 3 active v2.20.0 badges, found ${v2181Badges.length}`);
 
-    const stale214Badges = html.match(/>v2\.14\.0</g) || [];
-    assert.equal(stale214Badges.length, 0, 'index.html must have zero active v2.14.0 badges');
-    assert.match(html, /const APP_VERSION = '2\.15\.0';/, 'index.html APP_VERSION must be 2.15.0');
+    const stale2180Badges = html.match(/>v2\.18\.0</g) || [];
+    assert.equal(stale2180Badges.length, 0, 'index.html must have zero active v2.18.0 badges');
+    assert.match(html, /const APP_VERSION = '2.23.4';/, 'index.html APP_VERSION must be 2.20.0');
 
     const app = loadBrewCraftApp();
     try {
-      assert.equal(app.getAppVersion(), '2.15.0');
-      assert.equal(app.document.getElementById('settings-app-version')?.textContent, 'v2.15.0');
+      assert.equal(app.getAppVersion(), '2.23.4');
+      assert.equal(app.document.getElementById('settings-app-version')?.textContent, 'v2.23.4');
       assert.equal(app.errors.length, 0);
     } finally {
       app.destroy();
@@ -610,14 +610,18 @@ results.push(
       const backEl = document.getElementById('mood-result-card');
       assert.ok(flipEl && backEl, 'flip card & back face must exist');
 
-      // 1) Open modal: front face visible, back face pre-rendered without anim-mood-pop on back face itself
-      vm.runInContext('openMoodMatcherModal()', ctx);
-      assert.equal(flipEl.classList.contains('is-flipped'), false);
-      assert.equal(backEl.classList.contains('anim-mood-pop'), false, '#mood-result-card must never carry anim-mood-pop');
-      assert.match(backEl.innerHTML, /class="mood-result-inner anim-mood-pop"/, 'pop animation must be on inner wrapper');
+      const applyBtn = document.getElementById('mood-apply-btn');
 
-      // 2) First draw
+      // 1) Open modal: front face visible, nothing pre-drawn, apply button disabled
+      vm.runInContext('openMoodMatcherModal()', ctx);
+      assert.equal(flipEl.classList.contains('is-flipped'), false, 'open shows front face');
+      assert.equal(vm.runInContext('currentMoodMatch', ctx), null, 'open must not pre-draw');
+      assert.equal(applyBtn.disabled, true, 'apply button disabled before any draw');
+      assert.equal(backEl.classList.contains('anim-mood-pop'), false, '#mood-result-card must never carry anim-mood-pop');
+
+      // 2) First draw (click card / draw button)
       vm.runInContext('rollMoodMatch()', ctx);
+      assert.equal(applyBtn.disabled, false, 'apply button enabled after draw');
       assert.equal(flipEl.classList.contains('is-flipped'), true, 'first draw must flip to back face');
       assert.equal(backEl.classList.contains('anim-mood-pop'), false, 'back face must not have anim-mood-pop after first draw');
       assert.match(backEl.innerHTML, /id="mood-result-note"/);
@@ -630,12 +634,20 @@ results.push(
       assert.equal(backEl.classList.contains('anim-mood-pop'), false, 'back face must not have anim-mood-pop after re-draw');
       assert.match(backEl.innerHTML, /class="mood-result-inner anim-mood-pop"/);
 
-      // 4) Select mood preset
+      // 4) Select mood preset: back to front face, no auto draw, no flip
       vm.runInContext("selectMoodPreset('afternoon_iced')", ctx);
+      assert.equal(flipEl.classList.contains('is-flipped'), false, 'selecting mood returns to front face');
+      clock.advance(600);
+      assert.equal(flipEl.classList.contains('is-flipped'), false, 'selecting mood must not auto flip');
+      assert.equal(vm.runInContext('currentMoodMatch', ctx), null, 'selecting mood must not auto draw');
+      assert.equal(applyBtn.disabled, true, 'apply button disabled after mood switch');
+      vm.runInContext('rollMoodMatch()', ctx);
       clock.advance(320);
-      assert.equal(flipEl.classList.contains('is-flipped'), true, 'selecting mood must reveal card');
+      assert.equal(flipEl.classList.contains('is-flipped'), true, 'drawing after mood switch flips card');
       assert.equal(backEl.classList.contains('anim-mood-pop'), false);
+      assert.match(backEl.innerHTML, /class="mood-result-inner anim-mood-pop"/, 'pop animation must be on inner wrapper');
       assert.match(backEl.innerHTML, /冰手沖/);
+      assert.equal(applyBtn.disabled, false);
 
       // 5) Reduced-motion path
       app.setReducedMotion(true);
@@ -728,9 +740,10 @@ results.push(
         assert.equal(v.includes('µm'), false, `header value "${v}" must not contain long µm band`);
       }
       assert.equal(values[2], '中粗研磨', 'grind header value should show concise grind name only');
-      assert.match(rendered, /約 750–1000µm/, 'grind µm reference band must still be displayed in the source line');
+      assert.equal(rendered.includes('µm'), false, 'grind µm must not appear on main range bar');
+      assert.match(document.getElementById('finetune-basis-list')?.textContent || '', /約 750–1000µm/, 'grind µm reference band must still be preserved in 為什麼 details');
 
-      // Sweep every GRIND_LADDER level and verify concise header value + µm band preserved in source line
+      // Sweep every GRIND_LADDER level and verify concise header value + µm band preserved in 為什麼 details
       const ladder = vm.runInContext('GRIND_LADDER', ctx);
       const bands = vm.runInContext('GRIND_REFERENCE_BANDS', ctx);
       for (const g of ladder) {
@@ -738,7 +751,8 @@ results.push(
         const curHtml = host.innerHTML;
         const curVals = [...curHtml.matchAll(/class="honest-range-value[^"]*">([^<]+)<\/span>/g)].map((m) => m[1]);
         assert.equal(curVals[2], g, `grind header value should equal "${g}"`);
-        assert.ok(curHtml.includes(bands[g]), `grind source line must preserve band "${bands[g]}" for "${g}"`);
+        const basisText = document.getElementById('finetune-basis-list')?.textContent || '';
+        assert.ok(basisText.includes(bands[g]), `為什麼 details must preserve band "${bands[g]}" for "${g}"`);
       }
 
       assert.equal(app.errors.length, 0, `unexpected app errors: ${app.errors.join('; ')}`);

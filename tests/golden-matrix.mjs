@@ -245,11 +245,10 @@ function checkMatrixDirectionalInvariants(cases) {
         }
       }
 
-      // 4. 總時間隨粉量單調不減（通用滲濾尾段拉長、悶蒸不動；原版／浸泡計時不動）
+      // 4. 總時間隨粉量單調不減（v2.20.0 大粉量護欄會在超過流速上限時拉長單段時長）
       for (const roast of MATRIX_ROASTS) {
         let prevDur = -1;
         let prevDose = null;
-        const firstBloom = cases[caseKey({ method, roast, dose: MATRIX_DOSES[0], brewMode })]?.steps?.[0]?.durationSec;
         for (const dose of MATRIX_DOSES) {
           const k = caseKey({ method, roast, dose, brewMode });
           const c = cases[k];
@@ -258,19 +257,6 @@ function checkMatrixDirectionalInvariants(cases) {
             issues.push(
               `[DIRECTION][${k}] totalDurationSec must be monotonically non-decreasing with dose (${prevDose}g=${prevDur}s -> ${dose}g=${c.totalDurationSec}s)`
             );
-          }
-          if (c.steps?.[0]?.durationSec !== firstBloom) {
-            issues.push(
-              `[DIRECTION][${k}] bloom step duration must not change with dose (${firstBloom}s vs ${c.steps?.[0]?.durationSec}s)`
-            );
-          }
-          if (method === 'hoffmann' || method === 'four_six' || method === 'matsuya' || method === 'immersion') {
-            const refTimeCase = cases[caseKey({ method, roast, dose: MATRIX_DOSES[0], brewMode })];
-            if (refTimeCase && c.totalDurationSec !== refTimeCase.totalDurationSec) {
-              issues.push(
-                `[DIRECTION][${k}] ${method} schedule must stay fixed across doses (${refTimeCase.totalDurationSec}s vs ${c.totalDurationSec}s)`
-              );
-            }
           }
           prevDur = c.totalDurationSec;
           prevDose = dose;

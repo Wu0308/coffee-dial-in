@@ -1,5 +1,6 @@
-const APP_VERSION = '2.15.0';
-const CACHE_PREFIX = 'brewcraft-cache-';
+const APP_VERSION = '2.23.4';
+const CACHE_PREFIX = 'bloom-cache-';
+const LEGACY_CACHE_PREFIX = 'brewcraft-cache-';
 const CACHE_NAME = `${CACHE_PREFIX}v${APP_VERSION}`;
 
 const PRECACHE_ASSETS = [
@@ -10,7 +11,15 @@ const PRECACHE_ASSETS = [
   './favicon.png',
   './icon-192.png',
   './icon-512.png',
-  './apple-touch-icon.png'
+  './icon-maskable-192.png',
+  './icon-maskable-512.png',
+  './apple-touch-icon.png',
+  './splash-bean.webp',
+  './splash-bean-fill.webp',
+  './splash-left.webp',
+  './splash-right.webp',
+  './splash-smile.webp',
+  './splash-logo.webp'
 ];
 
 self.addEventListener('install', (event) => {
@@ -38,7 +47,7 @@ self.addEventListener('activate', (event) => {
     caches.keys().then((keys) =>
       Promise.all(
         keys
-          .filter((key) => key.startsWith(CACHE_PREFIX) && key !== CACHE_NAME)
+          .filter((key) => (key.startsWith(CACHE_PREFIX) || key.startsWith(LEGACY_CACHE_PREFIX)) && key !== CACHE_NAME)
           .map((key) => caches.delete(key))
       )
     ).then(() => self.clients.claim())
