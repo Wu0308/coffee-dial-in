@@ -10,7 +10,7 @@
 | --- | --- | --- | --- |
 | **計時器主迴圈** | `timerInterval = setInterval(onTimerTick, 200)`（5 Hz） | `Date.now()` 牆鐘（每 tick 重複呼叫 2–3 次） | 1. 200ms 輪詢未與螢幕 VSync 對齊，流速曲線游標以 5 fps 跳動。<br>2. `Date.now()` 非單調時鐘，易受系統校時跳動。<br>3. 單一 tick 內多次重讀 `Date.now()`，三視覺拿到不同毫秒值。 |
 | **沖煮前 3 秒倒數** | `brewCountdownTimer = setInterval(..., 1000)` | 獨立 1000ms interval | 與主計時器分離，受事件迴圈排程累積誤差影響。 |
-| **流速曲線** (`#zen-water-curve-svg`) | `updateWaterCurvePlayback()` → `updateZenWaterCurvePlayback()` | 連續浮點 `liveSec` + `effectivePourSec` | 每 200ms 重寫整塊 `innerHTML`（無謂 DOM 重建）；與剖視圖/俯視導引盤使用不同注水窗邊界。 |
+| **流速曲線** (`#zen-water-curve-svg`) | `updateZenWaterCurvePlayback()` | 連續浮點 `liveSec` + `effectivePourSec` | 每 200ms 重寫整塊 `innerHTML`（無謂 DOM 重建）；與剖視圖/俯視導引盤使用不同注水窗邊界。 |
 | **沖煮剖視圖** (`#zen-dripper-host`) | `applyMorphingDripperState('zen', ...)` + 7 組獨立 CSS `@keyframes` (`directorStreamFlow` 0.55s, `directorDropFall` 1.15s, `directorBloomExpand` 2.2s, `streamDown` 0.8s, `steamRise` 2.2–2.8s, `iceBob` 3.2/3.8s) + 6 組 CSS `transition` (0.25–0.45s) | 整數 `timerSeconds` + 整數 `tPour` + 獨立 CSS 動畫時間軸 | 1. **注停邊界分裂**：流速曲線以 `effectivePourSec = amount / flowRate` 切換注水/停壺，剖視圖卻以 `Math.floor(timerSec - startSec) < tPour` 切換，導致「曲線已停壺 0.0 g/s 但剖視圖仍在注水」或反向錯位；且四六法最後一注 `amount > 0` 標為 `drain_rest` 時 `resolveLiveStepDirective` 短路，造成注水窗內曲線爬升但剖視/導引盤仍停在「停壺落水」。<br>2. **延遲落後**：液面 `transition: y 0.45s ease` 與粉層 `transition: d 0.42s` 落後流速曲線近半秒。<br>3. **獨立 CSS 時鐘**：水流、點滴、悶蒸膨脹、蒸氣、冰塊皆依節點插入時刻各自起跑，跳段或前景回復時與沖煮時間脫鉤。 |
 | **俯視導引盤** (`#zen-choreography-host`) | `updateChoreographyRing()` + 8 組獨立 CSS `@keyframes` (`choreoRotate` 1.6–2.8s, `choreoSpiralRadius` 4.8s, `choreoBloomRadius` 5.6s, `choreoVigorousRadius` 3.2s, `choreoCenterPulse` 1.5s, `choreoDripRipple` 1.6s, `choreoDrainContract` 2.4s, `choreoSteepBreath` 2.6s) | 整數 `timerSeconds` + 整數 `tPour` + 獨立 CSS 動畫時間軸 | 1. 同剖視圖，注停邊界與流速曲線錯位。<br>2. 繞圈角度與半徑依瀏覽器 CSS 時間軸各自運行，非由沖煮經過時間驅動。 |
 | **圓形進度環** (`#zen-progress-ring-arc`) | `updateZenProgressRing()` + CSS `transition: stroke-dashoffset 0.45s` | 連續 `liveSec` + CSS 0.45s 補間 | 0.45s 補間在 60fps 逐幀更新時會持續重啟並使進度環落後流速曲線游標。 |
@@ -22,7 +22,7 @@
 | 首頁手法剖視輪播 (`methodCutawayLoop`) | 獨立 `methodCutawayRAF` (`performance.now()`) | 6 張手法預覽卡片展示用，已有 `prefers-reduced-motion: reduce` 停跑與 `change` 監聽，屬首頁決策區。 |
 | 首頁按住烘焙 (`roastHoldTick`) | 互動期 `roastHoldRAF` | 僅在按住烘焙豆子手勢期間啟動，放開即 `cancelAnimationFrame`。 |
 | 一次性 UI 回饋 | `setTimeout` / 單次 `requestAnimationFrame` | Toast 進退場 (`showBrewNotice`)、Zen 進場 850ms class 清理、兩段式重設 3s 逾時、靈感翻牌、震動視覺降級脈動、參數自動儲存 debounce 等。 |
-| 歷史遺留常數 (`STEP_ANIMATION_SVGS`) | 靜態字串表（無執行期引用） | 本批維持不動，避免越界變動。 |
+| 歷史遺留常數（原 `STEP_ANIMATION_SVGS`） | 靜態字串表（已於 v2.17 死碼清理移除） | 已移除。 |
 
 ---
 

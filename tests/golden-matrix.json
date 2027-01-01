@@ -507,9 +507,9 @@
           "startSec": 0,
           "endSec": 45,
           "durationSec": 45,
-          "pourDurationSec": 27,
+          "pourDurationSec": 24,
           "flowType": "medium",
-          "flowRateGps": 3.3
+          "flowRateGps": 3.8
         },
         {
           "index": 2,
@@ -519,9 +519,9 @@
           "startSec": 45,
           "endSec": 90,
           "durationSec": 45,
-          "pourDurationSec": 27,
+          "pourDurationSec": 24,
           "flowType": "medium",
-          "flowRateGps": 3.3
+          "flowRateGps": 3.8
         },
         {
           "index": 3,
@@ -531,9 +531,9 @@
           "startSec": 90,
           "endSec": 135,
           "durationSec": 45,
-          "pourDurationSec": 19,
+          "pourDurationSec": 17,
           "flowType": "fast",
-          "flowRateGps": 4.7
+          "flowRateGps": 5.3
         },
         {
           "index": 4,
@@ -543,9 +543,9 @@
           "startSec": 135,
           "endSec": 180,
           "durationSec": 45,
-          "pourDurationSec": 19,
+          "pourDurationSec": 17,
           "flowType": "fast",
-          "flowRateGps": 4.7
+          "flowRateGps": 5.3
         },
         {
           "index": 5,
@@ -555,9 +555,9 @@
           "startSec": 180,
           "endSec": 210,
           "durationSec": 30,
-          "pourDurationSec": 19,
+          "pourDurationSec": 17,
           "flowType": "fast",
-          "flowRateGps": 4.7
+          "flowRateGps": 5.3
         }
       ]
     },
@@ -583,9 +583,9 @@
           "startSec": 0,
           "endSec": 45,
           "durationSec": 45,
-          "pourDurationSec": 16,
+          "pourDurationSec": 14,
           "flowType": "medium",
-          "flowRateGps": 3.4
+          "flowRateGps": 3.9
         },
         {
           "index": 2,
@@ -595,9 +595,9 @@
           "startSec": 45,
           "endSec": 90,
           "durationSec": 45,
-          "pourDurationSec": 16,
+          "pourDurationSec": 14,
           "flowType": "medium",
-          "flowRateGps": 3.4
+          "flowRateGps": 3.9
         },
         {
           "index": 3,
@@ -607,9 +607,9 @@
           "startSec": 90,
           "endSec": 135,
           "durationSec": 45,
-          "pourDurationSec": 11,
+          "pourDurationSec": 10,
           "flowType": "fast",
-          "flowRateGps": 4.9
+          "flowRateGps": 5.4
         },
         {
           "index": 4,
@@ -619,9 +619,9 @@
           "startSec": 135,
           "endSec": 180,
           "durationSec": 45,
-          "pourDurationSec": 11,
+          "pourDurationSec": 10,
           "flowType": "fast",
-          "flowRateGps": 4.9
+          "flowRateGps": 5.4
         },
         {
           "index": 5,
@@ -631,9 +631,9 @@
           "startSec": 180,
           "endSec": 210,
           "durationSec": 30,
-          "pourDurationSec": 11,
+          "pourDurationSec": 10,
           "flowType": "fast",
-          "flowRateGps": 4.9
+          "flowRateGps": 5.4
         }
       ]
     },
@@ -1115,9 +1115,9 @@
           "startSec": 0,
           "endSec": 45,
           "durationSec": 45,
-          "pourDurationSec": 27,
+          "pourDurationSec": 24,
           "flowType": "medium",
-          "flowRateGps": 3.3
+          "flowRateGps": 3.8
         },
         {
           "index": 2,
@@ -1127,9 +1127,9 @@
           "startSec": 45,
           "endSec": 90,
           "durationSec": 45,
-          "pourDurationSec": 27,
+          "pourDurationSec": 24,
           "flowType": "medium",
-          "flowRateGps": 3.3
+          "flowRateGps": 3.8
         },
         {
           "index": 3,
@@ -1139,9 +1139,9 @@
           "startSec": 90,
           "endSec": 135,
           "durationSec": 45,
-          "pourDurationSec": 19,
+          "pourDurationSec": 17,
           "flowType": "fast",
-          "flowRateGps": 4.7
+          "flowRateGps": 5.3
         },
         {
           "index": 4,
@@ -1151,9 +1151,9 @@
           "startSec": 135,
           "endSec": 180,
           "durationSec": 45,
-          "pourDurationSec": 19,
+          "pourDurationSec": 17,
           "flowType": "fast",
-          "flowRateGps": 4.7
+          "flowRateGps": 5.3
         },
         {
           "index": 5,
@@ -1163,9 +1163,9 @@
           "startSec": 180,
           "endSec": 210,
           "durationSec": 30,
-          "pourDurationSec": 19,
+          "pourDurationSec": 17,
           "flowType": "fast",
-          "flowRateGps": 4.7
+          "flowRateGps": 5.3
         }
       ]
     },
@@ -1191,9 +1191,9 @@
           "startSec": 0,
           "endSec": 45,
           "durationSec": 45,
-          "pourDurationSec": 16,
+          "pourDurationSec": 14,
           "flowType": "medium",
-          "flowRateGps": 3.4
+          "flowRateGps": 3.9
         },
         {
           "index": 2,
@@ -1203,9 +1203,9 @@
           "startSec": 45,
           "endSec": 90,
           "durationSec": 45,
-          "pourDurationSec": 16,
+          "pourDurationSec": 14,
           "flowType": "medium",
-          "flowRateGps": 3.4
+          "flowRateGps": 3.9
         },
         {
           "index": 3,
@@ -1215,9 +1215,9 @@
           "startSec": 90,
           "endSec": 135,
           "durationSec": 45,
-          "pourDurationSec": 11,
+          "pourDurationSec": 10,
           "flowType": "fast",
-          "flowRateGps": 4.9
+          "flowRateGps": 5.4
         },
         {
           "index": 4,
@@ -1227,9 +1227,9 @@
           "startSec": 135,
           "endSec": 180,
           "durationSec": 45,
-          "pourDurationSec": 11,
+          "pourDurationSec": 10,
           "flowType": "fast",
-          "flowRateGps": 4.9
+          "flowRateGps": 5.4
         },
         {
           "index": 5,
@@ -1239,9 +1239,9 @@
           "startSec": 180,
           "endSec": 210,
           "durationSec": 30,
-          "pourDurationSec": 11,
+          "pourDurationSec": 10,
           "flowType": "fast",
-          "flowRateGps": 4.9
+          "flowRateGps": 5.4
         }
       ]
     },
@@ -1723,9 +1723,9 @@
           "startSec": 0,
           "endSec": 45,
           "durationSec": 45,
-          "pourDurationSec": 27,
+          "pourDurationSec": 24,
           "flowType": "medium",
-          "flowRateGps": 3.3
+          "flowRateGps": 3.8
         },
         {
           "index": 2,
@@ -1735,9 +1735,9 @@
           "startSec": 45,
           "endSec": 90,
           "durationSec": 45,
-          "pourDurationSec": 27,
+          "pourDurationSec": 24,
           "flowType": "medium",
-          "flowRateGps": 3.3
+          "flowRateGps": 3.8
         },
         {
           "index": 3,
@@ -1747,9 +1747,9 @@
           "startSec": 90,
           "endSec": 135,
           "durationSec": 45,
-          "pourDurationSec": 19,
+          "pourDurationSec": 17,
           "flowType": "fast",
-          "flowRateGps": 4.7
+          "flowRateGps": 5.3
         },
         {
           "index": 4,
@@ -1759,9 +1759,9 @@
           "startSec": 135,
           "endSec": 180,
           "durationSec": 45,
-          "pourDurationSec": 19,
+          "pourDurationSec": 17,
           "flowType": "fast",
-          "flowRateGps": 4.7
+          "flowRateGps": 5.3
         },
         {
           "index": 5,
@@ -1771,9 +1771,9 @@
           "startSec": 180,
           "endSec": 210,
           "durationSec": 30,
-          "pourDurationSec": 19,
+          "pourDurationSec": 17,
           "flowType": "fast",
-          "flowRateGps": 4.7
+          "flowRateGps": 5.3
         }
       ]
     },
@@ -1799,9 +1799,9 @@
           "startSec": 0,
           "endSec": 45,
           "durationSec": 45,
-          "pourDurationSec": 16,
+          "pourDurationSec": 14,
           "flowType": "medium",
-          "flowRateGps": 3.4
+          "flowRateGps": 3.9
         },
         {
           "index": 2,
@@ -1811,9 +1811,9 @@
           "startSec": 45,
           "endSec": 90,
           "durationSec": 45,
-          "pourDurationSec": 16,
+          "pourDurationSec": 14,
           "flowType": "medium",
-          "flowRateGps": 3.4
+          "flowRateGps": 3.9
         },
         {
           "index": 3,
@@ -1823,9 +1823,9 @@
           "startSec": 90,
           "endSec": 135,
           "durationSec": 45,
-          "pourDurationSec": 11,
+          "pourDurationSec": 10,
           "flowType": "fast",
-          "flowRateGps": 4.9
+          "flowRateGps": 5.4
         },
         {
           "index": 4,
@@ -1835,9 +1835,9 @@
           "startSec": 135,
           "endSec": 180,
           "durationSec": 45,
-          "pourDurationSec": 11,
+          "pourDurationSec": 10,
           "flowType": "fast",
-          "flowRateGps": 4.9
+          "flowRateGps": 5.4
         },
         {
           "index": 5,
@@ -1847,9 +1847,9 @@
           "startSec": 180,
           "endSec": 210,
           "durationSec": 30,
-          "pourDurationSec": 11,
+          "pourDurationSec": 10,
           "flowType": "fast",
-          "flowRateGps": 4.9
+          "flowRateGps": 5.4
         }
       ]
     },
@@ -2331,9 +2331,9 @@
           "startSec": 0,
           "endSec": 45,
           "durationSec": 45,
-          "pourDurationSec": 27,
+          "pourDurationSec": 24,
           "flowType": "medium",
-          "flowRateGps": 3.3
+          "flowRateGps": 3.8
         },
         {
           "index": 2,
@@ -2343,9 +2343,9 @@
           "startSec": 45,
           "endSec": 90,
           "durationSec": 45,
-          "pourDurationSec": 27,
+          "pourDurationSec": 24,
           "flowType": "medium",
-          "flowRateGps": 3.3
+          "flowRateGps": 3.8
         },
         {
           "index": 3,
@@ -2355,9 +2355,9 @@
           "startSec": 90,
           "endSec": 135,
           "durationSec": 45,
-          "pourDurationSec": 19,
+          "pourDurationSec": 17,
           "flowType": "fast",
-          "flowRateGps": 4.7
+          "flowRateGps": 5.3
         },
         {
           "index": 4,
@@ -2367,9 +2367,9 @@
           "startSec": 135,
           "endSec": 180,
           "durationSec": 45,
-          "pourDurationSec": 19,
+          "pourDurationSec": 17,
           "flowType": "fast",
-          "flowRateGps": 4.7
+          "flowRateGps": 5.3
         },
         {
           "index": 5,
@@ -2379,9 +2379,9 @@
           "startSec": 180,
           "endSec": 210,
           "durationSec": 30,
-          "pourDurationSec": 19,
+          "pourDurationSec": 17,
           "flowType": "fast",
-          "flowRateGps": 4.7
+          "flowRateGps": 5.3
         }
       ]
     },
@@ -2407,9 +2407,9 @@
           "startSec": 0,
           "endSec": 45,
           "durationSec": 45,
-          "pourDurationSec": 16,
+          "pourDurationSec": 14,
           "flowType": "medium",
-          "flowRateGps": 3.4
+          "flowRateGps": 3.9
         },
         {
           "index": 2,
@@ -2419,9 +2419,9 @@
           "startSec": 45,
           "endSec": 90,
           "durationSec": 45,
-          "pourDurationSec": 16,
+          "pourDurationSec": 14,
           "flowType": "medium",
-          "flowRateGps": 3.4
+          "flowRateGps": 3.9
         },
         {
           "index": 3,
@@ -2431,9 +2431,9 @@
           "startSec": 90,
           "endSec": 135,
           "durationSec": 45,
-          "pourDurationSec": 11,
+          "pourDurationSec": 10,
           "flowType": "fast",
-          "flowRateGps": 4.9
+          "flowRateGps": 5.4
         },
         {
           "index": 4,
@@ -2443,9 +2443,9 @@
           "startSec": 135,
           "endSec": 180,
           "durationSec": 45,
-          "pourDurationSec": 11,
+          "pourDurationSec": 10,
           "flowType": "fast",
-          "flowRateGps": 4.9
+          "flowRateGps": 5.4
         },
         {
           "index": 5,
@@ -2455,9 +2455,9 @@
           "startSec": 180,
           "endSec": 210,
           "durationSec": 30,
-          "pourDurationSec": 11,
+          "pourDurationSec": 10,
           "flowType": "fast",
-          "flowRateGps": 4.9
+          "flowRateGps": 5.4
         }
       ]
     },
@@ -2867,9 +2867,9 @@
           "startSec": 0,
           "endSec": 45,
           "durationSec": 45,
-          "pourDurationSec": 27,
+          "pourDurationSec": 24,
           "flowType": "medium",
-          "flowRateGps": 3.3
+          "flowRateGps": 3.8
         },
         {
           "index": 2,
@@ -2879,9 +2879,9 @@
           "startSec": 45,
           "endSec": 90,
           "durationSec": 45,
-          "pourDurationSec": 27,
+          "pourDurationSec": 24,
           "flowType": "medium",
-          "flowRateGps": 3.3
+          "flowRateGps": 3.8
         },
         {
           "index": 3,
@@ -2891,9 +2891,9 @@
           "startSec": 90,
           "endSec": 135,
           "durationSec": 45,
-          "pourDurationSec": 28,
+          "pourDurationSec": 25,
           "flowType": "fast",
-          "flowRateGps": 4.8
+          "flowRateGps": 5.4
         },
         {
           "index": 4,
@@ -2903,9 +2903,9 @@
           "startSec": 135,
           "endSec": 180,
           "durationSec": 45,
-          "pourDurationSec": 28,
+          "pourDurationSec": 25,
           "flowType": "fast",
-          "flowRateGps": 4.8
+          "flowRateGps": 5.4
         }
       ]
     },
@@ -2931,9 +2931,9 @@
           "startSec": 0,
           "endSec": 45,
           "durationSec": 45,
-          "pourDurationSec": 16,
+          "pourDurationSec": 14,
           "flowType": "medium",
-          "flowRateGps": 3.4
+          "flowRateGps": 3.9
         },
         {
           "index": 2,
@@ -2943,9 +2943,9 @@
           "startSec": 45,
           "endSec": 90,
           "durationSec": 45,
-          "pourDurationSec": 16,
+          "pourDurationSec": 14,
           "flowType": "medium",
-          "flowRateGps": 3.4
+          "flowRateGps": 3.9
         },
         {
           "index": 3,
@@ -2955,9 +2955,9 @@
           "startSec": 90,
           "endSec": 135,
           "durationSec": 45,
-          "pourDurationSec": 17,
+          "pourDurationSec": 15,
           "flowType": "fast",
-          "flowRateGps": 4.8
+          "flowRateGps": 5.4
         },
         {
           "index": 4,
@@ -2967,9 +2967,9 @@
           "startSec": 135,
           "endSec": 180,
           "durationSec": 45,
-          "pourDurationSec": 17,
+          "pourDurationSec": 15,
           "flowType": "fast",
-          "flowRateGps": 4.8
+          "flowRateGps": 5.4
         }
       ]
     },
@@ -2985,7 +2985,7 @@
       "totalWater": 150,
       "iceWeight": 0,
       "totalLiquidMass": 150,
-      "totalDurationSec": 125,
+      "totalDurationSec": 115,
       "steps": [
         {
           "index": 1,
@@ -2993,31 +2993,31 @@
           "amount": 20,
           "cumulative": 20,
           "startSec": 0,
-          "endSec": 35,
-          "durationSec": 35,
-          "pourDurationSec": 8,
+          "endSec": 30,
+          "durationSec": 30,
+          "pourDurationSec": 9,
           "flowType": "gentle",
-          "flowRateGps": 2.5
+          "flowRateGps": 2.2
         },
         {
           "index": 2,
           "name": "持續細水注滿",
           "amount": 130,
           "cumulative": 150,
-          "startSec": 35,
-          "endSec": 105,
-          "durationSec": 70,
-          "pourDurationSec": 54,
+          "startSec": 30,
+          "endSec": 95,
+          "durationSec": 65,
+          "pourDurationSec": 65,
           "flowType": "gentle",
-          "flowRateGps": 2.4
+          "flowRateGps": 2
         },
         {
           "index": 3,
           "name": "滴濾收尾",
           "amount": 0,
           "cumulative": 150,
-          "startSec": 105,
-          "endSec": 125,
+          "startSec": 95,
+          "endSec": 115,
           "durationSec": 20,
           "pourDurationSec": 0,
           "flowType": "drain",
@@ -3037,7 +3037,7 @@
       "totalWater": 90,
       "iceWeight": 60,
       "totalLiquidMass": 150,
-      "totalDurationSec": 125,
+      "totalDurationSec": 115,
       "steps": [
         {
           "index": 1,
@@ -3045,31 +3045,31 @@
           "amount": 20,
           "cumulative": 20,
           "startSec": 0,
-          "endSec": 35,
-          "durationSec": 35,
-          "pourDurationSec": 8,
+          "endSec": 30,
+          "durationSec": 30,
+          "pourDurationSec": 9,
           "flowType": "gentle",
-          "flowRateGps": 2.5
+          "flowRateGps": 2.2
         },
         {
           "index": 2,
           "name": "持續細水注滿",
           "amount": 70,
           "cumulative": 90,
-          "startSec": 35,
-          "endSec": 105,
-          "durationSec": 70,
-          "pourDurationSec": 29,
+          "startSec": 30,
+          "endSec": 95,
+          "durationSec": 65,
+          "pourDurationSec": 65,
           "flowType": "gentle",
-          "flowRateGps": 2.4
+          "flowRateGps": 1.1
         },
         {
           "index": 3,
           "name": "滴濾收尾",
           "amount": 0,
           "cumulative": 90,
-          "startSec": 105,
-          "endSec": 125,
+          "startSec": 95,
+          "endSec": 115,
           "durationSec": 20,
           "pourDurationSec": 0,
           "flowType": "drain",
@@ -3111,9 +3111,9 @@
           "startSec": 35,
           "endSec": 105,
           "durationSec": 70,
-          "pourDurationSec": 67,
+          "pourDurationSec": 70,
           "flowType": "gentle",
-          "flowRateGps": 2.9
+          "flowRateGps": 2.8
         },
         {
           "index": 3,
@@ -3163,9 +3163,9 @@
           "startSec": 35,
           "endSec": 105,
           "durationSec": 70,
-          "pourDurationSec": 44,
+          "pourDurationSec": 70,
           "flowType": "gentle",
-          "flowRateGps": 2.4
+          "flowRateGps": 1.5
         },
         {
           "index": 3,
@@ -3203,9 +3203,9 @@
           "startSec": 0,
           "endSec": 35,
           "durationSec": 35,
-          "pourDurationSec": 17,
+          "pourDurationSec": 16,
           "flowType": "gentle",
-          "flowRateGps": 2.4
+          "flowRateGps": 2.5
         },
         {
           "index": 2,
@@ -3255,9 +3255,9 @@
           "startSec": 0,
           "endSec": 35,
           "durationSec": 35,
-          "pourDurationSec": 17,
+          "pourDurationSec": 16,
           "flowType": "gentle",
-          "flowRateGps": 2.4
+          "flowRateGps": 2.5
         },
         {
           "index": 2,
@@ -3267,9 +3267,9 @@
           "startSec": 35,
           "endSec": 105,
           "durationSec": 70,
-          "pourDurationSec": 58,
+          "pourDurationSec": 70,
           "flowType": "gentle",
-          "flowRateGps": 2.4
+          "flowRateGps": 2
         },
         {
           "index": 3,
@@ -3297,7 +3297,7 @@
       "totalWater": 450,
       "iceWeight": 0,
       "totalLiquidMass": 450,
-      "totalDurationSec": 170,
+      "totalDurationSec": 190,
       "steps": [
         {
           "index": 1,
@@ -3305,31 +3305,31 @@
           "amount": 60,
           "cumulative": 60,
           "startSec": 0,
-          "endSec": 35,
-          "durationSec": 35,
-          "pourDurationSec": 25,
+          "endSec": 40,
+          "durationSec": 40,
+          "pourDurationSec": 22,
           "flowType": "gentle",
-          "flowRateGps": 2.4
+          "flowRateGps": 2.7
         },
         {
           "index": 2,
           "name": "持續細水注滿",
           "amount": 390,
           "cumulative": 450,
-          "startSec": 35,
-          "endSec": 105,
-          "durationSec": 70,
-          "pourDurationSec": 70,
+          "startSec": 40,
+          "endSec": 125,
+          "durationSec": 85,
+          "pourDurationSec": 85,
           "flowType": "gentle",
-          "flowRateGps": 5.6
+          "flowRateGps": 4.6
         },
         {
           "index": 3,
           "name": "滴濾收尾",
           "amount": 0,
           "cumulative": 450,
-          "startSec": 105,
-          "endSec": 170,
+          "startSec": 125,
+          "endSec": 190,
           "durationSec": 65,
           "pourDurationSec": 0,
           "flowType": "drain",
@@ -3349,7 +3349,7 @@
       "totalWater": 270,
       "iceWeight": 180,
       "totalLiquidMass": 450,
-      "totalDurationSec": 170,
+      "totalDurationSec": 175,
       "steps": [
         {
           "index": 1,
@@ -3357,31 +3357,31 @@
           "amount": 60,
           "cumulative": 60,
           "startSec": 0,
-          "endSec": 35,
-          "durationSec": 35,
-          "pourDurationSec": 25,
+          "endSec": 40,
+          "durationSec": 40,
+          "pourDurationSec": 22,
           "flowType": "gentle",
-          "flowRateGps": 2.4
+          "flowRateGps": 2.7
         },
         {
           "index": 2,
           "name": "持續細水注滿",
           "amount": 210,
           "cumulative": 270,
-          "startSec": 35,
-          "endSec": 105,
+          "startSec": 40,
+          "endSec": 110,
           "durationSec": 70,
-          "pourDurationSec": 67,
+          "pourDurationSec": 70,
           "flowType": "gentle",
-          "flowRateGps": 3.1
+          "flowRateGps": 3
         },
         {
           "index": 3,
           "name": "滴濾收尾",
           "amount": 0,
           "cumulative": 270,
-          "startSec": 105,
-          "endSec": 170,
+          "startSec": 110,
+          "endSec": 175,
           "durationSec": 65,
           "pourDurationSec": 0,
           "flowType": "drain",
@@ -3401,7 +3401,7 @@
       "totalWater": 150,
       "iceWeight": 0,
       "totalLiquidMass": 150,
-      "totalDurationSec": 125,
+      "totalDurationSec": 115,
       "steps": [
         {
           "index": 1,
@@ -3409,31 +3409,31 @@
           "amount": 20,
           "cumulative": 20,
           "startSec": 0,
-          "endSec": 35,
-          "durationSec": 35,
-          "pourDurationSec": 8,
+          "endSec": 30,
+          "durationSec": 30,
+          "pourDurationSec": 9,
           "flowType": "gentle",
-          "flowRateGps": 2.5
+          "flowRateGps": 2.2
         },
         {
           "index": 2,
           "name": "持續細水注滿",
           "amount": 130,
           "cumulative": 150,
-          "startSec": 35,
-          "endSec": 105,
-          "durationSec": 70,
-          "pourDurationSec": 54,
+          "startSec": 30,
+          "endSec": 95,
+          "durationSec": 65,
+          "pourDurationSec": 65,
           "flowType": "gentle",
-          "flowRateGps": 2.4
+          "flowRateGps": 2
         },
         {
           "index": 3,
           "name": "滴濾收尾",
           "amount": 0,
           "cumulative": 150,
-          "startSec": 105,
-          "endSec": 125,
+          "startSec": 95,
+          "endSec": 115,
           "durationSec": 20,
           "pourDurationSec": 0,
           "flowType": "drain",
@@ -3453,7 +3453,7 @@
       "totalWater": 90,
       "iceWeight": 60,
       "totalLiquidMass": 150,
-      "totalDurationSec": 125,
+      "totalDurationSec": 115,
       "steps": [
         {
           "index": 1,
@@ -3461,31 +3461,31 @@
           "amount": 20,
           "cumulative": 20,
           "startSec": 0,
-          "endSec": 35,
-          "durationSec": 35,
-          "pourDurationSec": 8,
+          "endSec": 30,
+          "durationSec": 30,
+          "pourDurationSec": 9,
           "flowType": "gentle",
-          "flowRateGps": 2.5
+          "flowRateGps": 2.2
         },
         {
           "index": 2,
           "name": "持續細水注滿",
           "amount": 70,
           "cumulative": 90,
-          "startSec": 35,
-          "endSec": 105,
-          "durationSec": 70,
-          "pourDurationSec": 29,
+          "startSec": 30,
+          "endSec": 95,
+          "durationSec": 65,
+          "pourDurationSec": 65,
           "flowType": "gentle",
-          "flowRateGps": 2.4
+          "flowRateGps": 1.1
         },
         {
           "index": 3,
           "name": "滴濾收尾",
           "amount": 0,
           "cumulative": 90,
-          "startSec": 105,
-          "endSec": 125,
+          "startSec": 95,
+          "endSec": 115,
           "durationSec": 20,
           "pourDurationSec": 0,
           "flowType": "drain",
@@ -3527,9 +3527,9 @@
           "startSec": 35,
           "endSec": 105,
           "durationSec": 70,
-          "pourDurationSec": 67,
+          "pourDurationSec": 70,
           "flowType": "gentle",
-          "flowRateGps": 2.9
+          "flowRateGps": 2.8
         },
         {
           "index": 3,
@@ -3579,9 +3579,9 @@
           "startSec": 35,
           "endSec": 105,
           "durationSec": 70,
-          "pourDurationSec": 44,
+          "pourDurationSec": 70,
           "flowType": "gentle",
-          "flowRateGps": 2.4
+          "flowRateGps": 1.5
         },
         {
           "index": 3,
@@ -3619,9 +3619,9 @@
           "startSec": 0,
           "endSec": 35,
           "durationSec": 35,
-          "pourDurationSec": 17,
+          "pourDurationSec": 16,
           "flowType": "gentle",
-          "flowRateGps": 2.4
+          "flowRateGps": 2.5
         },
         {
           "index": 2,
@@ -3671,9 +3671,9 @@
           "startSec": 0,
           "endSec": 35,
           "durationSec": 35,
-          "pourDurationSec": 17,
+          "pourDurationSec": 16,
           "flowType": "gentle",
-          "flowRateGps": 2.4
+          "flowRateGps": 2.5
         },
         {
           "index": 2,
@@ -3683,9 +3683,9 @@
           "startSec": 35,
           "endSec": 105,
           "durationSec": 70,
-          "pourDurationSec": 58,
+          "pourDurationSec": 70,
           "flowType": "gentle",
-          "flowRateGps": 2.4
+          "flowRateGps": 2
         },
         {
           "index": 3,
@@ -3713,7 +3713,7 @@
       "totalWater": 450,
       "iceWeight": 0,
       "totalLiquidMass": 450,
-      "totalDurationSec": 170,
+      "totalDurationSec": 190,
       "steps": [
         {
           "index": 1,
@@ -3721,31 +3721,31 @@
           "amount": 60,
           "cumulative": 60,
           "startSec": 0,
-          "endSec": 35,
-          "durationSec": 35,
-          "pourDurationSec": 25,
+          "endSec": 40,
+          "durationSec": 40,
+          "pourDurationSec": 22,
           "flowType": "gentle",
-          "flowRateGps": 2.4
+          "flowRateGps": 2.7
         },
         {
           "index": 2,
           "name": "持續細水注滿",
           "amount": 390,
           "cumulative": 450,
-          "startSec": 35,
-          "endSec": 105,
-          "durationSec": 70,
-          "pourDurationSec": 70,
+          "startSec": 40,
+          "endSec": 125,
+          "durationSec": 85,
+          "pourDurationSec": 85,
           "flowType": "gentle",
-          "flowRateGps": 5.6
+          "flowRateGps": 4.6
         },
         {
           "index": 3,
           "name": "滴濾收尾",
           "amount": 0,
           "cumulative": 450,
-          "startSec": 105,
-          "endSec": 170,
+          "startSec": 125,
+          "endSec": 190,
           "durationSec": 65,
           "pourDurationSec": 0,
           "flowType": "drain",
@@ -3765,7 +3765,7 @@
       "totalWater": 270,
       "iceWeight": 180,
       "totalLiquidMass": 450,
-      "totalDurationSec": 170,
+      "totalDurationSec": 175,
       "steps": [
         {
           "index": 1,
@@ -3773,31 +3773,31 @@
           "amount": 60,
           "cumulative": 60,
           "startSec": 0,
-          "endSec": 35,
-          "durationSec": 35,
-          "pourDurationSec": 25,
+          "endSec": 40,
+          "durationSec": 40,
+          "pourDurationSec": 22,
           "flowType": "gentle",
-          "flowRateGps": 2.4
+          "flowRateGps": 2.7
         },
         {
           "index": 2,
           "name": "持續細水注滿",
           "amount": 210,
           "cumulative": 270,
-          "startSec": 35,
-          "endSec": 105,
+          "startSec": 40,
+          "endSec": 110,
           "durationSec": 70,
-          "pourDurationSec": 67,
+          "pourDurationSec": 70,
           "flowType": "gentle",
-          "flowRateGps": 3.1
+          "flowRateGps": 3
         },
         {
           "index": 3,
           "name": "滴濾收尾",
           "amount": 0,
           "cumulative": 270,
-          "startSec": 105,
-          "endSec": 170,
+          "startSec": 110,
+          "endSec": 175,
           "durationSec": 65,
           "pourDurationSec": 0,
           "flowType": "drain",
@@ -3817,7 +3817,7 @@
       "totalWater": 150,
       "iceWeight": 0,
       "totalLiquidMass": 150,
-      "totalDurationSec": 125,
+      "totalDurationSec": 115,
       "steps": [
         {
           "index": 1,
@@ -3825,31 +3825,31 @@
           "amount": 20,
           "cumulative": 20,
           "startSec": 0,
-          "endSec": 35,
-          "durationSec": 35,
-          "pourDurationSec": 8,
+          "endSec": 30,
+          "durationSec": 30,
+          "pourDurationSec": 9,
           "flowType": "gentle",
-          "flowRateGps": 2.5
+          "flowRateGps": 2.2
         },
         {
           "index": 2,
           "name": "持續細水注滿",
           "amount": 130,
           "cumulative": 150,
-          "startSec": 35,
-          "endSec": 105,
-          "durationSec": 70,
-          "pourDurationSec": 54,
+          "startSec": 30,
+          "endSec": 95,
+          "durationSec": 65,
+          "pourDurationSec": 65,
           "flowType": "gentle",
-          "flowRateGps": 2.4
+          "flowRateGps": 2
         },
         {
           "index": 3,
           "name": "滴濾收尾",
           "amount": 0,
           "cumulative": 150,
-          "startSec": 105,
-          "endSec": 125,
+          "startSec": 95,
+          "endSec": 115,
           "durationSec": 20,
           "pourDurationSec": 0,
           "flowType": "drain",
@@ -3869,7 +3869,7 @@
       "totalWater": 90,
       "iceWeight": 60,
       "totalLiquidMass": 150,
-      "totalDurationSec": 125,
+      "totalDurationSec": 115,
       "steps": [
         {
           "index": 1,
@@ -3877,31 +3877,31 @@
           "amount": 20,
           "cumulative": 20,
           "startSec": 0,
-          "endSec": 35,
-          "durationSec": 35,
-          "pourDurationSec": 8,
+          "endSec": 30,
+          "durationSec": 30,
+          "pourDurationSec": 9,
           "flowType": "gentle",
-          "flowRateGps": 2.5
+          "flowRateGps": 2.2
         },
         {
           "index": 2,
           "name": "持續細水注滿",
           "amount": 70,
           "cumulative": 90,
-          "startSec": 35,
-          "endSec": 105,
-          "durationSec": 70,
-          "pourDurationSec": 29,
+          "startSec": 30,
+          "endSec": 95,
+          "durationSec": 65,
+          "pourDurationSec": 65,
           "flowType": "gentle",
-          "flowRateGps": 2.4
+          "flowRateGps": 1.1
         },
         {
           "index": 3,
           "name": "滴濾收尾",
           "amount": 0,
           "cumulative": 90,
-          "startSec": 105,
-          "endSec": 125,
+          "startSec": 95,
+          "endSec": 115,
           "durationSec": 20,
           "pourDurationSec": 0,
           "flowType": "drain",
@@ -3943,9 +3943,9 @@
           "startSec": 35,
           "endSec": 105,
           "durationSec": 70,
-          "pourDurationSec": 67,
+          "pourDurationSec": 70,
           "flowType": "gentle",
-          "flowRateGps": 2.9
+          "flowRateGps": 2.8
         },
         {
           "index": 3,
@@ -3995,9 +3995,9 @@
           "startSec": 35,
           "endSec": 105,
           "durationSec": 70,
-          "pourDurationSec": 44,
+          "pourDurationSec": 70,
           "flowType": "gentle",
-          "flowRateGps": 2.4
+          "flowRateGps": 1.5
         },
         {
           "index": 3,
@@ -4035,9 +4035,9 @@
           "startSec": 0,
           "endSec": 35,
           "durationSec": 35,
-          "pourDurationSec": 17,
+          "pourDurationSec": 16,
           "flowType": "gentle",
-          "flowRateGps": 2.4
+          "flowRateGps": 2.5
         },
         {
           "index": 2,
@@ -4087,9 +4087,9 @@
           "startSec": 0,
           "endSec": 35,
           "durationSec": 35,
-          "pourDurationSec": 17,
+          "pourDurationSec": 16,
           "flowType": "gentle",
-          "flowRateGps": 2.4
+          "flowRateGps": 2.5
         },
         {
           "index": 2,
@@ -4099,9 +4099,9 @@
           "startSec": 35,
           "endSec": 105,
           "durationSec": 70,
-          "pourDurationSec": 58,
+          "pourDurationSec": 70,
           "flowType": "gentle",
-          "flowRateGps": 2.4
+          "flowRateGps": 2
         },
         {
           "index": 3,
@@ -4129,7 +4129,7 @@
       "totalWater": 450,
       "iceWeight": 0,
       "totalLiquidMass": 450,
-      "totalDurationSec": 170,
+      "totalDurationSec": 190,
       "steps": [
         {
           "index": 1,
@@ -4137,31 +4137,31 @@
           "amount": 60,
           "cumulative": 60,
           "startSec": 0,
-          "endSec": 35,
-          "durationSec": 35,
-          "pourDurationSec": 25,
+          "endSec": 40,
+          "durationSec": 40,
+          "pourDurationSec": 22,
           "flowType": "gentle",
-          "flowRateGps": 2.4
+          "flowRateGps": 2.7
         },
         {
           "index": 2,
           "name": "持續細水注滿",
           "amount": 390,
           "cumulative": 450,
-          "startSec": 35,
-          "endSec": 105,
-          "durationSec": 70,
-          "pourDurationSec": 70,
+          "startSec": 40,
+          "endSec": 125,
+          "durationSec": 85,
+          "pourDurationSec": 85,
           "flowType": "gentle",
-          "flowRateGps": 5.6
+          "flowRateGps": 4.6
         },
         {
           "index": 3,
           "name": "滴濾收尾",
           "amount": 0,
           "cumulative": 450,
-          "startSec": 105,
-          "endSec": 170,
+          "startSec": 125,
+          "endSec": 190,
           "durationSec": 65,
           "pourDurationSec": 0,
           "flowType": "drain",
@@ -4181,7 +4181,7 @@
       "totalWater": 270,
       "iceWeight": 180,
       "totalLiquidMass": 450,
-      "totalDurationSec": 170,
+      "totalDurationSec": 175,
       "steps": [
         {
           "index": 1,
@@ -4189,31 +4189,31 @@
           "amount": 60,
           "cumulative": 60,
           "startSec": 0,
-          "endSec": 35,
-          "durationSec": 35,
-          "pourDurationSec": 25,
+          "endSec": 40,
+          "durationSec": 40,
+          "pourDurationSec": 22,
           "flowType": "gentle",
-          "flowRateGps": 2.4
+          "flowRateGps": 2.7
         },
         {
           "index": 2,
           "name": "持續細水注滿",
           "amount": 210,
           "cumulative": 270,
-          "startSec": 35,
-          "endSec": 105,
+          "startSec": 40,
+          "endSec": 110,
           "durationSec": 70,
-          "pourDurationSec": 67,
+          "pourDurationSec": 70,
           "flowType": "gentle",
-          "flowRateGps": 3.1
+          "flowRateGps": 3
         },
         {
           "index": 3,
           "name": "滴濾收尾",
           "amount": 0,
           "cumulative": 270,
-          "startSec": 105,
-          "endSec": 170,
+          "startSec": 110,
+          "endSec": 175,
           "durationSec": 65,
           "pourDurationSec": 0,
           "flowType": "drain",
@@ -4233,7 +4233,7 @@
       "totalWater": 150,
       "iceWeight": 0,
       "totalLiquidMass": 150,
-      "totalDurationSec": 125,
+      "totalDurationSec": 115,
       "steps": [
         {
           "index": 1,
@@ -4241,31 +4241,31 @@
           "amount": 20,
           "cumulative": 20,
           "startSec": 0,
-          "endSec": 35,
-          "durationSec": 35,
-          "pourDurationSec": 8,
+          "endSec": 30,
+          "durationSec": 30,
+          "pourDurationSec": 9,
           "flowType": "gentle",
-          "flowRateGps": 2.5
+          "flowRateGps": 2.2
         },
         {
           "index": 2,
           "name": "持續細水注滿",
           "amount": 130,
           "cumulative": 150,
-          "startSec": 35,
-          "endSec": 105,
-          "durationSec": 70,
-          "pourDurationSec": 54,
+          "startSec": 30,
+          "endSec": 95,
+          "durationSec": 65,
+          "pourDurationSec": 65,
           "flowType": "gentle",
-          "flowRateGps": 2.4
+          "flowRateGps": 2
         },
         {
           "index": 3,
           "name": "滴濾收尾",
           "amount": 0,
           "cumulative": 150,
-          "startSec": 105,
-          "endSec": 125,
+          "startSec": 95,
+          "endSec": 115,
           "durationSec": 20,
           "pourDurationSec": 0,
           "flowType": "drain",
@@ -4285,7 +4285,7 @@
       "totalWater": 90,
       "iceWeight": 60,
       "totalLiquidMass": 150,
-      "totalDurationSec": 125,
+      "totalDurationSec": 115,
       "steps": [
         {
           "index": 1,
@@ -4293,31 +4293,31 @@
           "amount": 20,
           "cumulative": 20,
           "startSec": 0,
-          "endSec": 35,
-          "durationSec": 35,
-          "pourDurationSec": 8,
+          "endSec": 30,
+          "durationSec": 30,
+          "pourDurationSec": 9,
           "flowType": "gentle",
-          "flowRateGps": 2.5
+          "flowRateGps": 2.2
         },
         {
           "index": 2,
           "name": "持續細水注滿",
           "amount": 70,
           "cumulative": 90,
-          "startSec": 35,
-          "endSec": 105,
-          "durationSec": 70,
-          "pourDurationSec": 29,
+          "startSec": 30,
+          "endSec": 95,
+          "durationSec": 65,
+          "pourDurationSec": 65,
           "flowType": "gentle",
-          "flowRateGps": 2.4
+          "flowRateGps": 1.1
         },
         {
           "index": 3,
           "name": "滴濾收尾",
           "amount": 0,
           "cumulative": 90,
-          "startSec": 105,
-          "endSec": 125,
+          "startSec": 95,
+          "endSec": 115,
           "durationSec": 20,
           "pourDurationSec": 0,
           "flowType": "drain",
@@ -4359,9 +4359,9 @@
           "startSec": 35,
           "endSec": 105,
           "durationSec": 70,
-          "pourDurationSec": 67,
+          "pourDurationSec": 70,
           "flowType": "gentle",
-          "flowRateGps": 2.9
+          "flowRateGps": 2.8
         },
         {
           "index": 3,
@@ -4411,9 +4411,9 @@
           "startSec": 35,
           "endSec": 105,
           "durationSec": 70,
-          "pourDurationSec": 44,
+          "pourDurationSec": 70,
           "flowType": "gentle",
-          "flowRateGps": 2.4
+          "flowRateGps": 1.5
         },
         {
           "index": 3,
@@ -4451,9 +4451,9 @@
           "startSec": 0,
           "endSec": 35,
           "durationSec": 35,
-          "pourDurationSec": 17,
+          "pourDurationSec": 16,
           "flowType": "gentle",
-          "flowRateGps": 2.4
+          "flowRateGps": 2.5
         },
         {
           "index": 2,
@@ -4503,9 +4503,9 @@
           "startSec": 0,
           "endSec": 35,
           "durationSec": 35,
-          "pourDurationSec": 17,
+          "pourDurationSec": 16,
           "flowType": "gentle",
-          "flowRateGps": 2.4
+          "flowRateGps": 2.5
         },
         {
           "index": 2,
@@ -4515,9 +4515,9 @@
           "startSec": 35,
           "endSec": 105,
           "durationSec": 70,
-          "pourDurationSec": 58,
+          "pourDurationSec": 70,
           "flowType": "gentle",
-          "flowRateGps": 2.4
+          "flowRateGps": 2
         },
         {
           "index": 3,
@@ -4545,7 +4545,7 @@
       "totalWater": 450,
       "iceWeight": 0,
       "totalLiquidMass": 450,
-      "totalDurationSec": 170,
+      "totalDurationSec": 190,
       "steps": [
         {
           "index": 1,
@@ -4553,31 +4553,31 @@
           "amount": 60,
           "cumulative": 60,
           "startSec": 0,
-          "endSec": 35,
-          "durationSec": 35,
-          "pourDurationSec": 25,
+          "endSec": 40,
+          "durationSec": 40,
+          "pourDurationSec": 22,
           "flowType": "gentle",
-          "flowRateGps": 2.4
+          "flowRateGps": 2.7
         },
         {
           "index": 2,
           "name": "持續細水注滿",
           "amount": 390,
           "cumulative": 450,
-          "startSec": 35,
-          "endSec": 105,
-          "durationSec": 70,
-          "pourDurationSec": 70,
+          "startSec": 40,
+          "endSec": 125,
+          "durationSec": 85,
+          "pourDurationSec": 85,
           "flowType": "gentle",
-          "flowRateGps": 5.6
+          "flowRateGps": 4.6
         },
         {
           "index": 3,
           "name": "滴濾收尾",
           "amount": 0,
           "cumulative": 450,
-          "startSec": 105,
-          "endSec": 170,
+          "startSec": 125,
+          "endSec": 190,
           "durationSec": 65,
           "pourDurationSec": 0,
           "flowType": "drain",
@@ -4597,7 +4597,7 @@
       "totalWater": 270,
       "iceWeight": 180,
       "totalLiquidMass": 450,
-      "totalDurationSec": 170,
+      "totalDurationSec": 175,
       "steps": [
         {
           "index": 1,
@@ -4605,31 +4605,31 @@
           "amount": 60,
           "cumulative": 60,
           "startSec": 0,
-          "endSec": 35,
-          "durationSec": 35,
-          "pourDurationSec": 25,
+          "endSec": 40,
+          "durationSec": 40,
+          "pourDurationSec": 22,
           "flowType": "gentle",
-          "flowRateGps": 2.4
+          "flowRateGps": 2.7
         },
         {
           "index": 2,
           "name": "持續細水注滿",
           "amount": 210,
           "cumulative": 270,
-          "startSec": 35,
-          "endSec": 105,
+          "startSec": 40,
+          "endSec": 110,
           "durationSec": 70,
-          "pourDurationSec": 67,
+          "pourDurationSec": 70,
           "flowType": "gentle",
-          "flowRateGps": 3.1
+          "flowRateGps": 3
         },
         {
           "index": 3,
           "name": "滴濾收尾",
           "amount": 0,
           "cumulative": 270,
-          "startSec": 105,
-          "endSec": 170,
+          "startSec": 110,
+          "endSec": 175,
           "durationSec": 65,
           "pourDurationSec": 0,
           "flowType": "drain",
@@ -4649,7 +4649,7 @@
       "totalWater": 150,
       "iceWeight": 0,
       "totalLiquidMass": 150,
-      "totalDurationSec": 125,
+      "totalDurationSec": 115,
       "steps": [
         {
           "index": 1,
@@ -4657,31 +4657,31 @@
           "amount": 20,
           "cumulative": 20,
           "startSec": 0,
-          "endSec": 35,
-          "durationSec": 35,
-          "pourDurationSec": 8,
+          "endSec": 30,
+          "durationSec": 30,
+          "pourDurationSec": 9,
           "flowType": "gentle",
-          "flowRateGps": 2.5
+          "flowRateGps": 2.2
         },
         {
           "index": 2,
           "name": "持續細水注滿",
           "amount": 130,
           "cumulative": 150,
-          "startSec": 35,
-          "endSec": 105,
-          "durationSec": 70,
-          "pourDurationSec": 54,
+          "startSec": 30,
+          "endSec": 95,
+          "durationSec": 65,
+          "pourDurationSec": 65,
           "flowType": "gentle",
-          "flowRateGps": 2.4
+          "flowRateGps": 2
         },
         {
           "index": 3,
           "name": "滴濾收尾",
           "amount": 0,
           "cumulative": 150,
-          "startSec": 105,
-          "endSec": 125,
+          "startSec": 95,
+          "endSec": 115,
           "durationSec": 20,
           "pourDurationSec": 0,
           "flowType": "drain",
@@ -4701,7 +4701,7 @@
       "totalWater": 90,
       "iceWeight": 60,
       "totalLiquidMass": 150,
-      "totalDurationSec": 125,
+      "totalDurationSec": 115,
       "steps": [
         {
           "index": 1,
@@ -4709,31 +4709,31 @@
           "amount": 20,
           "cumulative": 20,
           "startSec": 0,
-          "endSec": 35,
-          "durationSec": 35,
-          "pourDurationSec": 8,
+          "endSec": 30,
+          "durationSec": 30,
+          "pourDurationSec": 9,
           "flowType": "gentle",
-          "flowRateGps": 2.5
+          "flowRateGps": 2.2
         },
         {
           "index": 2,
           "name": "持續細水注滿",
           "amount": 70,
           "cumulative": 90,
-          "startSec": 35,
-          "endSec": 105,
-          "durationSec": 70,
-          "pourDurationSec": 29,
+          "startSec": 30,
+          "endSec": 95,
+          "durationSec": 65,
+          "pourDurationSec": 65,
           "flowType": "gentle",
-          "flowRateGps": 2.4
+          "flowRateGps": 1.1
         },
         {
           "index": 3,
           "name": "滴濾收尾",
           "amount": 0,
           "cumulative": 90,
-          "startSec": 105,
-          "endSec": 125,
+          "startSec": 95,
+          "endSec": 115,
           "durationSec": 20,
           "pourDurationSec": 0,
           "flowType": "drain",
@@ -4775,9 +4775,9 @@
           "startSec": 35,
           "endSec": 105,
           "durationSec": 70,
-          "pourDurationSec": 67,
+          "pourDurationSec": 70,
           "flowType": "gentle",
-          "flowRateGps": 2.9
+          "flowRateGps": 2.8
         },
         {
           "index": 3,
@@ -4827,9 +4827,9 @@
           "startSec": 35,
           "endSec": 105,
           "durationSec": 70,
-          "pourDurationSec": 44,
+          "pourDurationSec": 70,
           "flowType": "gentle",
-          "flowRateGps": 2.4
+          "flowRateGps": 1.5
         },
         {
           "index": 3,
@@ -4867,9 +4867,9 @@
           "startSec": 0,
           "endSec": 35,
           "durationSec": 35,
-          "pourDurationSec": 17,
+          "pourDurationSec": 16,
           "flowType": "gentle",
-          "flowRateGps": 2.4
+          "flowRateGps": 2.5
         },
         {
           "index": 2,
@@ -4919,9 +4919,9 @@
           "startSec": 0,
           "endSec": 35,
           "durationSec": 35,
-          "pourDurationSec": 17,
+          "pourDurationSec": 16,
           "flowType": "gentle",
-          "flowRateGps": 2.4
+          "flowRateGps": 2.5
         },
         {
           "index": 2,
@@ -4931,9 +4931,9 @@
           "startSec": 35,
           "endSec": 105,
           "durationSec": 70,
-          "pourDurationSec": 58,
+          "pourDurationSec": 70,
           "flowType": "gentle",
-          "flowRateGps": 2.4
+          "flowRateGps": 2
         },
         {
           "index": 3,
@@ -4961,7 +4961,7 @@
       "totalWater": 450,
       "iceWeight": 0,
       "totalLiquidMass": 450,
-      "totalDurationSec": 170,
+      "totalDurationSec": 190,
       "steps": [
         {
           "index": 1,
@@ -4969,31 +4969,31 @@
           "amount": 60,
           "cumulative": 60,
           "startSec": 0,
-          "endSec": 35,
-          "durationSec": 35,
-          "pourDurationSec": 25,
+          "endSec": 40,
+          "durationSec": 40,
+          "pourDurationSec": 22,
           "flowType": "gentle",
-          "flowRateGps": 2.4
+          "flowRateGps": 2.7
         },
         {
           "index": 2,
           "name": "持續細水注滿",
           "amount": 390,
           "cumulative": 450,
-          "startSec": 35,
-          "endSec": 105,
-          "durationSec": 70,
-          "pourDurationSec": 70,
+          "startSec": 40,
+          "endSec": 125,
+          "durationSec": 85,
+          "pourDurationSec": 85,
           "flowType": "gentle",
-          "flowRateGps": 5.6
+          "flowRateGps": 4.6
         },
         {
           "index": 3,
           "name": "滴濾收尾",
           "amount": 0,
           "cumulative": 450,
-          "startSec": 105,
-          "endSec": 170,
+          "startSec": 125,
+          "endSec": 190,
           "durationSec": 65,
           "pourDurationSec": 0,
           "flowType": "drain",
@@ -5013,7 +5013,7 @@
       "totalWater": 270,
       "iceWeight": 180,
       "totalLiquidMass": 450,
-      "totalDurationSec": 170,
+      "totalDurationSec": 175,
       "steps": [
         {
           "index": 1,
@@ -5021,31 +5021,31 @@
           "amount": 60,
           "cumulative": 60,
           "startSec": 0,
-          "endSec": 35,
-          "durationSec": 35,
-          "pourDurationSec": 25,
+          "endSec": 40,
+          "durationSec": 40,
+          "pourDurationSec": 22,
           "flowType": "gentle",
-          "flowRateGps": 2.4
+          "flowRateGps": 2.7
         },
         {
           "index": 2,
           "name": "持續細水注滿",
           "amount": 210,
           "cumulative": 270,
-          "startSec": 35,
-          "endSec": 105,
+          "startSec": 40,
+          "endSec": 110,
           "durationSec": 70,
-          "pourDurationSec": 67,
+          "pourDurationSec": 70,
           "flowType": "gentle",
-          "flowRateGps": 3.1
+          "flowRateGps": 3
         },
         {
           "index": 3,
           "name": "滴濾收尾",
           "amount": 0,
           "cumulative": 270,
-          "startSec": 105,
-          "endSec": 170,
+          "startSec": 110,
+          "endSec": 175,
           "durationSec": 65,
           "pourDurationSec": 0,
           "flowType": "drain",
@@ -5065,7 +5065,7 @@
       "totalWater": 150,
       "iceWeight": 0,
       "totalLiquidMass": 150,
-      "totalDurationSec": 135,
+      "totalDurationSec": 130,
       "steps": [
         {
           "index": 1,
@@ -5073,35 +5073,35 @@
           "amount": 20,
           "cumulative": 20,
           "startSec": 0,
-          "endSec": 40,
-          "durationSec": 40,
-          "pourDurationSec": 6,
+          "endSec": 35,
+          "durationSec": 35,
+          "pourDurationSec": 7,
           "flowType": "medium",
-          "flowRateGps": 3.3
+          "flowRateGps": 2.9
         },
         {
           "index": 2,
           "name": "第一段注水",
           "amount": 72,
           "cumulative": 92,
-          "startSec": 40,
-          "endSec": 95,
-          "durationSec": 55,
-          "pourDurationSec": 22,
+          "startSec": 35,
+          "endSec": 85,
+          "durationSec": 50,
+          "pourDurationSec": 26,
           "flowType": "medium",
-          "flowRateGps": 3.3
+          "flowRateGps": 2.8
         },
         {
           "index": 3,
           "name": "第二段注水與收尾",
           "amount": 58,
           "cumulative": 150,
-          "startSec": 95,
-          "endSec": 135,
-          "durationSec": 40,
-          "pourDurationSec": 24,
+          "startSec": 85,
+          "endSec": 130,
+          "durationSec": 45,
+          "pourDurationSec": 19,
           "flowType": "gentle",
-          "flowRateGps": 2.4
+          "flowRateGps": 3.1
         }
       ]
     },
@@ -5117,7 +5117,7 @@
       "totalWater": 90,
       "iceWeight": 60,
       "totalLiquidMass": 150,
-      "totalDurationSec": 135,
+      "totalDurationSec": 110,
       "steps": [
         {
           "index": 1,
@@ -5125,35 +5125,35 @@
           "amount": 20,
           "cumulative": 20,
           "startSec": 0,
-          "endSec": 40,
-          "durationSec": 40,
-          "pourDurationSec": 6,
+          "endSec": 35,
+          "durationSec": 35,
+          "pourDurationSec": 7,
           "flowType": "medium",
-          "flowRateGps": 3.3
+          "flowRateGps": 2.9
         },
         {
           "index": 2,
           "name": "第一段注水",
           "amount": 39,
           "cumulative": 59,
-          "startSec": 40,
-          "endSec": 95,
-          "durationSec": 55,
-          "pourDurationSec": 12,
+          "startSec": 35,
+          "endSec": 75,
+          "durationSec": 40,
+          "pourDurationSec": 14,
           "flowType": "medium",
-          "flowRateGps": 3.3
+          "flowRateGps": 2.8
         },
         {
           "index": 3,
           "name": "第二段注水與收尾",
           "amount": 31,
           "cumulative": 90,
-          "startSec": 95,
-          "endSec": 135,
-          "durationSec": 40,
-          "pourDurationSec": 13,
+          "startSec": 75,
+          "endSec": 110,
+          "durationSec": 35,
+          "pourDurationSec": 10,
           "flowType": "gentle",
-          "flowRateGps": 2.4
+          "flowRateGps": 3.1
         }
       ]
     },
@@ -5203,9 +5203,9 @@
           "startSec": 95,
           "endSec": 150,
           "durationSec": 55,
-          "pourDurationSec": 37,
+          "pourDurationSec": 24,
           "flowType": "gentle",
-          "flowRateGps": 2.4
+          "flowRateGps": 3.7
         }
       ]
     },
@@ -5255,9 +5255,9 @@
           "startSec": 95,
           "endSec": 150,
           "durationSec": 55,
-          "pourDurationSec": 20,
+          "pourDurationSec": 13,
           "flowType": "gentle",
-          "flowRateGps": 2.4
+          "flowRateGps": 3.6
         }
       ]
     },
@@ -5283,9 +5283,9 @@
           "startSec": 0,
           "endSec": 40,
           "durationSec": 40,
-          "pourDurationSec": 12,
+          "pourDurationSec": 11,
           "flowType": "medium",
-          "flowRateGps": 3.3
+          "flowRateGps": 3.6
         },
         {
           "index": 2,
@@ -5295,9 +5295,9 @@
           "startSec": 40,
           "endSec": 95,
           "durationSec": 55,
-          "pourDurationSec": 43,
+          "pourDurationSec": 39,
           "flowType": "medium",
-          "flowRateGps": 3.3
+          "flowRateGps": 3.7
         },
         {
           "index": 3,
@@ -5307,9 +5307,9 @@
           "startSec": 95,
           "endSec": 150,
           "durationSec": 55,
-          "pourDurationSec": 49,
+          "pourDurationSec": 29,
           "flowType": "gentle",
-          "flowRateGps": 2.4
+          "flowRateGps": 4
         }
       ]
     },
@@ -5335,9 +5335,9 @@
           "startSec": 0,
           "endSec": 40,
           "durationSec": 40,
-          "pourDurationSec": 12,
+          "pourDurationSec": 11,
           "flowType": "medium",
-          "flowRateGps": 3.3
+          "flowRateGps": 3.6
         },
         {
           "index": 2,
@@ -5347,9 +5347,9 @@
           "startSec": 40,
           "endSec": 95,
           "durationSec": 55,
-          "pourDurationSec": 23,
+          "pourDurationSec": 21,
           "flowType": "medium",
-          "flowRateGps": 3.3
+          "flowRateGps": 3.7
         },
         {
           "index": 3,
@@ -5359,9 +5359,9 @@
           "startSec": 95,
           "endSec": 150,
           "durationSec": 55,
-          "pourDurationSec": 26,
+          "pourDurationSec": 16,
           "flowType": "gentle",
-          "flowRateGps": 2.4
+          "flowRateGps": 3.9
         }
       ]
     },
@@ -5377,7 +5377,7 @@
       "totalWater": 450,
       "iceWeight": 0,
       "totalLiquidMass": 450,
-      "totalDurationSec": 180,
+      "totalDurationSec": 195,
       "steps": [
         {
           "index": 1,
@@ -5387,9 +5387,9 @@
           "startSec": 0,
           "endSec": 40,
           "durationSec": 40,
-          "pourDurationSec": 18,
+          "pourDurationSec": 16,
           "flowType": "medium",
-          "flowRateGps": 3.3
+          "flowRateGps": 3.8
         },
         {
           "index": 2,
@@ -5397,23 +5397,23 @@
           "amount": 215,
           "cumulative": 275,
           "startSec": 40,
-          "endSec": 95,
-          "durationSec": 55,
-          "pourDurationSec": 51,
+          "endSec": 110,
+          "durationSec": 70,
+          "pourDurationSec": 49,
           "flowType": "medium",
-          "flowRateGps": 4.2
+          "flowRateGps": 4.4
         },
         {
           "index": 3,
           "name": "第二段注水與收尾",
           "amount": 175,
           "cumulative": 450,
-          "startSec": 95,
-          "endSec": 180,
+          "startSec": 110,
+          "endSec": 195,
           "durationSec": 85,
-          "pourDurationSec": 73,
+          "pourDurationSec": 37,
           "flowType": "gentle",
-          "flowRateGps": 2.4
+          "flowRateGps": 4.7
         }
       ]
     },
@@ -5439,9 +5439,9 @@
           "startSec": 0,
           "endSec": 40,
           "durationSec": 40,
-          "pourDurationSec": 18,
+          "pourDurationSec": 16,
           "flowType": "medium",
-          "flowRateGps": 3.3
+          "flowRateGps": 3.8
         },
         {
           "index": 2,
@@ -5451,9 +5451,9 @@
           "startSec": 40,
           "endSec": 95,
           "durationSec": 55,
-          "pourDurationSec": 35,
+          "pourDurationSec": 27,
           "flowType": "medium",
-          "flowRateGps": 3.3
+          "flowRateGps": 4.3
         },
         {
           "index": 3,
@@ -5463,9 +5463,9 @@
           "startSec": 95,
           "endSec": 180,
           "durationSec": 85,
-          "pourDurationSec": 39,
+          "pourDurationSec": 20,
           "flowType": "gentle",
-          "flowRateGps": 2.4
+          "flowRateGps": 4.7
         }
       ]
     },
@@ -5481,7 +5481,7 @@
       "totalWater": 150,
       "iceWeight": 0,
       "totalLiquidMass": 150,
-      "totalDurationSec": 135,
+      "totalDurationSec": 130,
       "steps": [
         {
           "index": 1,
@@ -5489,35 +5489,35 @@
           "amount": 20,
           "cumulative": 20,
           "startSec": 0,
-          "endSec": 40,
-          "durationSec": 40,
-          "pourDurationSec": 6,
+          "endSec": 35,
+          "durationSec": 35,
+          "pourDurationSec": 7,
           "flowType": "medium",
-          "flowRateGps": 3.3
+          "flowRateGps": 2.9
         },
         {
           "index": 2,
           "name": "第一段注水",
           "amount": 72,
           "cumulative": 92,
-          "startSec": 40,
-          "endSec": 95,
-          "durationSec": 55,
-          "pourDurationSec": 22,
+          "startSec": 35,
+          "endSec": 85,
+          "durationSec": 50,
+          "pourDurationSec": 26,
           "flowType": "medium",
-          "flowRateGps": 3.3
+          "flowRateGps": 2.8
         },
         {
           "index": 3,
           "name": "第二段注水與收尾",
           "amount": 58,
           "cumulative": 150,
-          "startSec": 95,
-          "endSec": 135,
-          "durationSec": 40,
-          "pourDurationSec": 24,
+          "startSec": 85,
+          "endSec": 130,
+          "durationSec": 45,
+          "pourDurationSec": 19,
           "flowType": "gentle",
-          "flowRateGps": 2.4
+          "flowRateGps": 3.1
         }
       ]
     },
@@ -5533,7 +5533,7 @@
       "totalWater": 90,
       "iceWeight": 60,
       "totalLiquidMass": 150,
-      "totalDurationSec": 135,
+      "totalDurationSec": 110,
       "steps": [
         {
           "index": 1,
@@ -5541,35 +5541,35 @@
           "amount": 20,
           "cumulative": 20,
           "startSec": 0,
-          "endSec": 40,
-          "durationSec": 40,
-          "pourDurationSec": 6,
+          "endSec": 35,
+          "durationSec": 35,
+          "pourDurationSec": 7,
           "flowType": "medium",
-          "flowRateGps": 3.3
+          "flowRateGps": 2.9
         },
         {
           "index": 2,
           "name": "第一段注水",
           "amount": 39,
           "cumulative": 59,
-          "startSec": 40,
-          "endSec": 95,
-          "durationSec": 55,
-          "pourDurationSec": 12,
+          "startSec": 35,
+          "endSec": 75,
+          "durationSec": 40,
+          "pourDurationSec": 14,
           "flowType": "medium",
-          "flowRateGps": 3.3
+          "flowRateGps": 2.8
         },
         {
           "index": 3,
           "name": "第二段注水與收尾",
           "amount": 31,
           "cumulative": 90,
-          "startSec": 95,
-          "endSec": 135,
-          "durationSec": 40,
-          "pourDurationSec": 13,
+          "startSec": 75,
+          "endSec": 110,
+          "durationSec": 35,
+          "pourDurationSec": 10,
           "flowType": "gentle",
-          "flowRateGps": 2.4
+          "flowRateGps": 3.1
         }
       ]
     },
@@ -5619,9 +5619,9 @@
           "startSec": 95,
           "endSec": 150,
           "durationSec": 55,
-          "pourDurationSec": 37,
+          "pourDurationSec": 24,
           "flowType": "gentle",
-          "flowRateGps": 2.4
+          "flowRateGps": 3.7
         }
       ]
     },
@@ -5671,9 +5671,9 @@
           "startSec": 95,
           "endSec": 150,
           "durationSec": 55,
-          "pourDurationSec": 20,
+          "pourDurationSec": 13,
           "flowType": "gentle",
-          "flowRateGps": 2.4
+          "flowRateGps": 3.6
         }
       ]
     },
@@ -5699,9 +5699,9 @@
           "startSec": 0,
           "endSec": 40,
           "durationSec": 40,
-          "pourDurationSec": 12,
+          "pourDurationSec": 11,
           "flowType": "medium",
-          "flowRateGps": 3.3
+          "flowRateGps": 3.6
         },
         {
           "index": 2,
@@ -5711,9 +5711,9 @@
           "startSec": 40,
           "endSec": 95,
           "durationSec": 55,
-          "pourDurationSec": 43,
+          "pourDurationSec": 39,
           "flowType": "medium",
-          "flowRateGps": 3.3
+          "flowRateGps": 3.7
         },
         {
           "index": 3,
@@ -5723,9 +5723,9 @@
           "startSec": 95,
           "endSec": 150,
           "durationSec": 55,
-          "pourDurationSec": 49,
+          "pourDurationSec": 29,
           "flowType": "gentle",
-          "flowRateGps": 2.4
+          "flowRateGps": 4
         }
       ]
     },
@@ -5751,9 +5751,9 @@
           "startSec": 0,
           "endSec": 40,
           "durationSec": 40,
-          "pourDurationSec": 12,
+          "pourDurationSec": 11,
           "flowType": "medium",
-          "flowRateGps": 3.3
+          "flowRateGps": 3.6
         },
         {
           "index": 2,
@@ -5763,9 +5763,9 @@
           "startSec": 40,
           "endSec": 95,
           "durationSec": 55,
-          "pourDurationSec": 23,
+          "pourDurationSec": 21,
           "flowType": "medium",
-          "flowRateGps": 3.3
+          "flowRateGps": 3.7
         },
         {
           "index": 3,
@@ -5775,9 +5775,9 @@
           "startSec": 95,
           "endSec": 150,
           "durationSec": 55,
-          "pourDurationSec": 26,
+          "pourDurationSec": 16,
           "flowType": "gentle",
-          "flowRateGps": 2.4
+          "flowRateGps": 3.9
         }
       ]
     },
@@ -5793,7 +5793,7 @@
       "totalWater": 450,
       "iceWeight": 0,
       "totalLiquidMass": 450,
-      "totalDurationSec": 180,
+      "totalDurationSec": 195,
       "steps": [
         {
           "index": 1,
@@ -5803,9 +5803,9 @@
           "startSec": 0,
           "endSec": 40,
           "durationSec": 40,
-          "pourDurationSec": 18,
+          "pourDurationSec": 16,
           "flowType": "medium",
-          "flowRateGps": 3.3
+          "flowRateGps": 3.8
         },
         {
           "index": 2,
@@ -5813,23 +5813,23 @@
           "amount": 215,
           "cumulative": 275,
           "startSec": 40,
-          "endSec": 95,
-          "durationSec": 55,
-          "pourDurationSec": 51,
+          "endSec": 110,
+          "durationSec": 70,
+          "pourDurationSec": 49,
           "flowType": "medium",
-          "flowRateGps": 4.2
+          "flowRateGps": 4.4
         },
         {
           "index": 3,
           "name": "第二段注水與收尾",
           "amount": 175,
           "cumulative": 450,
-          "startSec": 95,
-          "endSec": 180,
+          "startSec": 110,
+          "endSec": 195,
           "durationSec": 85,
-          "pourDurationSec": 73,
+          "pourDurationSec": 37,
           "flowType": "gentle",
-          "flowRateGps": 2.4
+          "flowRateGps": 4.7
         }
       ]
     },
@@ -5855,9 +5855,9 @@
           "startSec": 0,
           "endSec": 40,
           "durationSec": 40,
-          "pourDurationSec": 18,
+          "pourDurationSec": 16,
           "flowType": "medium",
-          "flowRateGps": 3.3
+          "flowRateGps": 3.8
         },
         {
           "index": 2,
@@ -5867,9 +5867,9 @@
           "startSec": 40,
           "endSec": 95,
           "durationSec": 55,
-          "pourDurationSec": 35,
+          "pourDurationSec": 27,
           "flowType": "medium",
-          "flowRateGps": 3.3
+          "flowRateGps": 4.3
         },
         {
           "index": 3,
@@ -5879,9 +5879,9 @@
           "startSec": 95,
           "endSec": 180,
           "durationSec": 85,
-          "pourDurationSec": 39,
+          "pourDurationSec": 20,
           "flowType": "gentle",
-          "flowRateGps": 2.4
+          "flowRateGps": 4.7
         }
       ]
     },
@@ -5897,7 +5897,7 @@
       "totalWater": 150,
       "iceWeight": 0,
       "totalLiquidMass": 150,
-      "totalDurationSec": 135,
+      "totalDurationSec": 130,
       "steps": [
         {
           "index": 1,
@@ -5905,35 +5905,35 @@
           "amount": 20,
           "cumulative": 20,
           "startSec": 0,
-          "endSec": 40,
-          "durationSec": 40,
-          "pourDurationSec": 6,
+          "endSec": 35,
+          "durationSec": 35,
+          "pourDurationSec": 7,
           "flowType": "medium",
-          "flowRateGps": 3.3
+          "flowRateGps": 2.9
         },
         {
           "index": 2,
           "name": "第一段注水",
           "amount": 72,
           "cumulative": 92,
-          "startSec": 40,
-          "endSec": 95,
-          "durationSec": 55,
-          "pourDurationSec": 22,
+          "startSec": 35,
+          "endSec": 85,
+          "durationSec": 50,
+          "pourDurationSec": 26,
           "flowType": "medium",
-          "flowRateGps": 3.3
+          "flowRateGps": 2.8
         },
         {
           "index": 3,
           "name": "第二段注水與收尾",
           "amount": 58,
           "cumulative": 150,
-          "startSec": 95,
-          "endSec": 135,
-          "durationSec": 40,
-          "pourDurationSec": 24,
+          "startSec": 85,
+          "endSec": 130,
+          "durationSec": 45,
+          "pourDurationSec": 19,
           "flowType": "gentle",
-          "flowRateGps": 2.4
+          "flowRateGps": 3.1
         }
       ]
     },
@@ -5949,7 +5949,7 @@
       "totalWater": 90,
       "iceWeight": 60,
       "totalLiquidMass": 150,
-      "totalDurationSec": 135,
+      "totalDurationSec": 110,
       "steps": [
         {
           "index": 1,
@@ -5957,35 +5957,35 @@
           "amount": 20,
           "cumulative": 20,
           "startSec": 0,
-          "endSec": 40,
-          "durationSec": 40,
-          "pourDurationSec": 6,
+          "endSec": 35,
+          "durationSec": 35,
+          "pourDurationSec": 7,
           "flowType": "medium",
-          "flowRateGps": 3.3
+          "flowRateGps": 2.9
         },
         {
           "index": 2,
           "name": "第一段注水",
           "amount": 39,
           "cumulative": 59,
-          "startSec": 40,
-          "endSec": 95,
-          "durationSec": 55,
-          "pourDurationSec": 12,
+          "startSec": 35,
+          "endSec": 75,
+          "durationSec": 40,
+          "pourDurationSec": 14,
           "flowType": "medium",
-          "flowRateGps": 3.3
+          "flowRateGps": 2.8
         },
         {
           "index": 3,
           "name": "第二段注水與收尾",
           "amount": 31,
           "cumulative": 90,
-          "startSec": 95,
-          "endSec": 135,
-          "durationSec": 40,
-          "pourDurationSec": 13,
+          "startSec": 75,
+          "endSec": 110,
+          "durationSec": 35,
+          "pourDurationSec": 10,
           "flowType": "gentle",
-          "flowRateGps": 2.4
+          "flowRateGps": 3.1
         }
       ]
     },
@@ -6035,9 +6035,9 @@
           "startSec": 95,
           "endSec": 150,
           "durationSec": 55,
-          "pourDurationSec": 37,
+          "pourDurationSec": 24,
           "flowType": "gentle",
-          "flowRateGps": 2.4
+          "flowRateGps": 3.7
         }
       ]
     },
@@ -6087,9 +6087,9 @@
           "startSec": 95,
           "endSec": 150,
           "durationSec": 55,
-          "pourDurationSec": 20,
+          "pourDurationSec": 13,
           "flowType": "gentle",
-          "flowRateGps": 2.4
+          "flowRateGps": 3.6
         }
       ]
     },
@@ -6115,9 +6115,9 @@
           "startSec": 0,
           "endSec": 40,
           "durationSec": 40,
-          "pourDurationSec": 12,
+          "pourDurationSec": 11,
           "flowType": "medium",
-          "flowRateGps": 3.3
+          "flowRateGps": 3.6
         },
         {
           "index": 2,
@@ -6127,9 +6127,9 @@
           "startSec": 40,
           "endSec": 95,
           "durationSec": 55,
-          "pourDurationSec": 43,
+          "pourDurationSec": 39,
           "flowType": "medium",
-          "flowRateGps": 3.3
+          "flowRateGps": 3.7
         },
         {
           "index": 3,
@@ -6139,9 +6139,9 @@
           "startSec": 95,
           "endSec": 150,
           "durationSec": 55,
-          "pourDurationSec": 49,
+          "pourDurationSec": 29,
           "flowType": "gentle",
-          "flowRateGps": 2.4
+          "flowRateGps": 4
         }
       ]
     },
@@ -6167,9 +6167,9 @@
           "startSec": 0,
           "endSec": 40,
           "durationSec": 40,
-          "pourDurationSec": 12,
+          "pourDurationSec": 11,
           "flowType": "medium",
-          "flowRateGps": 3.3
+          "flowRateGps": 3.6
         },
         {
           "index": 2,
@@ -6179,9 +6179,9 @@
           "startSec": 40,
           "endSec": 95,
           "durationSec": 55,
-          "pourDurationSec": 23,
+          "pourDurationSec": 21,
           "flowType": "medium",
-          "flowRateGps": 3.3
+          "flowRateGps": 3.7
         },
         {
           "index": 3,
@@ -6191,9 +6191,9 @@
           "startSec": 95,
           "endSec": 150,
           "durationSec": 55,
-          "pourDurationSec": 26,
+          "pourDurationSec": 16,
           "flowType": "gentle",
-          "flowRateGps": 2.4
+          "flowRateGps": 3.9
         }
       ]
     },
@@ -6209,7 +6209,7 @@
       "totalWater": 450,
       "iceWeight": 0,
       "totalLiquidMass": 450,
-      "totalDurationSec": 180,
+      "totalDurationSec": 195,
       "steps": [
         {
           "index": 1,
@@ -6219,9 +6219,9 @@
           "startSec": 0,
           "endSec": 40,
           "durationSec": 40,
-          "pourDurationSec": 18,
+          "pourDurationSec": 16,
           "flowType": "medium",
-          "flowRateGps": 3.3
+          "flowRateGps": 3.8
         },
         {
           "index": 2,
@@ -6229,23 +6229,23 @@
           "amount": 215,
           "cumulative": 275,
           "startSec": 40,
-          "endSec": 95,
-          "durationSec": 55,
-          "pourDurationSec": 51,
+          "endSec": 110,
+          "durationSec": 70,
+          "pourDurationSec": 49,
           "flowType": "medium",
-          "flowRateGps": 4.2
+          "flowRateGps": 4.4
         },
         {
           "index": 3,
           "name": "第二段注水與收尾",
           "amount": 175,
           "cumulative": 450,
-          "startSec": 95,
-          "endSec": 180,
+          "startSec": 110,
+          "endSec": 195,
           "durationSec": 85,
-          "pourDurationSec": 73,
+          "pourDurationSec": 37,
           "flowType": "gentle",
-          "flowRateGps": 2.4
+          "flowRateGps": 4.7
         }
       ]
     },
@@ -6271,9 +6271,9 @@
           "startSec": 0,
           "endSec": 40,
           "durationSec": 40,
-          "pourDurationSec": 18,
+          "pourDurationSec": 16,
           "flowType": "medium",
-          "flowRateGps": 3.3
+          "flowRateGps": 3.8
         },
         {
           "index": 2,
@@ -6283,9 +6283,9 @@
           "startSec": 40,
           "endSec": 95,
           "durationSec": 55,
-          "pourDurationSec": 35,
+          "pourDurationSec": 27,
           "flowType": "medium",
-          "flowRateGps": 3.3
+          "flowRateGps": 4.3
         },
         {
           "index": 3,
@@ -6295,9 +6295,9 @@
           "startSec": 95,
           "endSec": 180,
           "durationSec": 85,
-          "pourDurationSec": 39,
+          "pourDurationSec": 20,
           "flowType": "gentle",
-          "flowRateGps": 2.4
+          "flowRateGps": 4.7
         }
       ]
     },
@@ -6313,7 +6313,7 @@
       "totalWater": 150,
       "iceWeight": 0,
       "totalLiquidMass": 150,
-      "totalDurationSec": 135,
+      "totalDurationSec": 130,
       "steps": [
         {
           "index": 1,
@@ -6321,35 +6321,35 @@
           "amount": 20,
           "cumulative": 20,
           "startSec": 0,
-          "endSec": 40,
-          "durationSec": 40,
-          "pourDurationSec": 6,
+          "endSec": 35,
+          "durationSec": 35,
+          "pourDurationSec": 7,
           "flowType": "medium",
-          "flowRateGps": 3.3
+          "flowRateGps": 2.9
         },
         {
           "index": 2,
           "name": "第一段注水",
           "amount": 72,
           "cumulative": 92,
-          "startSec": 40,
-          "endSec": 95,
-          "durationSec": 55,
-          "pourDurationSec": 22,
+          "startSec": 35,
+          "endSec": 85,
+          "durationSec": 50,
+          "pourDurationSec": 26,
           "flowType": "medium",
-          "flowRateGps": 3.3
+          "flowRateGps": 2.8
         },
         {
           "index": 3,
           "name": "第二段注水與收尾",
           "amount": 58,
           "cumulative": 150,
-          "startSec": 95,
-          "endSec": 135,
-          "durationSec": 40,
-          "pourDurationSec": 24,
+          "startSec": 85,
+          "endSec": 130,
+          "durationSec": 45,
+          "pourDurationSec": 19,
           "flowType": "gentle",
-          "flowRateGps": 2.4
+          "flowRateGps": 3.1
         }
       ]
     },
@@ -6365,7 +6365,7 @@
       "totalWater": 90,
       "iceWeight": 60,
       "totalLiquidMass": 150,
-      "totalDurationSec": 135,
+      "totalDurationSec": 110,
       "steps": [
         {
           "index": 1,
@@ -6373,35 +6373,35 @@
           "amount": 20,
           "cumulative": 20,
           "startSec": 0,
-          "endSec": 40,
-          "durationSec": 40,
-          "pourDurationSec": 6,
+          "endSec": 35,
+          "durationSec": 35,
+          "pourDurationSec": 7,
           "flowType": "medium",
-          "flowRateGps": 3.3
+          "flowRateGps": 2.9
         },
         {
           "index": 2,
           "name": "第一段注水",
           "amount": 39,
           "cumulative": 59,
-          "startSec": 40,
-          "endSec": 95,
-          "durationSec": 55,
-          "pourDurationSec": 12,
+          "startSec": 35,
+          "endSec": 75,
+          "durationSec": 40,
+          "pourDurationSec": 14,
           "flowType": "medium",
-          "flowRateGps": 3.3
+          "flowRateGps": 2.8
         },
         {
           "index": 3,
           "name": "第二段注水與收尾",
           "amount": 31,
           "cumulative": 90,
-          "startSec": 95,
-          "endSec": 135,
-          "durationSec": 40,
-          "pourDurationSec": 13,
+          "startSec": 75,
+          "endSec": 110,
+          "durationSec": 35,
+          "pourDurationSec": 10,
           "flowType": "gentle",
-          "flowRateGps": 2.4
+          "flowRateGps": 3.1
         }
       ]
     },
@@ -6451,9 +6451,9 @@
           "startSec": 95,
           "endSec": 150,
           "durationSec": 55,
-          "pourDurationSec": 37,
+          "pourDurationSec": 24,
           "flowType": "gentle",
-          "flowRateGps": 2.4
+          "flowRateGps": 3.7
         }
       ]
     },
@@ -6503,9 +6503,9 @@
           "startSec": 95,
           "endSec": 150,
           "durationSec": 55,
-          "pourDurationSec": 20,
+          "pourDurationSec": 13,
           "flowType": "gentle",
-          "flowRateGps": 2.4
+          "flowRateGps": 3.6
         }
       ]
     },
@@ -6531,9 +6531,9 @@
           "startSec": 0,
           "endSec": 40,
           "durationSec": 40,
-          "pourDurationSec": 12,
+          "pourDurationSec": 11,
           "flowType": "medium",
-          "flowRateGps": 3.3
+          "flowRateGps": 3.6
         },
         {
           "index": 2,
@@ -6543,9 +6543,9 @@
           "startSec": 40,
           "endSec": 95,
           "durationSec": 55,
-          "pourDurationSec": 43,
+          "pourDurationSec": 39,
           "flowType": "medium",
-          "flowRateGps": 3.3
+          "flowRateGps": 3.7
         },
         {
           "index": 3,
@@ -6555,9 +6555,9 @@
           "startSec": 95,
           "endSec": 150,
           "durationSec": 55,
-          "pourDurationSec": 49,
+          "pourDurationSec": 29,
           "flowType": "gentle",
-          "flowRateGps": 2.4
+          "flowRateGps": 4
         }
       ]
     },
@@ -6583,9 +6583,9 @@
           "startSec": 0,
           "endSec": 40,
           "durationSec": 40,
-          "pourDurationSec": 12,
+          "pourDurationSec": 11,
           "flowType": "medium",
-          "flowRateGps": 3.3
+          "flowRateGps": 3.6
         },
         {
           "index": 2,
@@ -6595,9 +6595,9 @@
           "startSec": 40,
           "endSec": 95,
           "durationSec": 55,
-          "pourDurationSec": 23,
+          "pourDurationSec": 21,
           "flowType": "medium",
-          "flowRateGps": 3.3
+          "flowRateGps": 3.7
         },
         {
           "index": 3,
@@ -6607,9 +6607,9 @@
           "startSec": 95,
           "endSec": 150,
           "durationSec": 55,
-          "pourDurationSec": 26,
+          "pourDurationSec": 16,
           "flowType": "gentle",
-          "flowRateGps": 2.4
+          "flowRateGps": 3.9
         }
       ]
     },
@@ -6625,7 +6625,7 @@
       "totalWater": 450,
       "iceWeight": 0,
       "totalLiquidMass": 450,
-      "totalDurationSec": 180,
+      "totalDurationSec": 195,
       "steps": [
         {
           "index": 1,
@@ -6635,9 +6635,9 @@
           "startSec": 0,
           "endSec": 40,
           "durationSec": 40,
-          "pourDurationSec": 18,
+          "pourDurationSec": 16,
           "flowType": "medium",
-          "flowRateGps": 3.3
+          "flowRateGps": 3.8
         },
         {
           "index": 2,
@@ -6645,23 +6645,23 @@
           "amount": 215,
           "cumulative": 275,
           "startSec": 40,
-          "endSec": 95,
-          "durationSec": 55,
-          "pourDurationSec": 51,
+          "endSec": 110,
+          "durationSec": 70,
+          "pourDurationSec": 49,
           "flowType": "medium",
-          "flowRateGps": 4.2
+          "flowRateGps": 4.4
         },
         {
           "index": 3,
           "name": "第二段注水與收尾",
           "amount": 175,
           "cumulative": 450,
-          "startSec": 95,
-          "endSec": 180,
+          "startSec": 110,
+          "endSec": 195,
           "durationSec": 85,
-          "pourDurationSec": 73,
+          "pourDurationSec": 37,
           "flowType": "gentle",
-          "flowRateGps": 2.4
+          "flowRateGps": 4.7
         }
       ]
     },
@@ -6687,9 +6687,9 @@
           "startSec": 0,
           "endSec": 40,
           "durationSec": 40,
-          "pourDurationSec": 18,
+          "pourDurationSec": 16,
           "flowType": "medium",
-          "flowRateGps": 3.3
+          "flowRateGps": 3.8
         },
         {
           "index": 2,
@@ -6699,9 +6699,9 @@
           "startSec": 40,
           "endSec": 95,
           "durationSec": 55,
-          "pourDurationSec": 35,
+          "pourDurationSec": 27,
           "flowType": "medium",
-          "flowRateGps": 3.3
+          "flowRateGps": 4.3
         },
         {
           "index": 3,
@@ -6711,9 +6711,9 @@
           "startSec": 95,
           "endSec": 180,
           "durationSec": 85,
-          "pourDurationSec": 39,
+          "pourDurationSec": 20,
           "flowType": "gentle",
-          "flowRateGps": 2.4
+          "flowRateGps": 4.7
         }
       ]
     },
@@ -6729,7 +6729,7 @@
       "totalWater": 150,
       "iceWeight": 0,
       "totalLiquidMass": 150,
-      "totalDurationSec": 135,
+      "totalDurationSec": 130,
       "steps": [
         {
           "index": 1,
@@ -6737,35 +6737,35 @@
           "amount": 20,
           "cumulative": 20,
           "startSec": 0,
-          "endSec": 40,
-          "durationSec": 40,
-          "pourDurationSec": 6,
+          "endSec": 35,
+          "durationSec": 35,
+          "pourDurationSec": 7,
           "flowType": "medium",
-          "flowRateGps": 3.3
+          "flowRateGps": 2.9
         },
         {
           "index": 2,
           "name": "第一段注水",
           "amount": 72,
           "cumulative": 92,
-          "startSec": 40,
-          "endSec": 95,
-          "durationSec": 55,
-          "pourDurationSec": 22,
+          "startSec": 35,
+          "endSec": 85,
+          "durationSec": 50,
+          "pourDurationSec": 26,
           "flowType": "medium",
-          "flowRateGps": 3.3
+          "flowRateGps": 2.8
         },
         {
           "index": 3,
           "name": "第二段注水與收尾",
           "amount": 58,
           "cumulative": 150,
-          "startSec": 95,
-          "endSec": 135,
-          "durationSec": 40,
-          "pourDurationSec": 24,
+          "startSec": 85,
+          "endSec": 130,
+          "durationSec": 45,
+          "pourDurationSec": 19,
           "flowType": "gentle",
-          "flowRateGps": 2.4
+          "flowRateGps": 3.1
         }
       ]
     },
@@ -6781,7 +6781,7 @@
       "totalWater": 90,
       "iceWeight": 60,
       "totalLiquidMass": 150,
-      "totalDurationSec": 135,
+      "totalDurationSec": 110,
       "steps": [
         {
           "index": 1,
@@ -6789,35 +6789,35 @@
           "amount": 20,
           "cumulative": 20,
           "startSec": 0,
-          "endSec": 40,
-          "durationSec": 40,
-          "pourDurationSec": 6,
+          "endSec": 35,
+          "durationSec": 35,
+          "pourDurationSec": 7,
           "flowType": "medium",
-          "flowRateGps": 3.3
+          "flowRateGps": 2.9
         },
         {
           "index": 2,
           "name": "第一段注水",
           "amount": 39,
           "cumulative": 59,
-          "startSec": 40,
-          "endSec": 95,
-          "durationSec": 55,
-          "pourDurationSec": 12,
+          "startSec": 35,
+          "endSec": 75,
+          "durationSec": 40,
+          "pourDurationSec": 14,
           "flowType": "medium",
-          "flowRateGps": 3.3
+          "flowRateGps": 2.8
         },
         {
           "index": 3,
           "name": "第二段注水與收尾",
           "amount": 31,
           "cumulative": 90,
-          "startSec": 95,
-          "endSec": 135,
-          "durationSec": 40,
-          "pourDurationSec": 13,
+          "startSec": 75,
+          "endSec": 110,
+          "durationSec": 35,
+          "pourDurationSec": 10,
           "flowType": "gentle",
-          "flowRateGps": 2.4
+          "flowRateGps": 3.1
         }
       ]
     },
@@ -6867,9 +6867,9 @@
           "startSec": 95,
           "endSec": 150,
           "durationSec": 55,
-          "pourDurationSec": 37,
+          "pourDurationSec": 24,
           "flowType": "gentle",
-          "flowRateGps": 2.4
+          "flowRateGps": 3.7
         }
       ]
     },
@@ -6919,9 +6919,9 @@
           "startSec": 95,
           "endSec": 150,
           "durationSec": 55,
-          "pourDurationSec": 20,
+          "pourDurationSec": 13,
           "flowType": "gentle",
-          "flowRateGps": 2.4
+          "flowRateGps": 3.6
         }
       ]
     },
@@ -6947,9 +6947,9 @@
           "startSec": 0,
           "endSec": 40,
           "durationSec": 40,
-          "pourDurationSec": 12,
+          "pourDurationSec": 11,
           "flowType": "medium",
-          "flowRateGps": 3.3
+          "flowRateGps": 3.6
         },
         {
           "index": 2,
@@ -6959,9 +6959,9 @@
           "startSec": 40,
           "endSec": 95,
           "durationSec": 55,
-          "pourDurationSec": 43,
+          "pourDurationSec": 39,
           "flowType": "medium",
-          "flowRateGps": 3.3
+          "flowRateGps": 3.7
         },
         {
           "index": 3,
@@ -6971,9 +6971,9 @@
           "startSec": 95,
           "endSec": 150,
           "durationSec": 55,
-          "pourDurationSec": 49,
+          "pourDurationSec": 29,
           "flowType": "gentle",
-          "flowRateGps": 2.4
+          "flowRateGps": 4
         }
       ]
     },
@@ -6999,9 +6999,9 @@
           "startSec": 0,
           "endSec": 40,
           "durationSec": 40,
-          "pourDurationSec": 12,
+          "pourDurationSec": 11,
           "flowType": "medium",
-          "flowRateGps": 3.3
+          "flowRateGps": 3.6
         },
         {
           "index": 2,
@@ -7011,9 +7011,9 @@
           "startSec": 40,
           "endSec": 95,
           "durationSec": 55,
-          "pourDurationSec": 23,
+          "pourDurationSec": 21,
           "flowType": "medium",
-          "flowRateGps": 3.3
+          "flowRateGps": 3.7
         },
         {
           "index": 3,
@@ -7023,9 +7023,9 @@
           "startSec": 95,
           "endSec": 150,
           "durationSec": 55,
-          "pourDurationSec": 26,
+          "pourDurationSec": 16,
           "flowType": "gentle",
-          "flowRateGps": 2.4
+          "flowRateGps": 3.9
         }
       ]
     },
@@ -7041,7 +7041,7 @@
       "totalWater": 450,
       "iceWeight": 0,
       "totalLiquidMass": 450,
-      "totalDurationSec": 180,
+      "totalDurationSec": 195,
       "steps": [
         {
           "index": 1,
@@ -7051,9 +7051,9 @@
           "startSec": 0,
           "endSec": 40,
           "durationSec": 40,
-          "pourDurationSec": 18,
+          "pourDurationSec": 16,
           "flowType": "medium",
-          "flowRateGps": 3.3
+          "flowRateGps": 3.8
         },
         {
           "index": 2,
@@ -7061,23 +7061,23 @@
           "amount": 215,
           "cumulative": 275,
           "startSec": 40,
-          "endSec": 95,
-          "durationSec": 55,
-          "pourDurationSec": 51,
+          "endSec": 110,
+          "durationSec": 70,
+          "pourDurationSec": 49,
           "flowType": "medium",
-          "flowRateGps": 4.2
+          "flowRateGps": 4.4
         },
         {
           "index": 3,
           "name": "第二段注水與收尾",
           "amount": 175,
           "cumulative": 450,
-          "startSec": 95,
-          "endSec": 180,
+          "startSec": 110,
+          "endSec": 195,
           "durationSec": 85,
-          "pourDurationSec": 73,
+          "pourDurationSec": 37,
           "flowType": "gentle",
-          "flowRateGps": 2.4
+          "flowRateGps": 4.7
         }
       ]
     },
@@ -7103,9 +7103,9 @@
           "startSec": 0,
           "endSec": 40,
           "durationSec": 40,
-          "pourDurationSec": 18,
+          "pourDurationSec": 16,
           "flowType": "medium",
-          "flowRateGps": 3.3
+          "flowRateGps": 3.8
         },
         {
           "index": 2,
@@ -7115,9 +7115,9 @@
           "startSec": 40,
           "endSec": 95,
           "durationSec": 55,
-          "pourDurationSec": 35,
+          "pourDurationSec": 27,
           "flowType": "medium",
-          "flowRateGps": 3.3
+          "flowRateGps": 4.3
         },
         {
           "index": 3,
@@ -7127,9 +7127,9 @@
           "startSec": 95,
           "endSec": 180,
           "durationSec": 85,
-          "pourDurationSec": 39,
+          "pourDurationSec": 20,
           "flowType": "gentle",
-          "flowRateGps": 2.4
+          "flowRateGps": 4.7
         }
       ]
     },
@@ -7167,9 +7167,9 @@
           "startSec": 45,
           "endSec": 75,
           "durationSec": 30,
-          "pourDurationSec": 17,
+          "pourDurationSec": 30,
           "flowType": "fast",
-          "flowRateGps": 4.7
+          "flowRateGps": 2.7
         },
         {
           "index": 3,
@@ -7179,9 +7179,9 @@
           "startSec": 75,
           "endSec": 105,
           "durationSec": 30,
-          "pourDurationSec": 27,
-          "flowType": "gentle",
-          "flowRateGps": 2.5
+          "pourDurationSec": 30,
+          "flowType": "medium_fast",
+          "flowRateGps": 2.2
         },
         {
           "index": 4,
@@ -7231,9 +7231,9 @@
           "startSec": 45,
           "endSec": 75,
           "durationSec": 30,
-          "pourDurationSec": 8,
+          "pourDurationSec": 30,
           "flowType": "fast",
-          "flowRateGps": 5
+          "flowRateGps": 1.3
         },
         {
           "index": 3,
@@ -7243,9 +7243,9 @@
           "startSec": 75,
           "endSec": 105,
           "durationSec": 30,
-          "pourDurationSec": 17,
-          "flowType": "gentle",
-          "flowRateGps": 2.4
+          "pourDurationSec": 30,
+          "flowType": "medium_fast",
+          "flowRateGps": 1.3
         },
         {
           "index": 4,
@@ -7295,9 +7295,9 @@
           "startSec": 45,
           "endSec": 75,
           "durationSec": 30,
-          "pourDurationSec": 24,
+          "pourDurationSec": 30,
           "flowType": "fast",
-          "flowRateGps": 5
+          "flowRateGps": 4
         },
         {
           "index": 3,
@@ -7307,9 +7307,9 @@
           "startSec": 75,
           "endSec": 105,
           "durationSec": 30,
-          "pourDurationSec": 28,
-          "flowType": "gentle",
-          "flowRateGps": 3.6
+          "pourDurationSec": 30,
+          "flowType": "medium_fast",
+          "flowRateGps": 3.3
         },
         {
           "index": 4,
@@ -7359,9 +7359,9 @@
           "startSec": 45,
           "endSec": 75,
           "durationSec": 30,
-          "pourDurationSec": 13,
+          "pourDurationSec": 30,
           "flowType": "fast",
-          "flowRateGps": 4.7
+          "flowRateGps": 2
         },
         {
           "index": 3,
@@ -7371,9 +7371,9 @@
           "startSec": 75,
           "endSec": 105,
           "durationSec": 30,
-          "pourDurationSec": 25,
-          "flowType": "gentle",
-          "flowRateGps": 2.4
+          "pourDurationSec": 30,
+          "flowType": "medium_fast",
+          "flowRateGps": 2
         },
         {
           "index": 4,
@@ -7423,9 +7423,9 @@
           "startSec": 45,
           "endSec": 75,
           "durationSec": 30,
-          "pourDurationSec": 25,
+          "pourDurationSec": 30,
           "flowType": "fast",
-          "flowRateGps": 6.4
+          "flowRateGps": 5.3
         },
         {
           "index": 3,
@@ -7436,7 +7436,7 @@
           "endSec": 105,
           "durationSec": 30,
           "pourDurationSec": 30,
-          "flowType": "gentle",
+          "flowType": "medium_fast",
           "flowRateGps": 4.5
         },
         {
@@ -7487,9 +7487,9 @@
           "startSec": 45,
           "endSec": 75,
           "durationSec": 30,
-          "pourDurationSec": 17,
+          "pourDurationSec": 30,
           "flowType": "fast",
-          "flowRateGps": 4.7
+          "flowRateGps": 2.7
         },
         {
           "index": 3,
@@ -7499,9 +7499,9 @@
           "startSec": 75,
           "endSec": 105,
           "durationSec": 30,
-          "pourDurationSec": 27,
-          "flowType": "gentle",
-          "flowRateGps": 3
+          "pourDurationSec": 30,
+          "flowType": "medium_fast",
+          "flowRateGps": 2.7
         },
         {
           "index": 4,
@@ -7564,7 +7564,7 @@
           "endSec": 105,
           "durationSec": 30,
           "pourDurationSec": 30,
-          "flowType": "gentle",
+          "flowType": "medium_fast",
           "flowRateGps": 6.7
         },
         {
@@ -7615,9 +7615,9 @@
           "startSec": 45,
           "endSec": 75,
           "durationSec": 30,
-          "pourDurationSec": 24,
+          "pourDurationSec": 30,
           "flowType": "fast",
-          "flowRateGps": 5
+          "flowRateGps": 4
         },
         {
           "index": 3,
@@ -7628,7 +7628,7 @@
           "endSec": 105,
           "durationSec": 30,
           "pourDurationSec": 30,
-          "flowType": "gentle",
+          "flowType": "medium_fast",
           "flowRateGps": 4
         },
         {
@@ -7679,9 +7679,9 @@
           "startSec": 45,
           "endSec": 75,
           "durationSec": 30,
-          "pourDurationSec": 17,
+          "pourDurationSec": 30,
           "flowType": "fast",
-          "flowRateGps": 4.7
+          "flowRateGps": 2.7
         },
         {
           "index": 3,
@@ -7691,9 +7691,9 @@
           "startSec": 75,
           "endSec": 105,
           "durationSec": 30,
-          "pourDurationSec": 27,
-          "flowType": "gentle",
-          "flowRateGps": 2.5
+          "pourDurationSec": 30,
+          "flowType": "medium_fast",
+          "flowRateGps": 2.2
         },
         {
           "index": 4,
@@ -7743,9 +7743,9 @@
           "startSec": 45,
           "endSec": 75,
           "durationSec": 30,
-          "pourDurationSec": 8,
+          "pourDurationSec": 30,
           "flowType": "fast",
-          "flowRateGps": 5
+          "flowRateGps": 1.3
         },
         {
           "index": 3,
@@ -7755,9 +7755,9 @@
           "startSec": 75,
           "endSec": 105,
           "durationSec": 30,
-          "pourDurationSec": 17,
-          "flowType": "gentle",
-          "flowRateGps": 2.4
+          "pourDurationSec": 30,
+          "flowType": "medium_fast",
+          "flowRateGps": 1.3
         },
         {
           "index": 4,
@@ -7807,9 +7807,9 @@
           "startSec": 45,
           "endSec": 75,
           "durationSec": 30,
-          "pourDurationSec": 24,
+          "pourDurationSec": 30,
           "flowType": "fast",
-          "flowRateGps": 5
+          "flowRateGps": 4
         },
         {
           "index": 3,
@@ -7819,9 +7819,9 @@
           "startSec": 75,
           "endSec": 105,
           "durationSec": 30,
-          "pourDurationSec": 28,
-          "flowType": "gentle",
-          "flowRateGps": 3.6
+          "pourDurationSec": 30,
+          "flowType": "medium_fast",
+          "flowRateGps": 3.3
         },
         {
           "index": 4,
@@ -7871,9 +7871,9 @@
           "startSec": 45,
           "endSec": 75,
           "durationSec": 30,
-          "pourDurationSec": 13,
+          "pourDurationSec": 30,
           "flowType": "fast",
-          "flowRateGps": 4.7
+          "flowRateGps": 2
         },
         {
           "index": 3,
@@ -7883,9 +7883,9 @@
           "startSec": 75,
           "endSec": 105,
           "durationSec": 30,
-          "pourDurationSec": 25,
-          "flowType": "gentle",
-          "flowRateGps": 2.4
+          "pourDurationSec": 30,
+          "flowType": "medium_fast",
+          "flowRateGps": 2
         },
         {
           "index": 4,
@@ -7935,9 +7935,9 @@
           "startSec": 45,
           "endSec": 75,
           "durationSec": 30,
-          "pourDurationSec": 25,
+          "pourDurationSec": 30,
           "flowType": "fast",
-          "flowRateGps": 6.4
+          "flowRateGps": 5.3
         },
         {
           "index": 3,
@@ -7948,7 +7948,7 @@
           "endSec": 105,
           "durationSec": 30,
           "pourDurationSec": 30,
-          "flowType": "gentle",
+          "flowType": "medium_fast",
           "flowRateGps": 4.5
         },
         {
@@ -7999,9 +7999,9 @@
           "startSec": 45,
           "endSec": 75,
           "durationSec": 30,
-          "pourDurationSec": 17,
+          "pourDurationSec": 30,
           "flowType": "fast",
-          "flowRateGps": 4.7
+          "flowRateGps": 2.7
         },
         {
           "index": 3,
@@ -8011,9 +8011,9 @@
           "startSec": 75,
           "endSec": 105,
           "durationSec": 30,
-          "pourDurationSec": 27,
-          "flowType": "gentle",
-          "flowRateGps": 3
+          "pourDurationSec": 30,
+          "flowType": "medium_fast",
+          "flowRateGps": 2.7
         },
         {
           "index": 4,
@@ -8076,7 +8076,7 @@
           "endSec": 105,
           "durationSec": 30,
           "pourDurationSec": 30,
-          "flowType": "gentle",
+          "flowType": "medium_fast",
           "flowRateGps": 6.7
         },
         {
@@ -8127,9 +8127,9 @@
           "startSec": 45,
           "endSec": 75,
           "durationSec": 30,
-          "pourDurationSec": 24,
+          "pourDurationSec": 30,
           "flowType": "fast",
-          "flowRateGps": 5
+          "flowRateGps": 4
         },
         {
           "index": 3,
@@ -8140,7 +8140,7 @@
           "endSec": 105,
           "durationSec": 30,
           "pourDurationSec": 30,
-          "flowType": "gentle",
+          "flowType": "medium_fast",
           "flowRateGps": 4
         },
         {
@@ -8191,9 +8191,9 @@
           "startSec": 45,
           "endSec": 75,
           "durationSec": 30,
-          "pourDurationSec": 17,
+          "pourDurationSec": 30,
           "flowType": "fast",
-          "flowRateGps": 4.7
+          "flowRateGps": 2.7
         },
         {
           "index": 3,
@@ -8203,9 +8203,9 @@
           "startSec": 75,
           "endSec": 105,
           "durationSec": 30,
-          "pourDurationSec": 27,
-          "flowType": "gentle",
-          "flowRateGps": 2.5
+          "pourDurationSec": 30,
+          "flowType": "medium_fast",
+          "flowRateGps": 2.2
         },
         {
           "index": 4,
@@ -8255,9 +8255,9 @@
           "startSec": 45,
           "endSec": 75,
           "durationSec": 30,
-          "pourDurationSec": 8,
+          "pourDurationSec": 30,
           "flowType": "fast",
-          "flowRateGps": 5
+          "flowRateGps": 1.3
         },
         {
           "index": 3,
@@ -8267,9 +8267,9 @@
           "startSec": 75,
           "endSec": 105,
           "durationSec": 30,
-          "pourDurationSec": 17,
-          "flowType": "gentle",
-          "flowRateGps": 2.4
+          "pourDurationSec": 30,
+          "flowType": "medium_fast",
+          "flowRateGps": 1.3
         },
         {
           "index": 4,
@@ -8319,9 +8319,9 @@
           "startSec": 45,
           "endSec": 75,
           "durationSec": 30,
-          "pourDurationSec": 24,
+          "pourDurationSec": 30,
           "flowType": "fast",
-          "flowRateGps": 5
+          "flowRateGps": 4
         },
         {
           "index": 3,
@@ -8331,9 +8331,9 @@
           "startSec": 75,
           "endSec": 105,
           "durationSec": 30,
-          "pourDurationSec": 28,
-          "flowType": "gentle",
-          "flowRateGps": 3.6
+          "pourDurationSec": 30,
+          "flowType": "medium_fast",
+          "flowRateGps": 3.3
         },
         {
           "index": 4,
@@ -8383,9 +8383,9 @@
           "startSec": 45,
           "endSec": 75,
           "durationSec": 30,
-          "pourDurationSec": 13,
+          "pourDurationSec": 30,
           "flowType": "fast",
-          "flowRateGps": 4.7
+          "flowRateGps": 2
         },
         {
           "index": 3,
@@ -8395,9 +8395,9 @@
           "startSec": 75,
           "endSec": 105,
           "durationSec": 30,
-          "pourDurationSec": 25,
-          "flowType": "gentle",
-          "flowRateGps": 2.4
+          "pourDurationSec": 30,
+          "flowType": "medium_fast",
+          "flowRateGps": 2
         },
         {
           "index": 4,
@@ -8447,9 +8447,9 @@
           "startSec": 45,
           "endSec": 75,
           "durationSec": 30,
-          "pourDurationSec": 25,
+          "pourDurationSec": 30,
           "flowType": "fast",
-          "flowRateGps": 6.4
+          "flowRateGps": 5.3
         },
         {
           "index": 3,
@@ -8460,7 +8460,7 @@
           "endSec": 105,
           "durationSec": 30,
           "pourDurationSec": 30,
-          "flowType": "gentle",
+          "flowType": "medium_fast",
           "flowRateGps": 4.5
         },
         {
@@ -8511,9 +8511,9 @@
           "startSec": 45,
           "endSec": 75,
           "durationSec": 30,
-          "pourDurationSec": 17,
+          "pourDurationSec": 30,
           "flowType": "fast",
-          "flowRateGps": 4.7
+          "flowRateGps": 2.7
         },
         {
           "index": 3,
@@ -8523,9 +8523,9 @@
           "startSec": 75,
           "endSec": 105,
           "durationSec": 30,
-          "pourDurationSec": 27,
-          "flowType": "gentle",
-          "flowRateGps": 3
+          "pourDurationSec": 30,
+          "flowType": "medium_fast",
+          "flowRateGps": 2.7
         },
         {
           "index": 4,
@@ -8588,7 +8588,7 @@
           "endSec": 105,
           "durationSec": 30,
           "pourDurationSec": 30,
-          "flowType": "gentle",
+          "flowType": "medium_fast",
           "flowRateGps": 6.7
         },
         {
@@ -8639,9 +8639,9 @@
           "startSec": 45,
           "endSec": 75,
           "durationSec": 30,
-          "pourDurationSec": 24,
+          "pourDurationSec": 30,
           "flowType": "fast",
-          "flowRateGps": 5
+          "flowRateGps": 4
         },
         {
           "index": 3,
@@ -8652,7 +8652,7 @@
           "endSec": 105,
           "durationSec": 30,
           "pourDurationSec": 30,
-          "flowType": "gentle",
+          "flowType": "medium_fast",
           "flowRateGps": 4
         },
         {
@@ -8703,9 +8703,9 @@
           "startSec": 45,
           "endSec": 75,
           "durationSec": 30,
-          "pourDurationSec": 17,
+          "pourDurationSec": 30,
           "flowType": "fast",
-          "flowRateGps": 4.7
+          "flowRateGps": 2.7
         },
         {
           "index": 3,
@@ -8715,9 +8715,9 @@
           "startSec": 75,
           "endSec": 105,
           "durationSec": 30,
-          "pourDurationSec": 27,
-          "flowType": "gentle",
-          "flowRateGps": 2.5
+          "pourDurationSec": 30,
+          "flowType": "medium_fast",
+          "flowRateGps": 2.2
         },
         {
           "index": 4,
@@ -8767,9 +8767,9 @@
           "startSec": 45,
           "endSec": 75,
           "durationSec": 30,
-          "pourDurationSec": 8,
+          "pourDurationSec": 30,
           "flowType": "fast",
-          "flowRateGps": 5
+          "flowRateGps": 1.3
         },
         {
           "index": 3,
@@ -8779,9 +8779,9 @@
           "startSec": 75,
           "endSec": 105,
           "durationSec": 30,
-          "pourDurationSec": 17,
-          "flowType": "gentle",
-          "flowRateGps": 2.4
+          "pourDurationSec": 30,
+          "flowType": "medium_fast",
+          "flowRateGps": 1.3
         },
         {
           "index": 4,
@@ -8831,9 +8831,9 @@
           "startSec": 45,
           "endSec": 75,
           "durationSec": 30,
-          "pourDurationSec": 24,
+          "pourDurationSec": 30,
           "flowType": "fast",
-          "flowRateGps": 5
+          "flowRateGps": 4
         },
         {
           "index": 3,
@@ -8843,9 +8843,9 @@
           "startSec": 75,
           "endSec": 105,
           "durationSec": 30,
-          "pourDurationSec": 28,
-          "flowType": "gentle",
-          "flowRateGps": 3.6
+          "pourDurationSec": 30,
+          "flowType": "medium_fast",
+          "flowRateGps": 3.3
         },
         {
           "index": 4,
@@ -8895,9 +8895,9 @@
           "startSec": 45,
           "endSec": 75,
           "durationSec": 30,
-          "pourDurationSec": 13,
+          "pourDurationSec": 30,
           "flowType": "fast",
-          "flowRateGps": 4.7
+          "flowRateGps": 2
         },
         {
           "index": 3,
@@ -8907,9 +8907,9 @@
           "startSec": 75,
           "endSec": 105,
           "durationSec": 30,
-          "pourDurationSec": 25,
-          "flowType": "gentle",
-          "flowRateGps": 2.4
+          "pourDurationSec": 30,
+          "flowType": "medium_fast",
+          "flowRateGps": 2
         },
         {
           "index": 4,
@@ -8959,9 +8959,9 @@
           "startSec": 45,
           "endSec": 75,
           "durationSec": 30,
-          "pourDurationSec": 25,
+          "pourDurationSec": 30,
           "flowType": "fast",
-          "flowRateGps": 6.4
+          "flowRateGps": 5.3
         },
         {
           "index": 3,
@@ -8972,7 +8972,7 @@
           "endSec": 105,
           "durationSec": 30,
           "pourDurationSec": 30,
-          "flowType": "gentle",
+          "flowType": "medium_fast",
           "flowRateGps": 4.5
         },
         {
@@ -9023,9 +9023,9 @@
           "startSec": 45,
           "endSec": 75,
           "durationSec": 30,
-          "pourDurationSec": 17,
+          "pourDurationSec": 30,
           "flowType": "fast",
-          "flowRateGps": 4.7
+          "flowRateGps": 2.7
         },
         {
           "index": 3,
@@ -9035,9 +9035,9 @@
           "startSec": 75,
           "endSec": 105,
           "durationSec": 30,
-          "pourDurationSec": 27,
-          "flowType": "gentle",
-          "flowRateGps": 3
+          "pourDurationSec": 30,
+          "flowType": "medium_fast",
+          "flowRateGps": 2.7
         },
         {
           "index": 4,
@@ -9100,7 +9100,7 @@
           "endSec": 105,
           "durationSec": 30,
           "pourDurationSec": 30,
-          "flowType": "gentle",
+          "flowType": "medium_fast",
           "flowRateGps": 6.7
         },
         {
@@ -9151,9 +9151,9 @@
           "startSec": 45,
           "endSec": 75,
           "durationSec": 30,
-          "pourDurationSec": 24,
+          "pourDurationSec": 30,
           "flowType": "fast",
-          "flowRateGps": 5
+          "flowRateGps": 4
         },
         {
           "index": 3,
@@ -9164,7 +9164,7 @@
           "endSec": 105,
           "durationSec": 30,
           "pourDurationSec": 30,
-          "flowType": "gentle",
+          "flowType": "medium_fast",
           "flowRateGps": 4
         },
         {
@@ -9215,9 +9215,9 @@
           "startSec": 45,
           "endSec": 75,
           "durationSec": 30,
-          "pourDurationSec": 17,
+          "pourDurationSec": 30,
           "flowType": "fast",
-          "flowRateGps": 4.7
+          "flowRateGps": 2.7
         },
         {
           "index": 3,
@@ -9227,9 +9227,9 @@
           "startSec": 75,
           "endSec": 105,
           "durationSec": 30,
-          "pourDurationSec": 27,
-          "flowType": "gentle",
-          "flowRateGps": 2.5
+          "pourDurationSec": 30,
+          "flowType": "medium_fast",
+          "flowRateGps": 2.2
         },
         {
           "index": 4,
@@ -9279,9 +9279,9 @@
           "startSec": 45,
           "endSec": 75,
           "durationSec": 30,
-          "pourDurationSec": 8,
+          "pourDurationSec": 30,
           "flowType": "fast",
-          "flowRateGps": 5
+          "flowRateGps": 1.3
         },
         {
           "index": 3,
@@ -9291,9 +9291,9 @@
           "startSec": 75,
           "endSec": 105,
           "durationSec": 30,
-          "pourDurationSec": 17,
-          "flowType": "gentle",
-          "flowRateGps": 2.4
+          "pourDurationSec": 30,
+          "flowType": "medium_fast",
+          "flowRateGps": 1.3
         },
         {
           "index": 4,
@@ -9343,9 +9343,9 @@
           "startSec": 45,
           "endSec": 75,
           "durationSec": 30,
-          "pourDurationSec": 24,
+          "pourDurationSec": 30,
           "flowType": "fast",
-          "flowRateGps": 5
+          "flowRateGps": 4
         },
         {
           "index": 3,
@@ -9355,9 +9355,9 @@
           "startSec": 75,
           "endSec": 105,
           "durationSec": 30,
-          "pourDurationSec": 28,
-          "flowType": "gentle",
-          "flowRateGps": 3.6
+          "pourDurationSec": 30,
+          "flowType": "medium_fast",
+          "flowRateGps": 3.3
         },
         {
           "index": 4,
@@ -9407,9 +9407,9 @@
           "startSec": 45,
           "endSec": 75,
           "durationSec": 30,
-          "pourDurationSec": 13,
+          "pourDurationSec": 30,
           "flowType": "fast",
-          "flowRateGps": 4.7
+          "flowRateGps": 2
         },
         {
           "index": 3,
@@ -9419,9 +9419,9 @@
           "startSec": 75,
           "endSec": 105,
           "durationSec": 30,
-          "pourDurationSec": 25,
-          "flowType": "gentle",
-          "flowRateGps": 2.4
+          "pourDurationSec": 30,
+          "flowType": "medium_fast",
+          "flowRateGps": 2
         },
         {
           "index": 4,
@@ -9471,9 +9471,9 @@
           "startSec": 45,
           "endSec": 75,
           "durationSec": 30,
-          "pourDurationSec": 25,
+          "pourDurationSec": 30,
           "flowType": "fast",
-          "flowRateGps": 6.4
+          "flowRateGps": 5.3
         },
         {
           "index": 3,
@@ -9484,7 +9484,7 @@
           "endSec": 105,
           "durationSec": 30,
           "pourDurationSec": 30,
-          "flowType": "gentle",
+          "flowType": "medium_fast",
           "flowRateGps": 4.5
         },
         {
@@ -9535,9 +9535,9 @@
           "startSec": 45,
           "endSec": 75,
           "durationSec": 30,
-          "pourDurationSec": 17,
+          "pourDurationSec": 30,
           "flowType": "fast",
-          "flowRateGps": 4.7
+          "flowRateGps": 2.7
         },
         {
           "index": 3,
@@ -9547,9 +9547,9 @@
           "startSec": 75,
           "endSec": 105,
           "durationSec": 30,
-          "pourDurationSec": 27,
-          "flowType": "gentle",
-          "flowRateGps": 3
+          "pourDurationSec": 30,
+          "flowType": "medium_fast",
+          "flowRateGps": 2.7
         },
         {
           "index": 4,
@@ -9612,7 +9612,7 @@
           "endSec": 105,
           "durationSec": 30,
           "pourDurationSec": 30,
-          "flowType": "gentle",
+          "flowType": "medium_fast",
           "flowRateGps": 6.7
         },
         {
@@ -9663,9 +9663,9 @@
           "startSec": 45,
           "endSec": 75,
           "durationSec": 30,
-          "pourDurationSec": 24,
+          "pourDurationSec": 30,
           "flowType": "fast",
-          "flowRateGps": 5
+          "flowRateGps": 4
         },
         {
           "index": 3,
@@ -9676,7 +9676,7 @@
           "endSec": 105,
           "durationSec": 30,
           "pourDurationSec": 30,
-          "flowType": "gentle",
+          "flowType": "medium_fast",
           "flowRateGps": 4
         },
         {
@@ -9715,9 +9715,9 @@
           "startSec": 0,
           "endSec": 45,
           "durationSec": 45,
-          "pourDurationSec": 29,
+          "pourDurationSec": 45,
           "flowType": "drip",
-          "flowRateGps": 0.7
+          "flowRateGps": 0.4
         },
         {
           "index": 2,
@@ -9739,9 +9739,9 @@
           "startSec": 225,
           "endSec": 270,
           "durationSec": 45,
-          "pourDurationSec": 6,
-          "flowType": "fast",
-          "flowRateGps": 5
+          "pourDurationSec": 45,
+          "flowType": "matsuya_core",
+          "flowRateGps": 0.7
         },
         {
           "index": 4,
@@ -9751,9 +9751,9 @@
           "startSec": 270,
           "endSec": 285,
           "durationSec": 15,
-          "pourDurationSec": 6,
+          "pourDurationSec": 15,
           "flowType": "bypass",
-          "flowRateGps": 8.3
+          "flowRateGps": 3.3
         }
       ]
     },
@@ -9779,9 +9779,9 @@
           "startSec": 0,
           "endSec": 45,
           "durationSec": 45,
-          "pourDurationSec": 29,
+          "pourDurationSec": 45,
           "flowType": "drip",
-          "flowRateGps": 0.7
+          "flowRateGps": 0.4
         },
         {
           "index": 2,
@@ -9803,9 +9803,9 @@
           "startSec": 225,
           "endSec": 270,
           "durationSec": 45,
-          "pourDurationSec": 8,
-          "flowType": "fast",
-          "flowRateGps": 5
+          "pourDurationSec": 45,
+          "flowType": "matsuya_core",
+          "flowRateGps": 0.9
         },
         {
           "index": 4,
@@ -9843,7 +9843,7 @@
           "startSec": 0,
           "endSec": 45,
           "durationSec": 45,
-          "pourDurationSec": 43,
+          "pourDurationSec": 45,
           "flowType": "drip",
           "flowRateGps": 0.7
         },
@@ -9867,9 +9867,9 @@
           "startSec": 225,
           "endSec": 270,
           "durationSec": 45,
-          "pourDurationSec": 9,
-          "flowType": "fast",
-          "flowRateGps": 5
+          "pourDurationSec": 45,
+          "flowType": "matsuya_core",
+          "flowRateGps": 1
         },
         {
           "index": 4,
@@ -9879,9 +9879,9 @@
           "startSec": 270,
           "endSec": 285,
           "durationSec": 15,
-          "pourDurationSec": 9,
+          "pourDurationSec": 15,
           "flowType": "bypass",
-          "flowRateGps": 8.3
+          "flowRateGps": 5
         }
       ]
     },
@@ -9897,7 +9897,7 @@
       "totalWater": 90,
       "iceWeight": 60,
       "totalLiquidMass": 150,
-      "totalDurationSec": 285,
+      "totalDurationSec": 290,
       "steps": [
         {
           "index": 1,
@@ -9907,7 +9907,7 @@
           "startSec": 0,
           "endSec": 45,
           "durationSec": 45,
-          "pourDurationSec": 43,
+          "pourDurationSec": 45,
           "flowType": "drip",
           "flowRateGps": 0.7
         },
@@ -9929,19 +9929,19 @@
           "amount": 60,
           "cumulative": 90,
           "startSec": 225,
-          "endSec": 270,
-          "durationSec": 45,
-          "pourDurationSec": 13,
-          "flowType": "fast",
-          "flowRateGps": 4.6
+          "endSec": 275,
+          "durationSec": 50,
+          "pourDurationSec": 50,
+          "flowType": "matsuya_core",
+          "flowRateGps": 1.2
         },
         {
           "index": 4,
           "name": "冰塊急冷 (Iced Bypass)",
           "amount": 0,
           "cumulative": 90,
-          "startSec": 270,
-          "endSec": 285,
+          "startSec": 275,
+          "endSec": 290,
           "durationSec": 15,
           "pourDurationSec": 0,
           "flowType": "bypass",
@@ -9961,7 +9961,7 @@
       "totalWater": 200,
       "iceWeight": 0,
       "totalLiquidMass": 200,
-      "totalDurationSec": 285,
+      "totalDurationSec": 295,
       "steps": [
         {
           "index": 1,
@@ -9969,19 +9969,19 @@
           "amount": 40,
           "cumulative": 40,
           "startSec": 0,
-          "endSec": 45,
-          "durationSec": 45,
-          "pourDurationSec": 43,
+          "endSec": 50,
+          "durationSec": 50,
+          "pourDurationSec": 50,
           "flowType": "drip",
-          "flowRateGps": 0.9
+          "flowRateGps": 0.8
         },
         {
           "index": 2,
           "name": "加蓋深悶蒸",
           "amount": 0,
           "cumulative": 40,
-          "startSec": 45,
-          "endSec": 225,
+          "startSec": 50,
+          "endSec": 230,
           "durationSec": 180,
           "pourDurationSec": 0,
           "flowType": "steam_cover",
@@ -9992,24 +9992,24 @@
           "name": "核心萃取（1:5）",
           "amount": 60,
           "cumulative": 100,
-          "startSec": 225,
-          "endSec": 270,
-          "durationSec": 45,
-          "pourDurationSec": 13,
-          "flowType": "fast",
-          "flowRateGps": 4.6
+          "startSec": 230,
+          "endSec": 280,
+          "durationSec": 50,
+          "pourDurationSec": 50,
+          "flowType": "matsuya_core",
+          "flowRateGps": 1.2
         },
         {
           "index": 4,
           "name": "熱水稀釋（至 1:10）",
           "amount": 100,
           "cumulative": 200,
-          "startSec": 270,
-          "endSec": 285,
+          "startSec": 280,
+          "endSec": 295,
           "durationSec": 15,
-          "pourDurationSec": 13,
+          "pourDurationSec": 15,
           "flowType": "bypass",
-          "flowRateGps": 7.7
+          "flowRateGps": 6.7
         }
       ]
     },
@@ -10025,7 +10025,7 @@
       "totalWater": 120,
       "iceWeight": 80,
       "totalLiquidMass": 200,
-      "totalDurationSec": 285,
+      "totalDurationSec": 315,
       "steps": [
         {
           "index": 1,
@@ -10033,19 +10033,19 @@
           "amount": 40,
           "cumulative": 40,
           "startSec": 0,
-          "endSec": 45,
-          "durationSec": 45,
-          "pourDurationSec": 43,
+          "endSec": 50,
+          "durationSec": 50,
+          "pourDurationSec": 50,
           "flowType": "drip",
-          "flowRateGps": 0.9
+          "flowRateGps": 0.8
         },
         {
           "index": 2,
           "name": "加蓋深悶蒸",
           "amount": 0,
           "cumulative": 40,
-          "startSec": 45,
-          "endSec": 225,
+          "startSec": 50,
+          "endSec": 230,
           "durationSec": 180,
           "pourDurationSec": 0,
           "flowType": "steam_cover",
@@ -10056,20 +10056,20 @@
           "name": "核心萃取注水",
           "amount": 80,
           "cumulative": 120,
-          "startSec": 225,
-          "endSec": 270,
-          "durationSec": 45,
-          "pourDurationSec": 17,
-          "flowType": "fast",
-          "flowRateGps": 4.7
+          "startSec": 230,
+          "endSec": 300,
+          "durationSec": 70,
+          "pourDurationSec": 70,
+          "flowType": "matsuya_core",
+          "flowRateGps": 1.1
         },
         {
           "index": 4,
           "name": "冰塊急冷 (Iced Bypass)",
           "amount": 0,
           "cumulative": 120,
-          "startSec": 270,
-          "endSec": 285,
+          "startSec": 300,
+          "endSec": 315,
           "durationSec": 15,
           "pourDurationSec": 0,
           "flowType": "bypass",
@@ -10089,7 +10089,7 @@
       "totalWater": 300,
       "iceWeight": 0,
       "totalLiquidMass": 300,
-      "totalDurationSec": 285,
+      "totalDurationSec": 340,
       "steps": [
         {
           "index": 1,
@@ -10097,19 +10097,19 @@
           "amount": 60,
           "cumulative": 60,
           "startSec": 0,
-          "endSec": 45,
-          "durationSec": 45,
-          "pourDurationSec": 45,
+          "endSec": 70,
+          "durationSec": 70,
+          "pourDurationSec": 70,
           "flowType": "drip",
-          "flowRateGps": 1.3
+          "flowRateGps": 0.9
         },
         {
           "index": 2,
           "name": "加蓋深悶蒸",
           "amount": 0,
           "cumulative": 60,
-          "startSec": 45,
-          "endSec": 225,
+          "startSec": 70,
+          "endSec": 250,
           "durationSec": 180,
           "pourDurationSec": 0,
           "flowType": "steam_cover",
@@ -10120,24 +10120,24 @@
           "name": "核心萃取（1:5）",
           "amount": 90,
           "cumulative": 150,
-          "startSec": 225,
-          "endSec": 270,
-          "durationSec": 45,
-          "pourDurationSec": 19,
-          "flowType": "fast",
-          "flowRateGps": 4.7
+          "startSec": 250,
+          "endSec": 325,
+          "durationSec": 75,
+          "pourDurationSec": 75,
+          "flowType": "matsuya_core",
+          "flowRateGps": 1.2
         },
         {
           "index": 4,
           "name": "熱水稀釋（至 1:10）",
           "amount": 150,
           "cumulative": 300,
-          "startSec": 270,
-          "endSec": 285,
+          "startSec": 325,
+          "endSec": 340,
           "durationSec": 15,
-          "pourDurationSec": 13,
+          "pourDurationSec": 15,
           "flowType": "bypass",
-          "flowRateGps": 11.5
+          "flowRateGps": 10
         }
       ]
     },
@@ -10153,7 +10153,7 @@
       "totalWater": 180,
       "iceWeight": 120,
       "totalLiquidMass": 300,
-      "totalDurationSec": 285,
+      "totalDurationSec": 365,
       "steps": [
         {
           "index": 1,
@@ -10161,19 +10161,19 @@
           "amount": 60,
           "cumulative": 60,
           "startSec": 0,
-          "endSec": 45,
-          "durationSec": 45,
-          "pourDurationSec": 45,
+          "endSec": 70,
+          "durationSec": 70,
+          "pourDurationSec": 70,
           "flowType": "drip",
-          "flowRateGps": 1.3
+          "flowRateGps": 0.9
         },
         {
           "index": 2,
           "name": "加蓋深悶蒸",
           "amount": 0,
           "cumulative": 60,
-          "startSec": 45,
-          "endSec": 225,
+          "startSec": 70,
+          "endSec": 250,
           "durationSec": 180,
           "pourDurationSec": 0,
           "flowType": "steam_cover",
@@ -10184,20 +10184,20 @@
           "name": "核心萃取注水",
           "amount": 120,
           "cumulative": 180,
-          "startSec": 225,
-          "endSec": 270,
-          "durationSec": 45,
-          "pourDurationSec": 25,
-          "flowType": "fast",
-          "flowRateGps": 4.8
+          "startSec": 250,
+          "endSec": 350,
+          "durationSec": 100,
+          "pourDurationSec": 100,
+          "flowType": "matsuya_core",
+          "flowRateGps": 1.2
         },
         {
           "index": 4,
           "name": "冰塊急冷 (Iced Bypass)",
           "amount": 0,
           "cumulative": 180,
-          "startSec": 270,
-          "endSec": 285,
+          "startSec": 350,
+          "endSec": 365,
           "durationSec": 15,
           "pourDurationSec": 0,
           "flowType": "bypass",
@@ -10227,9 +10227,9 @@
           "startSec": 0,
           "endSec": 45,
           "durationSec": 45,
-          "pourDurationSec": 29,
+          "pourDurationSec": 45,
           "flowType": "drip",
-          "flowRateGps": 0.7
+          "flowRateGps": 0.4
         },
         {
           "index": 2,
@@ -10251,9 +10251,9 @@
           "startSec": 225,
           "endSec": 270,
           "durationSec": 45,
-          "pourDurationSec": 6,
-          "flowType": "fast",
-          "flowRateGps": 5
+          "pourDurationSec": 45,
+          "flowType": "matsuya_core",
+          "flowRateGps": 0.7
         },
         {
           "index": 4,
@@ -10263,9 +10263,9 @@
           "startSec": 270,
           "endSec": 285,
           "durationSec": 15,
-          "pourDurationSec": 6,
+          "pourDurationSec": 15,
           "flowType": "bypass",
-          "flowRateGps": 8.3
+          "flowRateGps": 3.3
         }
       ]
     },
@@ -10291,9 +10291,9 @@
           "startSec": 0,
           "endSec": 45,
           "durationSec": 45,
-          "pourDurationSec": 29,
+          "pourDurationSec": 45,
           "flowType": "drip",
-          "flowRateGps": 0.7
+          "flowRateGps": 0.4
         },
         {
           "index": 2,
@@ -10315,9 +10315,9 @@
           "startSec": 225,
           "endSec": 270,
           "durationSec": 45,
-          "pourDurationSec": 8,
-          "flowType": "fast",
-          "flowRateGps": 5
+          "pourDurationSec": 45,
+          "flowType": "matsuya_core",
+          "flowRateGps": 0.9
         },
         {
           "index": 4,
@@ -10355,7 +10355,7 @@
           "startSec": 0,
           "endSec": 45,
           "durationSec": 45,
-          "pourDurationSec": 43,
+          "pourDurationSec": 45,
           "flowType": "drip",
           "flowRateGps": 0.7
         },
@@ -10379,9 +10379,9 @@
           "startSec": 225,
           "endSec": 270,
           "durationSec": 45,
-          "pourDurationSec": 9,
-          "flowType": "fast",
-          "flowRateGps": 5
+          "pourDurationSec": 45,
+          "flowType": "matsuya_core",
+          "flowRateGps": 1
         },
         {
           "index": 4,
@@ -10391,9 +10391,9 @@
           "startSec": 270,
           "endSec": 285,
           "durationSec": 15,
-          "pourDurationSec": 9,
+          "pourDurationSec": 15,
           "flowType": "bypass",
-          "flowRateGps": 8.3
+          "flowRateGps": 5
         }
       ]
     },
@@ -10409,7 +10409,7 @@
       "totalWater": 90,
       "iceWeight": 60,
       "totalLiquidMass": 150,
-      "totalDurationSec": 285,
+      "totalDurationSec": 290,
       "steps": [
         {
           "index": 1,
@@ -10419,7 +10419,7 @@
           "startSec": 0,
           "endSec": 45,
           "durationSec": 45,
-          "pourDurationSec": 43,
+          "pourDurationSec": 45,
           "flowType": "drip",
           "flowRateGps": 0.7
         },
@@ -10441,19 +10441,19 @@
           "amount": 60,
           "cumulative": 90,
           "startSec": 225,
-          "endSec": 270,
-          "durationSec": 45,
-          "pourDurationSec": 13,
-          "flowType": "fast",
-          "flowRateGps": 4.6
+          "endSec": 275,
+          "durationSec": 50,
+          "pourDurationSec": 50,
+          "flowType": "matsuya_core",
+          "flowRateGps": 1.2
         },
         {
           "index": 4,
           "name": "冰塊急冷 (Iced Bypass)",
           "amount": 0,
           "cumulative": 90,
-          "startSec": 270,
-          "endSec": 285,
+          "startSec": 275,
+          "endSec": 290,
           "durationSec": 15,
           "pourDurationSec": 0,
           "flowType": "bypass",
@@ -10473,7 +10473,7 @@
       "totalWater": 200,
       "iceWeight": 0,
       "totalLiquidMass": 200,
-      "totalDurationSec": 285,
+      "totalDurationSec": 295,
       "steps": [
         {
           "index": 1,
@@ -10481,19 +10481,19 @@
           "amount": 40,
           "cumulative": 40,
           "startSec": 0,
-          "endSec": 45,
-          "durationSec": 45,
-          "pourDurationSec": 43,
+          "endSec": 50,
+          "durationSec": 50,
+          "pourDurationSec": 50,
           "flowType": "drip",
-          "flowRateGps": 0.9
+          "flowRateGps": 0.8
         },
         {
           "index": 2,
           "name": "加蓋深悶蒸",
           "amount": 0,
           "cumulative": 40,
-          "startSec": 45,
-          "endSec": 225,
+          "startSec": 50,
+          "endSec": 230,
           "durationSec": 180,
           "pourDurationSec": 0,
           "flowType": "steam_cover",
@@ -10504,24 +10504,24 @@
           "name": "核心萃取（1:5）",
           "amount": 60,
           "cumulative": 100,
-          "startSec": 225,
-          "endSec": 270,
-          "durationSec": 45,
-          "pourDurationSec": 13,
-          "flowType": "fast",
-          "flowRateGps": 4.6
+          "startSec": 230,
+          "endSec": 280,
+          "durationSec": 50,
+          "pourDurationSec": 50,
+          "flowType": "matsuya_core",
+          "flowRateGps": 1.2
         },
         {
           "index": 4,
           "name": "熱水稀釋（至 1:10）",
           "amount": 100,
           "cumulative": 200,
-          "startSec": 270,
-          "endSec": 285,
+          "startSec": 280,
+          "endSec": 295,
           "durationSec": 15,
-          "pourDurationSec": 13,
+          "pourDurationSec": 15,
           "flowType": "bypass",
-          "flowRateGps": 7.7
+          "flowRateGps": 6.7
         }
       ]
     },
@@ -10537,7 +10537,7 @@
       "totalWater": 120,
       "iceWeight": 80,
       "totalLiquidMass": 200,
-      "totalDurationSec": 285,
+      "totalDurationSec": 315,
       "steps": [
         {
           "index": 1,
@@ -10545,19 +10545,19 @@
           "amount": 40,
           "cumulative": 40,
           "startSec": 0,
-          "endSec": 45,
-          "durationSec": 45,
-          "pourDurationSec": 43,
+          "endSec": 50,
+          "durationSec": 50,
+          "pourDurationSec": 50,
           "flowType": "drip",
-          "flowRateGps": 0.9
+          "flowRateGps": 0.8
         },
         {
           "index": 2,
           "name": "加蓋深悶蒸",
           "amount": 0,
           "cumulative": 40,
-          "startSec": 45,
-          "endSec": 225,
+          "startSec": 50,
+          "endSec": 230,
           "durationSec": 180,
           "pourDurationSec": 0,
           "flowType": "steam_cover",
@@ -10568,20 +10568,20 @@
           "name": "核心萃取注水",
           "amount": 80,
           "cumulative": 120,
-          "startSec": 225,
-          "endSec": 270,
-          "durationSec": 45,
-          "pourDurationSec": 17,
-          "flowType": "fast",
-          "flowRateGps": 4.7
+          "startSec": 230,
+          "endSec": 300,
+          "durationSec": 70,
+          "pourDurationSec": 70,
+          "flowType": "matsuya_core",
+          "flowRateGps": 1.1
         },
         {
           "index": 4,
           "name": "冰塊急冷 (Iced Bypass)",
           "amount": 0,
           "cumulative": 120,
-          "startSec": 270,
-          "endSec": 285,
+          "startSec": 300,
+          "endSec": 315,
           "durationSec": 15,
           "pourDurationSec": 0,
           "flowType": "bypass",
@@ -10601,7 +10601,7 @@
       "totalWater": 300,
       "iceWeight": 0,
       "totalLiquidMass": 300,
-      "totalDurationSec": 285,
+      "totalDurationSec": 340,
       "steps": [
         {
           "index": 1,
@@ -10609,19 +10609,19 @@
           "amount": 60,
           "cumulative": 60,
           "startSec": 0,
-          "endSec": 45,
-          "durationSec": 45,
-          "pourDurationSec": 45,
+          "endSec": 70,
+          "durationSec": 70,
+          "pourDurationSec": 70,
           "flowType": "drip",
-          "flowRateGps": 1.3
+          "flowRateGps": 0.9
         },
         {
           "index": 2,
           "name": "加蓋深悶蒸",
           "amount": 0,
           "cumulative": 60,
-          "startSec": 45,
-          "endSec": 225,
+          "startSec": 70,
+          "endSec": 250,
           "durationSec": 180,
           "pourDurationSec": 0,
           "flowType": "steam_cover",
@@ -10632,24 +10632,24 @@
           "name": "核心萃取（1:5）",
           "amount": 90,
           "cumulative": 150,
-          "startSec": 225,
-          "endSec": 270,
-          "durationSec": 45,
-          "pourDurationSec": 19,
-          "flowType": "fast",
-          "flowRateGps": 4.7
+          "startSec": 250,
+          "endSec": 325,
+          "durationSec": 75,
+          "pourDurationSec": 75,
+          "flowType": "matsuya_core",
+          "flowRateGps": 1.2
         },
         {
           "index": 4,
           "name": "熱水稀釋（至 1:10）",
           "amount": 150,
           "cumulative": 300,
-          "startSec": 270,
-          "endSec": 285,
+          "startSec": 325,
+          "endSec": 340,
           "durationSec": 15,
-          "pourDurationSec": 13,
+          "pourDurationSec": 15,
           "flowType": "bypass",
-          "flowRateGps": 11.5
+          "flowRateGps": 10
         }
       ]
     },
@@ -10665,7 +10665,7 @@
       "totalWater": 180,
       "iceWeight": 120,
       "totalLiquidMass": 300,
-      "totalDurationSec": 285,
+      "totalDurationSec": 365,
       "steps": [
         {
           "index": 1,
@@ -10673,19 +10673,19 @@
           "amount": 60,
           "cumulative": 60,
           "startSec": 0,
-          "endSec": 45,
-          "durationSec": 45,
-          "pourDurationSec": 45,
+          "endSec": 70,
+          "durationSec": 70,
+          "pourDurationSec": 70,
           "flowType": "drip",
-          "flowRateGps": 1.3
+          "flowRateGps": 0.9
         },
         {
           "index": 2,
           "name": "加蓋深悶蒸",
           "amount": 0,
           "cumulative": 60,
-          "startSec": 45,
-          "endSec": 225,
+          "startSec": 70,
+          "endSec": 250,
           "durationSec": 180,
           "pourDurationSec": 0,
           "flowType": "steam_cover",
@@ -10696,20 +10696,20 @@
           "name": "核心萃取注水",
           "amount": 120,
           "cumulative": 180,
-          "startSec": 225,
-          "endSec": 270,
-          "durationSec": 45,
-          "pourDurationSec": 25,
-          "flowType": "fast",
-          "flowRateGps": 4.8
+          "startSec": 250,
+          "endSec": 350,
+          "durationSec": 100,
+          "pourDurationSec": 100,
+          "flowType": "matsuya_core",
+          "flowRateGps": 1.2
         },
         {
           "index": 4,
           "name": "冰塊急冷 (Iced Bypass)",
           "amount": 0,
           "cumulative": 180,
-          "startSec": 270,
-          "endSec": 285,
+          "startSec": 350,
+          "endSec": 365,
           "durationSec": 15,
           "pourDurationSec": 0,
           "flowType": "bypass",
@@ -10739,9 +10739,9 @@
           "startSec": 0,
           "endSec": 45,
           "durationSec": 45,
-          "pourDurationSec": 29,
+          "pourDurationSec": 45,
           "flowType": "drip",
-          "flowRateGps": 0.7
+          "flowRateGps": 0.4
         },
         {
           "index": 2,
@@ -10763,9 +10763,9 @@
           "startSec": 225,
           "endSec": 270,
           "durationSec": 45,
-          "pourDurationSec": 6,
-          "flowType": "fast",
-          "flowRateGps": 5
+          "pourDurationSec": 45,
+          "flowType": "matsuya_core",
+          "flowRateGps": 0.7
         },
         {
           "index": 4,
@@ -10775,9 +10775,9 @@
           "startSec": 270,
           "endSec": 285,
           "durationSec": 15,
-          "pourDurationSec": 6,
+          "pourDurationSec": 15,
           "flowType": "bypass",
-          "flowRateGps": 8.3
+          "flowRateGps": 3.3
         }
       ]
     },
@@ -10803,9 +10803,9 @@
           "startSec": 0,
           "endSec": 45,
           "durationSec": 45,
-          "pourDurationSec": 29,
+          "pourDurationSec": 45,
           "flowType": "drip",
-          "flowRateGps": 0.7
+          "flowRateGps": 0.4
         },
         {
           "index": 2,
@@ -10827,9 +10827,9 @@
           "startSec": 225,
           "endSec": 270,
           "durationSec": 45,
-          "pourDurationSec": 8,
-          "flowType": "fast",
-          "flowRateGps": 5
+          "pourDurationSec": 45,
+          "flowType": "matsuya_core",
+          "flowRateGps": 0.9
         },
         {
           "index": 4,
@@ -10867,7 +10867,7 @@
           "startSec": 0,
           "endSec": 45,
           "durationSec": 45,
-          "pourDurationSec": 43,
+          "pourDurationSec": 45,
           "flowType": "drip",
           "flowRateGps": 0.7
         },
@@ -10891,9 +10891,9 @@
           "startSec": 225,
           "endSec": 270,
           "durationSec": 45,
-          "pourDurationSec": 9,
-          "flowType": "fast",
-          "flowRateGps": 5
+          "pourDurationSec": 45,
+          "flowType": "matsuya_core",
+          "flowRateGps": 1
         },
         {
           "index": 4,
@@ -10903,9 +10903,9 @@
           "startSec": 270,
           "endSec": 285,
           "durationSec": 15,
-          "pourDurationSec": 9,
+          "pourDurationSec": 15,
           "flowType": "bypass",
-          "flowRateGps": 8.3
+          "flowRateGps": 5
         }
       ]
     },
@@ -10921,7 +10921,7 @@
       "totalWater": 90,
       "iceWeight": 60,
       "totalLiquidMass": 150,
-      "totalDurationSec": 285,
+      "totalDurationSec": 290,
       "steps": [
         {
           "index": 1,
@@ -10931,7 +10931,7 @@
           "startSec": 0,
           "endSec": 45,
           "durationSec": 45,
-          "pourDurationSec": 43,
+          "pourDurationSec": 45,
           "flowType": "drip",
           "flowRateGps": 0.7
         },
@@ -10953,19 +10953,19 @@
           "amount": 60,
           "cumulative": 90,
           "startSec": 225,
-          "endSec": 270,
-          "durationSec": 45,
-          "pourDurationSec": 13,
-          "flowType": "fast",
-          "flowRateGps": 4.6
+          "endSec": 275,
+          "durationSec": 50,
+          "pourDurationSec": 50,
+          "flowType": "matsuya_core",
+          "flowRateGps": 1.2
         },
         {
           "index": 4,
           "name": "冰塊急冷 (Iced Bypass)",
           "amount": 0,
           "cumulative": 90,
-          "startSec": 270,
-          "endSec": 285,
+          "startSec": 275,
+          "endSec": 290,
           "durationSec": 15,
           "pourDurationSec": 0,
           "flowType": "bypass",
@@ -10985,7 +10985,7 @@
       "totalWater": 200,
       "iceWeight": 0,
       "totalLiquidMass": 200,
-      "totalDurationSec": 285,
+      "totalDurationSec": 295,
       "steps": [
         {
           "index": 1,
@@ -10993,19 +10993,19 @@
           "amount": 40,
           "cumulative": 40,
           "startSec": 0,
-          "endSec": 45,
-          "durationSec": 45,
-          "pourDurationSec": 43,
+          "endSec": 50,
+          "durationSec": 50,
+          "pourDurationSec": 50,
           "flowType": "drip",
-          "flowRateGps": 0.9
+          "flowRateGps": 0.8
         },
         {
           "index": 2,
           "name": "加蓋深悶蒸",
           "amount": 0,
           "cumulative": 40,
-          "startSec": 45,
-          "endSec": 225,
+          "startSec": 50,
+          "endSec": 230,
           "durationSec": 180,
           "pourDurationSec": 0,
           "flowType": "steam_cover",
@@ -11016,24 +11016,24 @@
           "name": "核心萃取（1:5）",
           "amount": 60,
           "cumulative": 100,
-          "startSec": 225,
-          "endSec": 270,
-          "durationSec": 45,
-          "pourDurationSec": 13,
-          "flowType": "fast",
-          "flowRateGps": 4.6
+          "startSec": 230,
+          "endSec": 280,
+          "durationSec": 50,
+          "pourDurationSec": 50,
+          "flowType": "matsuya_core",
+          "flowRateGps": 1.2
         },
         {
           "index": 4,
           "name": "熱水稀釋（至 1:10）",
           "amount": 100,
           "cumulative": 200,
-          "startSec": 270,
-          "endSec": 285,
+          "startSec": 280,
+          "endSec": 295,
           "durationSec": 15,
-          "pourDurationSec": 13,
+          "pourDurationSec": 15,
           "flowType": "bypass",
-          "flowRateGps": 7.7
+          "flowRateGps": 6.7
         }
       ]
     },
@@ -11049,7 +11049,7 @@
       "totalWater": 120,
       "iceWeight": 80,
       "totalLiquidMass": 200,
-      "totalDurationSec": 285,
+      "totalDurationSec": 315,
       "steps": [
         {
           "index": 1,
@@ -11057,19 +11057,19 @@
           "amount": 40,
           "cumulative": 40,
           "startSec": 0,
-          "endSec": 45,
-          "durationSec": 45,
-          "pourDurationSec": 43,
+          "endSec": 50,
+          "durationSec": 50,
+          "pourDurationSec": 50,
           "flowType": "drip",
-          "flowRateGps": 0.9
+          "flowRateGps": 0.8
         },
         {
           "index": 2,
           "name": "加蓋深悶蒸",
           "amount": 0,
           "cumulative": 40,
-          "startSec": 45,
-          "endSec": 225,
+          "startSec": 50,
+          "endSec": 230,
           "durationSec": 180,
           "pourDurationSec": 0,
           "flowType": "steam_cover",
@@ -11080,20 +11080,20 @@
           "name": "核心萃取注水",
           "amount": 80,
           "cumulative": 120,
-          "startSec": 225,
-          "endSec": 270,
-          "durationSec": 45,
-          "pourDurationSec": 17,
-          "flowType": "fast",
-          "flowRateGps": 4.7
+          "startSec": 230,
+          "endSec": 300,
+          "durationSec": 70,
+          "pourDurationSec": 70,
+          "flowType": "matsuya_core",
+          "flowRateGps": 1.1
         },
         {
           "index": 4,
           "name": "冰塊急冷 (Iced Bypass)",
           "amount": 0,
           "cumulative": 120,
-          "startSec": 270,
-          "endSec": 285,
+          "startSec": 300,
+          "endSec": 315,
           "durationSec": 15,
           "pourDurationSec": 0,
           "flowType": "bypass",
@@ -11113,7 +11113,7 @@
       "totalWater": 300,
       "iceWeight": 0,
       "totalLiquidMass": 300,
-      "totalDurationSec": 285,
+      "totalDurationSec": 340,
       "steps": [
         {
           "index": 1,
@@ -11121,19 +11121,19 @@
           "amount": 60,
           "cumulative": 60,
           "startSec": 0,
-          "endSec": 45,
-          "durationSec": 45,
-          "pourDurationSec": 45,
+          "endSec": 70,
+          "durationSec": 70,
+          "pourDurationSec": 70,
           "flowType": "drip",
-          "flowRateGps": 1.3
+          "flowRateGps": 0.9
         },
         {
           "index": 2,
           "name": "加蓋深悶蒸",
           "amount": 0,
           "cumulative": 60,
-          "startSec": 45,
-          "endSec": 225,
+          "startSec": 70,
+          "endSec": 250,
           "durationSec": 180,
           "pourDurationSec": 0,
           "flowType": "steam_cover",
@@ -11144,24 +11144,24 @@
           "name": "核心萃取（1:5）",
           "amount": 90,
           "cumulative": 150,
-          "startSec": 225,
-          "endSec": 270,
-          "durationSec": 45,
-          "pourDurationSec": 19,
-          "flowType": "fast",
-          "flowRateGps": 4.7
+          "startSec": 250,
+          "endSec": 325,
+          "durationSec": 75,
+          "pourDurationSec": 75,
+          "flowType": "matsuya_core",
+          "flowRateGps": 1.2
         },
         {
           "index": 4,
           "name": "熱水稀釋（至 1:10）",
           "amount": 150,
           "cumulative": 300,
-          "startSec": 270,
-          "endSec": 285,
+          "startSec": 325,
+          "endSec": 340,
           "durationSec": 15,
-          "pourDurationSec": 13,
+          "pourDurationSec": 15,
           "flowType": "bypass",
-          "flowRateGps": 11.5
+          "flowRateGps": 10
         }
       ]
     },
@@ -11177,7 +11177,7 @@
       "totalWater": 180,
       "iceWeight": 120,
       "totalLiquidMass": 300,
-      "totalDurationSec": 285,
+      "totalDurationSec": 365,
       "steps": [
         {
           "index": 1,
@@ -11185,19 +11185,19 @@
           "amount": 60,
           "cumulative": 60,
           "startSec": 0,
-          "endSec": 45,
-          "durationSec": 45,
-          "pourDurationSec": 45,
+          "endSec": 70,
+          "durationSec": 70,
+          "pourDurationSec": 70,
           "flowType": "drip",
-          "flowRateGps": 1.3
+          "flowRateGps": 0.9
         },
         {
           "index": 2,
           "name": "加蓋深悶蒸",
           "amount": 0,
           "cumulative": 60,
-          "startSec": 45,
-          "endSec": 225,
+          "startSec": 70,
+          "endSec": 250,
           "durationSec": 180,
           "pourDurationSec": 0,
           "flowType": "steam_cover",
@@ -11208,20 +11208,20 @@
           "name": "核心萃取注水",
           "amount": 120,
           "cumulative": 180,
-          "startSec": 225,
-          "endSec": 270,
-          "durationSec": 45,
-          "pourDurationSec": 25,
-          "flowType": "fast",
-          "flowRateGps": 4.8
+          "startSec": 250,
+          "endSec": 350,
+          "durationSec": 100,
+          "pourDurationSec": 100,
+          "flowType": "matsuya_core",
+          "flowRateGps": 1.2
         },
         {
           "index": 4,
           "name": "冰塊急冷 (Iced Bypass)",
           "amount": 0,
           "cumulative": 180,
-          "startSec": 270,
-          "endSec": 285,
+          "startSec": 350,
+          "endSec": 365,
           "durationSec": 15,
           "pourDurationSec": 0,
           "flowType": "bypass",
@@ -11251,9 +11251,9 @@
           "startSec": 0,
           "endSec": 45,
           "durationSec": 45,
-          "pourDurationSec": 29,
+          "pourDurationSec": 45,
           "flowType": "drip",
-          "flowRateGps": 0.7
+          "flowRateGps": 0.4
         },
         {
           "index": 2,
@@ -11275,9 +11275,9 @@
           "startSec": 225,
           "endSec": 270,
           "durationSec": 45,
-          "pourDurationSec": 6,
-          "flowType": "fast",
-          "flowRateGps": 5
+          "pourDurationSec": 45,
+          "flowType": "matsuya_core",
+          "flowRateGps": 0.7
         },
         {
           "index": 4,
@@ -11287,9 +11287,9 @@
           "startSec": 270,
           "endSec": 285,
           "durationSec": 15,
-          "pourDurationSec": 6,
+          "pourDurationSec": 15,
           "flowType": "bypass",
-          "flowRateGps": 8.3
+          "flowRateGps": 3.3
         }
       ]
     },
@@ -11315,9 +11315,9 @@
           "startSec": 0,
           "endSec": 45,
           "durationSec": 45,
-          "pourDurationSec": 29,
+          "pourDurationSec": 45,
           "flowType": "drip",
-          "flowRateGps": 0.7
+          "flowRateGps": 0.4
         },
         {
           "index": 2,
@@ -11339,9 +11339,9 @@
           "startSec": 225,
           "endSec": 270,
           "durationSec": 45,
-          "pourDurationSec": 8,
-          "flowType": "fast",
-          "flowRateGps": 5
+          "pourDurationSec": 45,
+          "flowType": "matsuya_core",
+          "flowRateGps": 0.9
         },
         {
           "index": 4,
@@ -11379,7 +11379,7 @@
           "startSec": 0,
           "endSec": 45,
           "durationSec": 45,
-          "pourDurationSec": 43,
+          "pourDurationSec": 45,
           "flowType": "drip",
           "flowRateGps": 0.7
         },
@@ -11403,9 +11403,9 @@
           "startSec": 225,
           "endSec": 270,
           "durationSec": 45,
-          "pourDurationSec": 9,
-          "flowType": "fast",
-          "flowRateGps": 5
+          "pourDurationSec": 45,
+          "flowType": "matsuya_core",
+          "flowRateGps": 1
         },
         {
           "index": 4,
@@ -11415,9 +11415,9 @@
           "startSec": 270,
           "endSec": 285,
           "durationSec": 15,
-          "pourDurationSec": 9,
+          "pourDurationSec": 15,
           "flowType": "bypass",
-          "flowRateGps": 8.3
+          "flowRateGps": 5
         }
       ]
     },
@@ -11433,7 +11433,7 @@
       "totalWater": 90,
       "iceWeight": 60,
       "totalLiquidMass": 150,
-      "totalDurationSec": 285,
+      "totalDurationSec": 290,
       "steps": [
         {
           "index": 1,
@@ -11443,7 +11443,7 @@
           "startSec": 0,
           "endSec": 45,
           "durationSec": 45,
-          "pourDurationSec": 43,
+          "pourDurationSec": 45,
           "flowType": "drip",
           "flowRateGps": 0.7
         },
@@ -11465,19 +11465,19 @@
           "amount": 60,
           "cumulative": 90,
           "startSec": 225,
-          "endSec": 270,
-          "durationSec": 45,
-          "pourDurationSec": 13,
-          "flowType": "fast",
-          "flowRateGps": 4.6
+          "endSec": 275,
+          "durationSec": 50,
+          "pourDurationSec": 50,
+          "flowType": "matsuya_core",
+          "flowRateGps": 1.2
         },
         {
           "index": 4,
           "name": "冰塊急冷 (Iced Bypass)",
           "amount": 0,
           "cumulative": 90,
-          "startSec": 270,
-          "endSec": 285,
+          "startSec": 275,
+          "endSec": 290,
           "durationSec": 15,
           "pourDurationSec": 0,
           "flowType": "bypass",
@@ -11497,7 +11497,7 @@
       "totalWater": 200,
       "iceWeight": 0,
       "totalLiquidMass": 200,
-      "totalDurationSec": 285,
+      "totalDurationSec": 295,
       "steps": [
         {
           "index": 1,
@@ -11505,19 +11505,19 @@
           "amount": 40,
           "cumulative": 40,
           "startSec": 0,
-          "endSec": 45,
-          "durationSec": 45,
-          "pourDurationSec": 43,
+          "endSec": 50,
+          "durationSec": 50,
+          "pourDurationSec": 50,
           "flowType": "drip",
-          "flowRateGps": 0.9
+          "flowRateGps": 0.8
         },
         {
           "index": 2,
           "name": "加蓋深悶蒸",
           "amount": 0,
           "cumulative": 40,
-          "startSec": 45,
-          "endSec": 225,
+          "startSec": 50,
+          "endSec": 230,
           "durationSec": 180,
           "pourDurationSec": 0,
           "flowType": "steam_cover",
@@ -11528,24 +11528,24 @@
           "name": "核心萃取（1:5）",
           "amount": 60,
           "cumulative": 100,
-          "startSec": 225,
-          "endSec": 270,
-          "durationSec": 45,
-          "pourDurationSec": 13,
-          "flowType": "fast",
-          "flowRateGps": 4.6
+          "startSec": 230,
+          "endSec": 280,
+          "durationSec": 50,
+          "pourDurationSec": 50,
+          "flowType": "matsuya_core",
+          "flowRateGps": 1.2
         },
         {
           "index": 4,
           "name": "熱水稀釋（至 1:10）",
           "amount": 100,
           "cumulative": 200,
-          "startSec": 270,
-          "endSec": 285,
+          "startSec": 280,
+          "endSec": 295,
           "durationSec": 15,
-          "pourDurationSec": 13,
+          "pourDurationSec": 15,
           "flowType": "bypass",
-          "flowRateGps": 7.7
+          "flowRateGps": 6.7
         }
       ]
     },
@@ -11561,7 +11561,7 @@
       "totalWater": 120,
       "iceWeight": 80,
       "totalLiquidMass": 200,
-      "totalDurationSec": 285,
+      "totalDurationSec": 315,
       "steps": [
         {
           "index": 1,
@@ -11569,19 +11569,19 @@
           "amount": 40,
           "cumulative": 40,
           "startSec": 0,
-          "endSec": 45,
-          "durationSec": 45,
-          "pourDurationSec": 43,
+          "endSec": 50,
+          "durationSec": 50,
+          "pourDurationSec": 50,
           "flowType": "drip",
-          "flowRateGps": 0.9
+          "flowRateGps": 0.8
         },
         {
           "index": 2,
           "name": "加蓋深悶蒸",
           "amount": 0,
           "cumulative": 40,
-          "startSec": 45,
-          "endSec": 225,
+          "startSec": 50,
+          "endSec": 230,
           "durationSec": 180,
           "pourDurationSec": 0,
           "flowType": "steam_cover",
@@ -11592,20 +11592,20 @@
           "name": "核心萃取注水",
           "amount": 80,
           "cumulative": 120,
-          "startSec": 225,
-          "endSec": 270,
-          "durationSec": 45,
-          "pourDurationSec": 17,
-          "flowType": "fast",
-          "flowRateGps": 4.7
+          "startSec": 230,
+          "endSec": 300,
+          "durationSec": 70,
+          "pourDurationSec": 70,
+          "flowType": "matsuya_core",
+          "flowRateGps": 1.1
         },
         {
           "index": 4,
           "name": "冰塊急冷 (Iced Bypass)",
           "amount": 0,
           "cumulative": 120,
-          "startSec": 270,
-          "endSec": 285,
+          "startSec": 300,
+          "endSec": 315,
           "durationSec": 15,
           "pourDurationSec": 0,
           "flowType": "bypass",
@@ -11625,7 +11625,7 @@
       "totalWater": 300,
       "iceWeight": 0,
       "totalLiquidMass": 300,
-      "totalDurationSec": 285,
+      "totalDurationSec": 340,
       "steps": [
         {
           "index": 1,
@@ -11633,19 +11633,19 @@
           "amount": 60,
           "cumulative": 60,
           "startSec": 0,
-          "endSec": 45,
-          "durationSec": 45,
-          "pourDurationSec": 45,
+          "endSec": 70,
+          "durationSec": 70,
+          "pourDurationSec": 70,
           "flowType": "drip",
-          "flowRateGps": 1.3
+          "flowRateGps": 0.9
         },
         {
           "index": 2,
           "name": "加蓋深悶蒸",
           "amount": 0,
           "cumulative": 60,
-          "startSec": 45,
-          "endSec": 225,
+          "startSec": 70,
+          "endSec": 250,
           "durationSec": 180,
           "pourDurationSec": 0,
           "flowType": "steam_cover",
@@ -11656,24 +11656,24 @@
           "name": "核心萃取（1:5）",
           "amount": 90,
           "cumulative": 150,
-          "startSec": 225,
-          "endSec": 270,
-          "durationSec": 45,
-          "pourDurationSec": 19,
-          "flowType": "fast",
-          "flowRateGps": 4.7
+          "startSec": 250,
+          "endSec": 325,
+          "durationSec": 75,
+          "pourDurationSec": 75,
+          "flowType": "matsuya_core",
+          "flowRateGps": 1.2
         },
         {
           "index": 4,
           "name": "熱水稀釋（至 1:10）",
           "amount": 150,
           "cumulative": 300,
-          "startSec": 270,
-          "endSec": 285,
+          "startSec": 325,
+          "endSec": 340,
           "durationSec": 15,
-          "pourDurationSec": 13,
+          "pourDurationSec": 15,
           "flowType": "bypass",
-          "flowRateGps": 11.5
+          "flowRateGps": 10
         }
       ]
     },
@@ -11689,7 +11689,7 @@
       "totalWater": 180,
       "iceWeight": 120,
       "totalLiquidMass": 300,
-      "totalDurationSec": 285,
+      "totalDurationSec": 365,
       "steps": [
         {
           "index": 1,
@@ -11697,19 +11697,19 @@
           "amount": 60,
           "cumulative": 60,
           "startSec": 0,
-          "endSec": 45,
-          "durationSec": 45,
-          "pourDurationSec": 45,
+          "endSec": 70,
+          "durationSec": 70,
+          "pourDurationSec": 70,
           "flowType": "drip",
-          "flowRateGps": 1.3
+          "flowRateGps": 0.9
         },
         {
           "index": 2,
           "name": "加蓋深悶蒸",
           "amount": 0,
           "cumulative": 60,
-          "startSec": 45,
-          "endSec": 225,
+          "startSec": 70,
+          "endSec": 250,
           "durationSec": 180,
           "pourDurationSec": 0,
           "flowType": "steam_cover",
@@ -11720,20 +11720,20 @@
           "name": "核心萃取注水",
           "amount": 120,
           "cumulative": 180,
-          "startSec": 225,
-          "endSec": 270,
-          "durationSec": 45,
-          "pourDurationSec": 25,
-          "flowType": "fast",
-          "flowRateGps": 4.8
+          "startSec": 250,
+          "endSec": 350,
+          "durationSec": 100,
+          "pourDurationSec": 100,
+          "flowType": "matsuya_core",
+          "flowRateGps": 1.2
         },
         {
           "index": 4,
           "name": "冰塊急冷 (Iced Bypass)",
           "amount": 0,
           "cumulative": 180,
-          "startSec": 270,
-          "endSec": 285,
+          "startSec": 350,
+          "endSec": 365,
           "durationSec": 15,
           "pourDurationSec": 0,
           "flowType": "bypass",
@@ -11763,9 +11763,9 @@
           "startSec": 0,
           "endSec": 45,
           "durationSec": 45,
-          "pourDurationSec": 29,
+          "pourDurationSec": 45,
           "flowType": "drip",
-          "flowRateGps": 0.7
+          "flowRateGps": 0.4
         },
         {
           "index": 2,
@@ -11787,9 +11787,9 @@
           "startSec": 225,
           "endSec": 270,
           "durationSec": 45,
-          "pourDurationSec": 6,
-          "flowType": "fast",
-          "flowRateGps": 5
+          "pourDurationSec": 45,
+          "flowType": "matsuya_core",
+          "flowRateGps": 0.7
         },
         {
           "index": 4,
@@ -11799,9 +11799,9 @@
           "startSec": 270,
           "endSec": 285,
           "durationSec": 15,
-          "pourDurationSec": 6,
+          "pourDurationSec": 15,
           "flowType": "bypass",
-          "flowRateGps": 8.3
+          "flowRateGps": 3.3
         }
       ]
     },
@@ -11827,9 +11827,9 @@
           "startSec": 0,
           "endSec": 45,
           "durationSec": 45,
-          "pourDurationSec": 29,
+          "pourDurationSec": 45,
           "flowType": "drip",
-          "flowRateGps": 0.7
+          "flowRateGps": 0.4
         },
         {
           "index": 2,
@@ -11851,9 +11851,9 @@
           "startSec": 225,
           "endSec": 270,
           "durationSec": 45,
-          "pourDurationSec": 8,
-          "flowType": "fast",
-          "flowRateGps": 5
+          "pourDurationSec": 45,
+          "flowType": "matsuya_core",
+          "flowRateGps": 0.9
         },
         {
           "index": 4,
@@ -11891,7 +11891,7 @@
           "startSec": 0,
           "endSec": 45,
           "durationSec": 45,
-          "pourDurationSec": 43,
+          "pourDurationSec": 45,
           "flowType": "drip",
           "flowRateGps": 0.7
         },
@@ -11915,9 +11915,9 @@
           "startSec": 225,
           "endSec": 270,
           "durationSec": 45,
-          "pourDurationSec": 9,
-          "flowType": "fast",
-          "flowRateGps": 5
+          "pourDurationSec": 45,
+          "flowType": "matsuya_core",
+          "flowRateGps": 1
         },
         {
           "index": 4,
@@ -11927,9 +11927,9 @@
           "startSec": 270,
           "endSec": 285,
           "durationSec": 15,
-          "pourDurationSec": 9,
+          "pourDurationSec": 15,
           "flowType": "bypass",
-          "flowRateGps": 8.3
+          "flowRateGps": 5
         }
       ]
     },
@@ -11945,7 +11945,7 @@
       "totalWater": 90,
       "iceWeight": 60,
       "totalLiquidMass": 150,
-      "totalDurationSec": 285,
+      "totalDurationSec": 290,
       "steps": [
         {
           "index": 1,
@@ -11955,7 +11955,7 @@
           "startSec": 0,
           "endSec": 45,
           "durationSec": 45,
-          "pourDurationSec": 43,
+          "pourDurationSec": 45,
           "flowType": "drip",
           "flowRateGps": 0.7
         },
@@ -11977,19 +11977,19 @@
           "amount": 60,
           "cumulative": 90,
           "startSec": 225,
-          "endSec": 270,
-          "durationSec": 45,
-          "pourDurationSec": 13,
-          "flowType": "fast",
-          "flowRateGps": 4.6
+          "endSec": 275,
+          "durationSec": 50,
+          "pourDurationSec": 50,
+          "flowType": "matsuya_core",
+          "flowRateGps": 1.2
         },
         {
           "index": 4,
           "name": "冰塊急冷 (Iced Bypass)",
           "amount": 0,
           "cumulative": 90,
-          "startSec": 270,
-          "endSec": 285,
+          "startSec": 275,
+          "endSec": 290,
           "durationSec": 15,
           "pourDurationSec": 0,
           "flowType": "bypass",
@@ -12009,7 +12009,7 @@
       "totalWater": 200,
       "iceWeight": 0,
       "totalLiquidMass": 200,
-      "totalDurationSec": 285,
+      "totalDurationSec": 295,
       "steps": [
         {
           "index": 1,
@@ -12017,19 +12017,19 @@
           "amount": 40,
           "cumulative": 40,
           "startSec": 0,
-          "endSec": 45,
-          "durationSec": 45,
-          "pourDurationSec": 43,
+          "endSec": 50,
+          "durationSec": 50,
+          "pourDurationSec": 50,
           "flowType": "drip",
-          "flowRateGps": 0.9
+          "flowRateGps": 0.8
         },
         {
           "index": 2,
           "name": "加蓋深悶蒸",
           "amount": 0,
           "cumulative": 40,
-          "startSec": 45,
-          "endSec": 225,
+          "startSec": 50,
+          "endSec": 230,
           "durationSec": 180,
           "pourDurationSec": 0,
           "flowType": "steam_cover",
@@ -12040,24 +12040,24 @@
           "name": "核心萃取（1:5）",
           "amount": 60,
           "cumulative": 100,
-          "startSec": 225,
-          "endSec": 270,
-          "durationSec": 45,
-          "pourDurationSec": 13,
-          "flowType": "fast",
-          "flowRateGps": 4.6
+          "startSec": 230,
+          "endSec": 280,
+          "durationSec": 50,
+          "pourDurationSec": 50,
+          "flowType": "matsuya_core",
+          "flowRateGps": 1.2
         },
         {
           "index": 4,
           "name": "熱水稀釋（至 1:10）",
           "amount": 100,
           "cumulative": 200,
-          "startSec": 270,
-          "endSec": 285,
+          "startSec": 280,
+          "endSec": 295,
           "durationSec": 15,
-          "pourDurationSec": 13,
+          "pourDurationSec": 15,
           "flowType": "bypass",
-          "flowRateGps": 7.7
+          "flowRateGps": 6.7
         }
       ]
     },
@@ -12073,7 +12073,7 @@
       "totalWater": 120,
       "iceWeight": 80,
       "totalLiquidMass": 200,
-      "totalDurationSec": 285,
+      "totalDurationSec": 315,
       "steps": [
         {
           "index": 1,
@@ -12081,19 +12081,19 @@
           "amount": 40,
           "cumulative": 40,
           "startSec": 0,
-          "endSec": 45,
-          "durationSec": 45,
-          "pourDurationSec": 43,
+          "endSec": 50,
+          "durationSec": 50,
+          "pourDurationSec": 50,
           "flowType": "drip",
-          "flowRateGps": 0.9
+          "flowRateGps": 0.8
         },
         {
           "index": 2,
           "name": "加蓋深悶蒸",
           "amount": 0,
           "cumulative": 40,
-          "startSec": 45,
-          "endSec": 225,
+          "startSec": 50,
+          "endSec": 230,
           "durationSec": 180,
           "pourDurationSec": 0,
           "flowType": "steam_cover",
@@ -12104,20 +12104,20 @@
           "name": "核心萃取注水",
           "amount": 80,
           "cumulative": 120,
-          "startSec": 225,
-          "endSec": 270,
-          "durationSec": 45,
-          "pourDurationSec": 17,
-          "flowType": "fast",
-          "flowRateGps": 4.7
+          "startSec": 230,
+          "endSec": 300,
+          "durationSec": 70,
+          "pourDurationSec": 70,
+          "flowType": "matsuya_core",
+          "flowRateGps": 1.1
         },
         {
           "index": 4,
           "name": "冰塊急冷 (Iced Bypass)",
           "amount": 0,
           "cumulative": 120,
-          "startSec": 270,
-          "endSec": 285,
+          "startSec": 300,
+          "endSec": 315,
           "durationSec": 15,
           "pourDurationSec": 0,
           "flowType": "bypass",
@@ -12137,7 +12137,7 @@
       "totalWater": 300,
       "iceWeight": 0,
       "totalLiquidMass": 300,
-      "totalDurationSec": 285,
+      "totalDurationSec": 340,
       "steps": [
         {
           "index": 1,
@@ -12145,19 +12145,19 @@
           "amount": 60,
           "cumulative": 60,
           "startSec": 0,
-          "endSec": 45,
-          "durationSec": 45,
-          "pourDurationSec": 45,
+          "endSec": 70,
+          "durationSec": 70,
+          "pourDurationSec": 70,
           "flowType": "drip",
-          "flowRateGps": 1.3
+          "flowRateGps": 0.9
         },
         {
           "index": 2,
           "name": "加蓋深悶蒸",
           "amount": 0,
           "cumulative": 60,
-          "startSec": 45,
-          "endSec": 225,
+          "startSec": 70,
+          "endSec": 250,
           "durationSec": 180,
           "pourDurationSec": 0,
           "flowType": "steam_cover",
@@ -12168,24 +12168,24 @@
           "name": "核心萃取（1:5）",
           "amount": 90,
           "cumulative": 150,
-          "startSec": 225,
-          "endSec": 270,
-          "durationSec": 45,
-          "pourDurationSec": 19,
-          "flowType": "fast",
-          "flowRateGps": 4.7
+          "startSec": 250,
+          "endSec": 325,
+          "durationSec": 75,
+          "pourDurationSec": 75,
+          "flowType": "matsuya_core",
+          "flowRateGps": 1.2
         },
         {
           "index": 4,
           "name": "熱水稀釋（至 1:10）",
           "amount": 150,
           "cumulative": 300,
-          "startSec": 270,
-          "endSec": 285,
+          "startSec": 325,
+          "endSec": 340,
           "durationSec": 15,
-          "pourDurationSec": 13,
+          "pourDurationSec": 15,
           "flowType": "bypass",
-          "flowRateGps": 11.5
+          "flowRateGps": 10
         }
       ]
     },
@@ -12201,7 +12201,7 @@
       "totalWater": 180,
       "iceWeight": 120,
       "totalLiquidMass": 300,
-      "totalDurationSec": 285,
+      "totalDurationSec": 365,
       "steps": [
         {
           "index": 1,
@@ -12209,19 +12209,19 @@
           "amount": 60,
           "cumulative": 60,
           "startSec": 0,
-          "endSec": 45,
-          "durationSec": 45,
-          "pourDurationSec": 45,
+          "endSec": 70,
+          "durationSec": 70,
+          "pourDurationSec": 70,
           "flowType": "drip",
-          "flowRateGps": 1.3
+          "flowRateGps": 0.9
         },
         {
           "index": 2,
           "name": "加蓋深悶蒸",
           "amount": 0,
           "cumulative": 60,
-          "startSec": 45,
-          "endSec": 225,
+          "startSec": 70,
+          "endSec": 250,
           "durationSec": 180,
           "pourDurationSec": 0,
           "flowType": "steam_cover",
@@ -12232,20 +12232,20 @@
           "name": "核心萃取注水",
           "amount": 120,
           "cumulative": 180,
-          "startSec": 225,
-          "endSec": 270,
-          "durationSec": 45,
-          "pourDurationSec": 25,
-          "flowType": "fast",
-          "flowRateGps": 4.8
+          "startSec": 250,
+          "endSec": 350,
+          "durationSec": 100,
+          "pourDurationSec": 100,
+          "flowType": "matsuya_core",
+          "flowRateGps": 1.2
         },
         {
           "index": 4,
           "name": "冰塊急冷 (Iced Bypass)",
           "amount": 0,
           "cumulative": 180,
-          "startSec": 270,
-          "endSec": 285,
+          "startSec": 350,
+          "endSec": 365,
           "durationSec": 15,
           "pourDurationSec": 0,
           "flowType": "bypass",
@@ -12275,9 +12275,9 @@
           "startSec": 0,
           "endSec": 35,
           "durationSec": 35,
-          "pourDurationSec": 18,
+          "pourDurationSec": 13,
           "flowType": "medium",
-          "flowRateGps": 3.3
+          "flowRateGps": 4.6
         },
         {
           "index": 2,
@@ -12287,9 +12287,9 @@
           "startSec": 35,
           "endSec": 120,
           "durationSec": 85,
-          "pourDurationSec": 19,
+          "pourDurationSec": 14,
           "flowType": "fast",
-          "flowRateGps": 4.7
+          "flowRateGps": 6.4
         },
         {
           "index": 3,
@@ -12327,9 +12327,9 @@
           "startSec": 0,
           "endSec": 35,
           "durationSec": 35,
-          "pourDurationSec": 11,
+          "pourDurationSec": 8,
           "flowType": "medium",
-          "flowRateGps": 3.3
+          "flowRateGps": 4.5
         },
         {
           "index": 2,
@@ -12339,9 +12339,9 @@
           "startSec": 35,
           "endSec": 120,
           "durationSec": 85,
-          "pourDurationSec": 11,
+          "pourDurationSec": 8,
           "flowType": "fast",
-          "flowRateGps": 4.9
+          "flowRateGps": 6.8
         },
         {
           "index": 3,
@@ -12379,9 +12379,9 @@
           "startSec": 0,
           "endSec": 35,
           "durationSec": 35,
-          "pourDurationSec": 27,
+          "pourDurationSec": 20,
           "flowType": "medium",
-          "flowRateGps": 3.3
+          "flowRateGps": 4.5
         },
         {
           "index": 2,
@@ -12391,9 +12391,9 @@
           "startSec": 35,
           "endSec": 120,
           "durationSec": 85,
-          "pourDurationSec": 28,
+          "pourDurationSec": 21,
           "flowType": "fast",
-          "flowRateGps": 4.8
+          "flowRateGps": 6.4
         },
         {
           "index": 3,
@@ -12431,9 +12431,9 @@
           "startSec": 0,
           "endSec": 35,
           "durationSec": 35,
-          "pourDurationSec": 16,
+          "pourDurationSec": 12,
           "flowType": "medium",
-          "flowRateGps": 3.4
+          "flowRateGps": 4.5
         },
         {
           "index": 2,
@@ -12443,9 +12443,9 @@
           "startSec": 35,
           "endSec": 120,
           "durationSec": 85,
-          "pourDurationSec": 17,
+          "pourDurationSec": 12,
           "flowType": "fast",
-          "flowRateGps": 4.8
+          "flowRateGps": 6.8
         },
         {
           "index": 3,
@@ -12483,9 +12483,9 @@
           "startSec": 0,
           "endSec": 35,
           "durationSec": 35,
-          "pourDurationSec": 31,
+          "pourDurationSec": 24,
           "flowType": "medium",
-          "flowRateGps": 3.9
+          "flowRateGps": 5
         },
         {
           "index": 2,
@@ -12495,9 +12495,9 @@
           "startSec": 35,
           "endSec": 120,
           "durationSec": 85,
-          "pourDurationSec": 38,
+          "pourDurationSec": 26,
           "flowType": "fast",
-          "flowRateGps": 4.7
+          "flowRateGps": 6.9
         },
         {
           "index": 3,
@@ -12535,9 +12535,9 @@
           "startSec": 0,
           "endSec": 35,
           "durationSec": 35,
-          "pourDurationSec": 22,
+          "pourDurationSec": 14,
           "flowType": "medium",
-          "flowRateGps": 3.3
+          "flowRateGps": 5.1
         },
         {
           "index": 2,
@@ -12547,9 +12547,9 @@
           "startSec": 35,
           "endSec": 120,
           "durationSec": 85,
-          "pourDurationSec": 23,
+          "pourDurationSec": 15,
           "flowType": "fast",
-          "flowRateGps": 4.7
+          "flowRateGps": 7.2
         },
         {
           "index": 3,
@@ -12587,9 +12587,9 @@
           "startSec": 0,
           "endSec": 35,
           "durationSec": 35,
-          "pourDurationSec": 35,
+          "pourDurationSec": 32,
           "flowType": "medium",
-          "flowRateGps": 5.1
+          "flowRateGps": 5.6
         },
         {
           "index": 2,
@@ -12599,9 +12599,9 @@
           "startSec": 35,
           "endSec": 120,
           "durationSec": 85,
-          "pourDurationSec": 56,
+          "pourDurationSec": 39,
           "flowType": "fast",
-          "flowRateGps": 4.8
+          "flowRateGps": 6.9
         },
         {
           "index": 3,
@@ -12639,9 +12639,9 @@
           "startSec": 0,
           "endSec": 35,
           "durationSec": 35,
-          "pourDurationSec": 31,
+          "pourDurationSec": 19,
           "flowType": "medium",
-          "flowRateGps": 3.5
+          "flowRateGps": 5.7
         },
         {
           "index": 2,
@@ -12651,9 +12651,9 @@
           "startSec": 35,
           "endSec": 120,
           "durationSec": 85,
-          "pourDurationSec": 34,
+          "pourDurationSec": 23,
           "flowType": "fast",
-          "flowRateGps": 4.8
+          "flowRateGps": 7
         },
         {
           "index": 3,
@@ -12691,9 +12691,9 @@
           "startSec": 0,
           "endSec": 35,
           "durationSec": 35,
-          "pourDurationSec": 18,
+          "pourDurationSec": 13,
           "flowType": "medium",
-          "flowRateGps": 3.3
+          "flowRateGps": 4.6
         },
         {
           "index": 2,
@@ -12703,9 +12703,9 @@
           "startSec": 35,
           "endSec": 120,
           "durationSec": 85,
-          "pourDurationSec": 19,
+          "pourDurationSec": 14,
           "flowType": "fast",
-          "flowRateGps": 4.7
+          "flowRateGps": 6.4
         },
         {
           "index": 3,
@@ -12743,9 +12743,9 @@
           "startSec": 0,
           "endSec": 35,
           "durationSec": 35,
-          "pourDurationSec": 11,
+          "pourDurationSec": 8,
           "flowType": "medium",
-          "flowRateGps": 3.3
+          "flowRateGps": 4.5
         },
         {
           "index": 2,
@@ -12755,9 +12755,9 @@
           "startSec": 35,
           "endSec": 120,
           "durationSec": 85,
-          "pourDurationSec": 11,
+          "pourDurationSec": 8,
           "flowType": "fast",
-          "flowRateGps": 4.9
+          "flowRateGps": 6.8
         },
         {
           "index": 3,
@@ -12795,9 +12795,9 @@
           "startSec": 0,
           "endSec": 35,
           "durationSec": 35,
-          "pourDurationSec": 27,
+          "pourDurationSec": 20,
           "flowType": "medium",
-          "flowRateGps": 3.3
+          "flowRateGps": 4.5
         },
         {
           "index": 2,
@@ -12807,9 +12807,9 @@
           "startSec": 35,
           "endSec": 120,
           "durationSec": 85,
-          "pourDurationSec": 28,
+          "pourDurationSec": 21,
           "flowType": "fast",
-          "flowRateGps": 4.8
+          "flowRateGps": 6.4
         },
         {
           "index": 3,
@@ -12847,9 +12847,9 @@
           "startSec": 0,
           "endSec": 35,
           "durationSec": 35,
-          "pourDurationSec": 16,
+          "pourDurationSec": 12,
           "flowType": "medium",
-          "flowRateGps": 3.4
+          "flowRateGps": 4.5
         },
         {
           "index": 2,
@@ -12859,9 +12859,9 @@
           "startSec": 35,
           "endSec": 120,
           "durationSec": 85,
-          "pourDurationSec": 17,
+          "pourDurationSec": 12,
           "flowType": "fast",
-          "flowRateGps": 4.8
+          "flowRateGps": 6.8
         },
         {
           "index": 3,
@@ -12899,9 +12899,9 @@
           "startSec": 0,
           "endSec": 35,
           "durationSec": 35,
-          "pourDurationSec": 31,
+          "pourDurationSec": 24,
           "flowType": "medium",
-          "flowRateGps": 3.9
+          "flowRateGps": 5
         },
         {
           "index": 2,
@@ -12911,9 +12911,9 @@
           "startSec": 35,
           "endSec": 120,
           "durationSec": 85,
-          "pourDurationSec": 38,
+          "pourDurationSec": 26,
           "flowType": "fast",
-          "flowRateGps": 4.7
+          "flowRateGps": 6.9
         },
         {
           "index": 3,
@@ -12951,9 +12951,9 @@
           "startSec": 0,
           "endSec": 35,
           "durationSec": 35,
-          "pourDurationSec": 22,
+          "pourDurationSec": 14,
           "flowType": "medium",
-          "flowRateGps": 3.3
+          "flowRateGps": 5.1
         },
         {
           "index": 2,
@@ -12963,9 +12963,9 @@
           "startSec": 35,
           "endSec": 120,
           "durationSec": 85,
-          "pourDurationSec": 23,
+          "pourDurationSec": 15,
           "flowType": "fast",
-          "flowRateGps": 4.7
+          "flowRateGps": 7.2
         },
         {
           "index": 3,
@@ -13003,9 +13003,9 @@
           "startSec": 0,
           "endSec": 35,
           "durationSec": 35,
-          "pourDurationSec": 35,
+          "pourDurationSec": 32,
           "flowType": "medium",
-          "flowRateGps": 5.1
+          "flowRateGps": 5.6
         },
         {
           "index": 2,
@@ -13015,9 +13015,9 @@
           "startSec": 35,
           "endSec": 120,
           "durationSec": 85,
-          "pourDurationSec": 56,
+          "pourDurationSec": 39,
           "flowType": "fast",
-          "flowRateGps": 4.8
+          "flowRateGps": 6.9
         },
         {
           "index": 3,
@@ -13055,9 +13055,9 @@
           "startSec": 0,
           "endSec": 35,
           "durationSec": 35,
-          "pourDurationSec": 31,
+          "pourDurationSec": 19,
           "flowType": "medium",
-          "flowRateGps": 3.5
+          "flowRateGps": 5.7
         },
         {
           "index": 2,
@@ -13067,9 +13067,9 @@
           "startSec": 35,
           "endSec": 120,
           "durationSec": 85,
-          "pourDurationSec": 34,
+          "pourDurationSec": 23,
           "flowType": "fast",
-          "flowRateGps": 4.8
+          "flowRateGps": 7
         },
         {
           "index": 3,
@@ -13107,9 +13107,9 @@
           "startSec": 0,
           "endSec": 35,
           "durationSec": 35,
-          "pourDurationSec": 18,
+          "pourDurationSec": 13,
           "flowType": "medium",
-          "flowRateGps": 3.3
+          "flowRateGps": 4.6
         },
         {
           "index": 2,
@@ -13119,9 +13119,9 @@
           "startSec": 35,
           "endSec": 120,
           "durationSec": 85,
-          "pourDurationSec": 19,
+          "pourDurationSec": 14,
           "flowType": "fast",
-          "flowRateGps": 4.7
+          "flowRateGps": 6.4
         },
         {
           "index": 3,
@@ -13159,9 +13159,9 @@
           "startSec": 0,
           "endSec": 35,
           "durationSec": 35,
-          "pourDurationSec": 11,
+          "pourDurationSec": 8,
           "flowType": "medium",
-          "flowRateGps": 3.3
+          "flowRateGps": 4.5
         },
         {
           "index": 2,
@@ -13171,9 +13171,9 @@
           "startSec": 35,
           "endSec": 120,
           "durationSec": 85,
-          "pourDurationSec": 11,
+          "pourDurationSec": 8,
           "flowType": "fast",
-          "flowRateGps": 4.9
+          "flowRateGps": 6.8
         },
         {
           "index": 3,
@@ -13211,9 +13211,9 @@
           "startSec": 0,
           "endSec": 35,
           "durationSec": 35,
-          "pourDurationSec": 27,
+          "pourDurationSec": 20,
           "flowType": "medium",
-          "flowRateGps": 3.3
+          "flowRateGps": 4.5
         },
         {
           "index": 2,
@@ -13223,9 +13223,9 @@
           "startSec": 35,
           "endSec": 120,
           "durationSec": 85,
-          "pourDurationSec": 28,
+          "pourDurationSec": 21,
           "flowType": "fast",
-          "flowRateGps": 4.8
+          "flowRateGps": 6.4
         },
         {
           "index": 3,
@@ -13263,9 +13263,9 @@
           "startSec": 0,
           "endSec": 35,
           "durationSec": 35,
-          "pourDurationSec": 16,
+          "pourDurationSec": 12,
           "flowType": "medium",
-          "flowRateGps": 3.4
+          "flowRateGps": 4.5
         },
         {
           "index": 2,
@@ -13275,9 +13275,9 @@
           "startSec": 35,
           "endSec": 120,
           "durationSec": 85,
-          "pourDurationSec": 17,
+          "pourDurationSec": 12,
           "flowType": "fast",
-          "flowRateGps": 4.8
+          "flowRateGps": 6.8
         },
         {
           "index": 3,
@@ -13315,9 +13315,9 @@
           "startSec": 0,
           "endSec": 35,
           "durationSec": 35,
-          "pourDurationSec": 31,
+          "pourDurationSec": 24,
           "flowType": "medium",
-          "flowRateGps": 3.9
+          "flowRateGps": 5
         },
         {
           "index": 2,
@@ -13327,9 +13327,9 @@
           "startSec": 35,
           "endSec": 120,
           "durationSec": 85,
-          "pourDurationSec": 38,
+          "pourDurationSec": 26,
           "flowType": "fast",
-          "flowRateGps": 4.7
+          "flowRateGps": 6.9
         },
         {
           "index": 3,
@@ -13367,9 +13367,9 @@
           "startSec": 0,
           "endSec": 35,
           "durationSec": 35,
-          "pourDurationSec": 22,
+          "pourDurationSec": 14,
           "flowType": "medium",
-          "flowRateGps": 3.3
+          "flowRateGps": 5.1
         },
         {
           "index": 2,
@@ -13379,9 +13379,9 @@
           "startSec": 35,
           "endSec": 120,
           "durationSec": 85,
-          "pourDurationSec": 23,
+          "pourDurationSec": 15,
           "flowType": "fast",
-          "flowRateGps": 4.7
+          "flowRateGps": 7.2
         },
         {
           "index": 3,
@@ -13419,9 +13419,9 @@
           "startSec": 0,
           "endSec": 35,
           "durationSec": 35,
-          "pourDurationSec": 35,
+          "pourDurationSec": 32,
           "flowType": "medium",
-          "flowRateGps": 5.1
+          "flowRateGps": 5.6
         },
         {
           "index": 2,
@@ -13431,9 +13431,9 @@
           "startSec": 35,
           "endSec": 120,
           "durationSec": 85,
-          "pourDurationSec": 56,
+          "pourDurationSec": 39,
           "flowType": "fast",
-          "flowRateGps": 4.8
+          "flowRateGps": 6.9
         },
         {
           "index": 3,
@@ -13471,9 +13471,9 @@
           "startSec": 0,
           "endSec": 35,
           "durationSec": 35,
-          "pourDurationSec": 31,
+          "pourDurationSec": 19,
           "flowType": "medium",
-          "flowRateGps": 3.5
+          "flowRateGps": 5.7
         },
         {
           "index": 2,
@@ -13483,9 +13483,9 @@
           "startSec": 35,
           "endSec": 120,
           "durationSec": 85,
-          "pourDurationSec": 34,
+          "pourDurationSec": 23,
           "flowType": "fast",
-          "flowRateGps": 4.8
+          "flowRateGps": 7
         },
         {
           "index": 3,
@@ -13523,9 +13523,9 @@
           "startSec": 0,
           "endSec": 35,
           "durationSec": 35,
-          "pourDurationSec": 18,
+          "pourDurationSec": 13,
           "flowType": "medium",
-          "flowRateGps": 3.3
+          "flowRateGps": 4.6
         },
         {
           "index": 2,
@@ -13535,9 +13535,9 @@
           "startSec": 35,
           "endSec": 120,
           "durationSec": 85,
-          "pourDurationSec": 19,
+          "pourDurationSec": 14,
           "flowType": "fast",
-          "flowRateGps": 4.7
+          "flowRateGps": 6.4
         },
         {
           "index": 3,
@@ -13575,9 +13575,9 @@
           "startSec": 0,
           "endSec": 35,
           "durationSec": 35,
-          "pourDurationSec": 11,
+          "pourDurationSec": 8,
           "flowType": "medium",
-          "flowRateGps": 3.3
+          "flowRateGps": 4.5
         },
         {
           "index": 2,
@@ -13587,9 +13587,9 @@
           "startSec": 35,
           "endSec": 120,
           "durationSec": 85,
-          "pourDurationSec": 11,
+          "pourDurationSec": 8,
           "flowType": "fast",
-          "flowRateGps": 4.9
+          "flowRateGps": 6.8
         },
         {
           "index": 3,
@@ -13627,9 +13627,9 @@
           "startSec": 0,
           "endSec": 35,
           "durationSec": 35,
-          "pourDurationSec": 27,
+          "pourDurationSec": 20,
           "flowType": "medium",
-          "flowRateGps": 3.3
+          "flowRateGps": 4.5
         },
         {
           "index": 2,
@@ -13639,9 +13639,9 @@
           "startSec": 35,
           "endSec": 120,
           "durationSec": 85,
-          "pourDurationSec": 28,
+          "pourDurationSec": 21,
           "flowType": "fast",
-          "flowRateGps": 4.8
+          "flowRateGps": 6.4
         },
         {
           "index": 3,
@@ -13679,9 +13679,9 @@
           "startSec": 0,
           "endSec": 35,
           "durationSec": 35,
-          "pourDurationSec": 16,
+          "pourDurationSec": 12,
           "flowType": "medium",
-          "flowRateGps": 3.4
+          "flowRateGps": 4.5
         },
         {
           "index": 2,
@@ -13691,9 +13691,9 @@
           "startSec": 35,
           "endSec": 120,
           "durationSec": 85,
-          "pourDurationSec": 17,
+          "pourDurationSec": 12,
           "flowType": "fast",
-          "flowRateGps": 4.8
+          "flowRateGps": 6.8
         },
         {
           "index": 3,
@@ -13731,9 +13731,9 @@
           "startSec": 0,
           "endSec": 35,
           "durationSec": 35,
-          "pourDurationSec": 31,
+          "pourDurationSec": 24,
           "flowType": "medium",
-          "flowRateGps": 3.9
+          "flowRateGps": 5
         },
         {
           "index": 2,
@@ -13743,9 +13743,9 @@
           "startSec": 35,
           "endSec": 120,
           "durationSec": 85,
-          "pourDurationSec": 38,
+          "pourDurationSec": 26,
           "flowType": "fast",
-          "flowRateGps": 4.7
+          "flowRateGps": 6.9
         },
         {
           "index": 3,
@@ -13783,9 +13783,9 @@
           "startSec": 0,
           "endSec": 35,
           "durationSec": 35,
-          "pourDurationSec": 22,
+          "pourDurationSec": 14,
           "flowType": "medium",
-          "flowRateGps": 3.3
+          "flowRateGps": 5.1
         },
         {
           "index": 2,
@@ -13795,9 +13795,9 @@
           "startSec": 35,
           "endSec": 120,
           "durationSec": 85,
-          "pourDurationSec": 23,
+          "pourDurationSec": 15,
           "flowType": "fast",
-          "flowRateGps": 4.7
+          "flowRateGps": 7.2
         },
         {
           "index": 3,
@@ -13835,9 +13835,9 @@
           "startSec": 0,
           "endSec": 35,
           "durationSec": 35,
-          "pourDurationSec": 35,
+          "pourDurationSec": 32,
           "flowType": "medium",
-          "flowRateGps": 5.1
+          "flowRateGps": 5.6
         },
         {
           "index": 2,
@@ -13847,9 +13847,9 @@
           "startSec": 35,
           "endSec": 120,
           "durationSec": 85,
-          "pourDurationSec": 56,
+          "pourDurationSec": 39,
           "flowType": "fast",
-          "flowRateGps": 4.8
+          "flowRateGps": 6.9
         },
         {
           "index": 3,
@@ -13887,9 +13887,9 @@
           "startSec": 0,
           "endSec": 35,
           "durationSec": 35,
-          "pourDurationSec": 31,
+          "pourDurationSec": 19,
           "flowType": "medium",
-          "flowRateGps": 3.5
+          "flowRateGps": 5.7
         },
         {
           "index": 2,
@@ -13899,9 +13899,9 @@
           "startSec": 35,
           "endSec": 120,
           "durationSec": 85,
-          "pourDurationSec": 34,
+          "pourDurationSec": 23,
           "flowType": "fast",
-          "flowRateGps": 4.8
+          "flowRateGps": 7
         },
         {
           "index": 3,
@@ -13939,9 +13939,9 @@
           "startSec": 0,
           "endSec": 35,
           "durationSec": 35,
-          "pourDurationSec": 18,
+          "pourDurationSec": 13,
           "flowType": "medium",
-          "flowRateGps": 3.3
+          "flowRateGps": 4.6
         },
         {
           "index": 2,
@@ -13951,9 +13951,9 @@
           "startSec": 35,
           "endSec": 120,
           "durationSec": 85,
-          "pourDurationSec": 19,
+          "pourDurationSec": 14,
           "flowType": "fast",
-          "flowRateGps": 4.7
+          "flowRateGps": 6.4
         },
         {
           "index": 3,
@@ -13991,9 +13991,9 @@
           "startSec": 0,
           "endSec": 35,
           "durationSec": 35,
-          "pourDurationSec": 11,
+          "pourDurationSec": 8,
           "flowType": "medium",
-          "flowRateGps": 3.3
+          "flowRateGps": 4.5
         },
         {
           "index": 2,
@@ -14003,9 +14003,9 @@
           "startSec": 35,
           "endSec": 120,
           "durationSec": 85,
-          "pourDurationSec": 11,
+          "pourDurationSec": 8,
           "flowType": "fast",
-          "flowRateGps": 4.9
+          "flowRateGps": 6.8
         },
         {
           "index": 3,
@@ -14043,9 +14043,9 @@
           "startSec": 0,
           "endSec": 35,
           "durationSec": 35,
-          "pourDurationSec": 27,
+          "pourDurationSec": 20,
           "flowType": "medium",
-          "flowRateGps": 3.3
+          "flowRateGps": 4.5
         },
         {
           "index": 2,
@@ -14055,9 +14055,9 @@
           "startSec": 35,
           "endSec": 120,
           "durationSec": 85,
-          "pourDurationSec": 28,
+          "pourDurationSec": 21,
           "flowType": "fast",
-          "flowRateGps": 4.8
+          "flowRateGps": 6.4
         },
         {
           "index": 3,
@@ -14095,9 +14095,9 @@
           "startSec": 0,
           "endSec": 35,
           "durationSec": 35,
-          "pourDurationSec": 16,
+          "pourDurationSec": 12,
           "flowType": "medium",
-          "flowRateGps": 3.4
+          "flowRateGps": 4.5
         },
         {
           "index": 2,
@@ -14107,9 +14107,9 @@
           "startSec": 35,
           "endSec": 120,
           "durationSec": 85,
-          "pourDurationSec": 17,
+          "pourDurationSec": 12,
           "flowType": "fast",
-          "flowRateGps": 4.8
+          "flowRateGps": 6.8
         },
         {
           "index": 3,
@@ -14147,9 +14147,9 @@
           "startSec": 0,
           "endSec": 35,
           "durationSec": 35,
-          "pourDurationSec": 31,
+          "pourDurationSec": 24,
           "flowType": "medium",
-          "flowRateGps": 3.9
+          "flowRateGps": 5
         },
         {
           "index": 2,
@@ -14159,9 +14159,9 @@
           "startSec": 35,
           "endSec": 120,
           "durationSec": 85,
-          "pourDurationSec": 38,
+          "pourDurationSec": 26,
           "flowType": "fast",
-          "flowRateGps": 4.7
+          "flowRateGps": 6.9
         },
         {
           "index": 3,
@@ -14199,9 +14199,9 @@
           "startSec": 0,
           "endSec": 35,
           "durationSec": 35,
-          "pourDurationSec": 22,
+          "pourDurationSec": 14,
           "flowType": "medium",
-          "flowRateGps": 3.3
+          "flowRateGps": 5.1
         },
         {
           "index": 2,
@@ -14211,9 +14211,9 @@
           "startSec": 35,
           "endSec": 120,
           "durationSec": 85,
-          "pourDurationSec": 23,
+          "pourDurationSec": 15,
           "flowType": "fast",
-          "flowRateGps": 4.7
+          "flowRateGps": 7.2
         },
         {
           "index": 3,
@@ -14251,9 +14251,9 @@
           "startSec": 0,
           "endSec": 35,
           "durationSec": 35,
-          "pourDurationSec": 35,
+          "pourDurationSec": 32,
           "flowType": "medium",
-          "flowRateGps": 5.1
+          "flowRateGps": 5.6
         },
         {
           "index": 2,
@@ -14263,9 +14263,9 @@
           "startSec": 35,
           "endSec": 120,
           "durationSec": 85,
-          "pourDurationSec": 56,
+          "pourDurationSec": 39,
           "flowType": "fast",
-          "flowRateGps": 4.8
+          "flowRateGps": 6.9
         },
         {
           "index": 3,
@@ -14303,9 +14303,9 @@
           "startSec": 0,
           "endSec": 35,
           "durationSec": 35,
-          "pourDurationSec": 31,
+          "pourDurationSec": 19,
           "flowType": "medium",
-          "flowRateGps": 3.5
+          "flowRateGps": 5.7
         },
         {
           "index": 2,
@@ -14315,9 +14315,9 @@
           "startSec": 35,
           "endSec": 120,
           "durationSec": 85,
-          "pourDurationSec": 34,
+          "pourDurationSec": 23,
           "flowType": "fast",
-          "flowRateGps": 4.8
+          "flowRateGps": 7
         },
         {
           "index": 3,

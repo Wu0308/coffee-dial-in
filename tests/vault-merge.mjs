@@ -455,7 +455,8 @@ results.push(
       assert.equal(modal.dataset.posture, 'vault', 'postbrew submit transitions to vault detail posture');
       assert.equal(modal.dataset.view, 'detail', 'postbrew submit lands on target bean detail view');
       assert.match(document.getElementById('bean-detail-content')?.innerHTML || '', /剛記錄/);
-      assert.match(document.getElementById('bean-detail-content')?.innerHTML || '', /下一杯單一變因建議/);
+      // v2.23.0: bean detail next-cup suggestion is collapsed by default as optional 「參考方向」
+      assert.match(document.getElementById('bean-detail-content')?.innerHTML || '', /id="detail-suggestion-card"[\s\S]*參考方向/);
 
       // Manual posture allows submitting without taste tag
       vm.runInContext(`(() => {
@@ -778,15 +779,15 @@ results.push(
         submitUnifiedBrewRecord();
       `, ctx);
 
-      // All 3 surfaces must show the same pending suggestion
+      // Detail & list show pending suggestion; L1 bean bar must NOT permanently display "建議：..." badge (v2.23.0 opt-in reference)
       const detailHtml1 = document.getElementById('bean-detail-content')?.innerHTML || '';
       const listHtml1 = document.getElementById('beans-list-container')?.innerHTML || '';
       const l1Html1 = document.getElementById('l1-bean-bar')?.innerHTML || '';
       assert.match(detailHtml1, /id="detail-suggestion-card"/, 'detail suggestion card must render');
       assert.match(detailHtml1, /中粗研磨 → 中度研磨/, 'detail card must display locked before->after values');
       assert.match(listHtml1, /data-badge="suggestion"/, 'list card badge must sync');
-      assert.match(l1Html1, /data-badge="l1-suggestion"/, 'L1 slim bar badge must sync');
-      assert.match(l1Html1, /建議：研磨細一格/, 'L1 slim bar badge must display concise suggestion');
+      assert.doesNotMatch(l1Html1, /data-badge="l1-suggestion"/, 'L1 slim bar must NOT show permanent suggestion badge');
+      assert.doesNotMatch(l1Html1, /建議：/, 'L1 slim bar must NOT show permanent 建議： text');
 
       // 2) Snapshot lock (QA R4): change main screen to single_pour / dark / 22g / 細研磨,
       //    then applyBeanSuggestion on pink_bomb -> MUST restore pink_bomb's four_six/light/15g snapshot
@@ -824,7 +825,9 @@ results.push(
         submitUnifiedBrewRecord();
       `, ctx);
       assert.equal(vm.runInContext(`getBeanNextCupSuggestion(getSavedBeans().find(b => b.id === 'bean_default_pink_bomb')).action`, ctx), 'grind_coarser');
-      assert.match(document.getElementById('l1-bean-bar')?.innerHTML || '', /data-badge="l1-suggestion"/);
+      assert.match(document.getElementById('beans-list-container')?.innerHTML || '', /data-badge="suggestion"/);
+      assert.doesNotMatch(document.getElementById('l1-bean-bar')?.innerHTML || '', /data-badge="l1-suggestion"/);
+      assert.doesNotMatch(document.getElementById('l1-bean-bar')?.innerHTML || '', /建議：/);
 
       // Unrelated edit (temp) must NOT invalidate grind_coarser
       vm.runInContext(`stepCustomTemp(1);`, ctx);
@@ -859,7 +862,7 @@ results.push(
       `, ctx);
       const goodDetail = document.getElementById('bean-detail-content')?.innerHTML || '';
       assert.match(goodDetail, /is-gentle/, '剛好 must render gentle card');
-      assert.match(goodDetail, /這杯剛好，保持參數再沖一次確認/);
+      assert.match(goodDetail, /保持參數再沖確認/);
       assert.match(goodDetail, /保持參數再沖/);
       assert.doesNotMatch(document.getElementById('beans-list-container')?.innerHTML || '', /data-badge="suggestion"/, '剛好 must NOT show actionable list badge');
       assert.doesNotMatch(document.getElementById('l1-bean-bar')?.innerHTML || '', /data-badge="l1-suggestion"/, '剛好 must NOT show actionable L1 badge');

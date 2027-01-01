@@ -87,14 +87,70 @@ results.push(
       const fsRes = getTemps('four_six');
       assert.deepEqual(fsRes.map((r) => r.temp), [93, 93, 88, 83, 83], 'four_six temps unchanged');
 
-      // hoffmann: 96 across all roasts, moving range band + dark 15-25s instruction & NO false red is-out alert
+      // hoffmann: 96 across all roasts, fixed near-boil [96, 100] band (no per-roast moving range) + dark 15-25s instruction & NO out-of-band alert
       const hoff = getTemps('hoffmann');
       assert.deepEqual(hoff.map((r) => r.temp), [96, 96, 96, 96, 96], 'hoffmann base temp stays 96');
       assert.deepEqual(
         hoff.map((r) => r.range),
-        [[96, 100], [95, 100], [93, 100], [90, 97], [88, 95]],
-        'hoffmann temp ranges'
+        [[96, 100], [96, 100], [96, 100], [96, 100], [96, 100]],
+        'hoffmann temp ranges stay fixed at [96, 100] across all roasts'
       );
+      for (const roast of roasts) {
+        const check = JSON.parse(vm.runInContext(
+          `(() => {
+            selectMethod('hoffmann');
+            onDoseCommit(15);
+            selectRoast(${JSON.stringify(roast)});
+            const barsHtml = document.getElementById('honest-range-bars-host')?.innerHTML || '';
+            const tempSlice = barsHtml.split('data-range-item="ratio"')[0] || '';
+            const sugItems = typeof getL1OutOfRangeSuggestions === 'function' ? getL1OutOfRangeSuggestions() : [];
+            const tipText = document.getElementById('flavor-adjustment-tip')?.textContent || '';
+            const srcText = getMethodAnchor('hoffmann', ${JSON.stringify(roast)}, state.fourSixBackPours, 15).tempSource;
+            return JSON.stringify({
+              temp: parseInt(document.getElementById('param-temp').textContent, 10),
+              dotOut: tempSlice.includes('honest-range-dot is-out'),
+              hasOutTag: tempSlice.includes('超出建議'),
+              lastTempOut: Boolean(lastRangeOutStatus && lastRangeOutStatus.temp),
+              sugCount: sugItems.length,
+              tipText,
+              srcText
+            });
+          })()`,
+          ctx
+        ));
+        assert.equal(check.temp, 96, `hoffmann ${roast} default temp must be 96`);
+        assert.equal(check.dotOut, false, `hoffmann ${roast} default dot must not be is-out`);
+        assert.equal(check.hasOutTag, false, `hoffmann ${roast} default must not show 超出建議`);
+        assert.equal(check.lastTempOut, false, `hoffmann ${roast} default lastRangeOutStatus.temp must be false`);
+        assert.equal(check.sugCount, 0, `hoffmann ${roast} default must not trigger suggestion card`);
+        if (roast === 'medium_dark') {
+          assert.doesNotMatch(check.srcText, /中深焙/, 'hoffmann medium_dark must not fabricate separate wait instruction');
+          assert.doesNotMatch(check.tipText, /15–25/, 'hoffmann medium_dark tip must not fabricate 15-25s instruction');
+        }
+      }
+      // Verify custom temp on hoffmann: 98 inside [96,100] -> not out; 95 outside -> is-out
+      const hoffCustomCheck = JSON.parse(vm.runInContext(
+        `(() => {
+          selectMethod('hoffmann');
+          selectRoast('dark');
+          setHonestRangeParam('temp', 98);
+          const html98 = (document.getElementById('honest-range-bars-host')?.innerHTML || '').split('data-range-item="ratio"')[0] || '';
+          const in98Out = html98.includes('honest-range-dot is-out') || html98.includes('超出建議');
+          setHonestRangeParam('temp', 95);
+          const html95 = (document.getElementById('honest-range-bars-host')?.innerHTML || '').split('data-range-item="ratio"')[0] || '';
+          const out95Out = html95.includes('honest-range-dot is-out');
+          const out95Tag = html95.includes('超出建議');
+          const out95Status = Boolean(lastRangeOutStatus && lastRangeOutStatus.temp);
+          resetCustomTemp();
+          return JSON.stringify({ in98Out, out95Out, out95Tag, out95Status });
+        })()`,
+        ctx
+      ));
+      assert.equal(hoffCustomCheck.in98Out, false, 'hoffmann custom 98°C inside [96,100] must not be is-out');
+      assert.equal(hoffCustomCheck.out95Out, true, 'hoffmann custom 95°C outside [96,100] must be is-out');
+      assert.equal(hoffCustomCheck.out95Tag, true, 'hoffmann custom 95°C outside [96,100] must show 超出建議');
+      assert.equal(hoffCustomCheck.out95Status, true, 'hoffmann custom 95°C outside [96,100] must set lastRangeOutStatus.temp');
+
       const hoffDarkBars = document.getElementById('honest-range-bars-host')?.innerHTML || '';
       const hoffDarkChips = document.getElementById('finetune-why-chips')?.innerHTML || '';
       assert.match(hoffDarkBars, /沸騰後等 15–25s/, 'hoffmann dark must display 15-25s instruction in range bar');
@@ -143,19 +199,20 @@ results.push(
           ctx
         );
 
-      // three_stage (orig 15g, base 中度研磨): 10g->中細, 15g->中度, 20g->中度, 30g->中粗, 50g->中粗 (capped ±1)
+      // three_stage (orig 15g, base 中度研磨): 10g->中細, 15g->中度, 20g->中度, 30g->中粗 (+1), 50g->偏粗 (+2)
       assert.equal(evalCase('three_stage', 'medium', 10).grind, '中細研磨');
       assert.equal(evalCase('three_stage', 'medium', 15).grind, '中度研磨');
       assert.equal(evalCase('three_stage', 'medium', 20).grind, '中度研磨');
       assert.equal(evalCase('three_stage', 'medium', 30).grind, '中粗研磨');
       const ts50 = evalCase('three_stage', 'medium', 50);
-      assert.equal(ts50.grind, '中粗研磨', '50g three_stage must cap grind shift at +1');
+      assert.equal(ts50.grind, '偏粗研磨', '50g three_stage must coarsen grind shift by +2');
       assert.equal(ts50.ratio, 15, 'ratio invariant at 50g');
       assert.equal(ts50.water, 750, 'water scales proportionally at 50g');
-      assert.match(ts50.chips, /換大濾杯|分兩壺/, '50g must warn to switch dripper or split pot');
-      assert.match(ts50.chips, /封頂/, '50g generic method must explicitly explain grind cap');
-      assert.match(ts50.chips, /尾段 \+45s/, '50g generic method must display tail time instruction');
-      assert.match(ts50.waterNote, /比例 1:15 不變/, '50g must preserve ratio invariance note');
+      assert.match(ts50.chips, /拆段|分兩壺/, '50g must warn to split pour or split pot');
+      assert.doesNotMatch(ts50.chips, /封頂|尾段/, 'v2.19.4: 50g chips collapsed to one warn chip');
+      assert.match(ts50.basis, /最多兩階/, '50g grind cap explanation kept in basis list');
+      assert.match(ts50.basis, /尾段 \+45s/, '50g tail time instruction kept in basis list');
+      assert.match(ts50.waterNote, /1:15/, '50g must preserve ratio display');
 
       // 8g thin bed warning
       const ts8 = evalCase('three_stage', 'medium', 8);
@@ -168,8 +225,7 @@ results.push(
       // four_six 40g capped at 粗研磨 + hint + large dose warning
       const fs40 = evalCase('four_six', 'medium', 40);
       assert.equal(fs40.grind, '粗研磨', 'four_six 40g capped at 粗研磨');
-      assert.match(fs40.chips, /已是最粗階/, 'four_six 40g must explain already coarsest');
-      assert.match(fs40.chips, /不要照表硬注/, 'four_six large dose must hint wait for drawdown');
+      assert.doesNotMatch(fs40.chips, /已是最粗階|不要照表硬注/, 'v2.19.4: four_six 40g chip stack collapsed to one warn chip');
       assert.match(fs40.chips, /換大濾杯|分兩壺/, 'four_six 40g (>30g) must warn dripper/split');
 
       // hoffmann (orig 30g, base 中細研磨): 15g->中細偏細, 30g->中細, 45g->中度
@@ -183,8 +239,9 @@ results.push(
       assert.equal(evalCase('immersion', 'medium', 25).grind, '中度研磨');
       const imm30 = evalCase('immersion', 'medium', 30);
       assert.equal(imm30.grind, '中粗研磨');
-      assert.equal(imm30.totalSec, 150, 'immersion steep timer stays fixed at 150s');
-      assert.match(imm30.basis, /\+15s/, 'immersion 30g must preserve +15s drawdown window hint in basis drawer');
+      assert.equal(imm30.totalSec, 150, 'v2.22.0: immersion 30g sub-linear flow scaling keeps 150s');
+      assert.doesNotMatch(imm30.basis, /\+15s/, 'immersion basis drawer must not claim +15s drawdown (removed in v2.19.0)');
+      assert.match(imm30.basis, /時間：通用版常見起始浸泡 2:30/, 'immersion basis drawer keeps generic 2:30 steep time');
 
       // Roast does not shift grind, only hints fine/coarse end in basis drawer
       const tsLight15 = evalCase('three_stage', 'light', 15);
@@ -194,9 +251,9 @@ results.push(
       assert.match(tsLight15.basis, /細端/);
       assert.match(tsDark15.basis, /粗端/);
 
-      // Water note & basis drawer explicitly explain ratio invariance when dose !== origDose
+      // Water note & basis drawer explain ratio invariance when dose !== origDose
       const ts30 = evalCase('three_stage', 'medium', 30);
-      assert.match(ts30.waterNote, /比例 1:15 不變/, 'param-water-note must explain ratio stays unchanged');
+      assert.match(ts30.waterNote, /30g 粉 · 1:15/, 'param-water-note must show concise dose & ratio');
       assert.match(ts30.basis, /比例：1:15 不變/, 'basis drawer must explain ratio stays unchanged');
 
       assert.equal(app.errors.length, 0, `unexpected app errors: ${app.errors.join('; ')}`);
@@ -210,7 +267,7 @@ results.push(
 // 3. Dose -> Time generic tail tiers (bloom fixed) & original window hints
 // ---------------------------------------------------------------------------
 results.push(
-  runSuite('3. Dose -> Time generic tail tiers (<=11 -15s, 12-22 base, 23-32 +30s, >=33 +45s) & fixed bloom', () => {
+  runSuite('3. Dose -> Time generic tail smooth interpolation (<=11 -15s, 15-22 base, 30-32 +30s, >=40 +45s, 5s rounding) & fixed bloom', () => {
     const app = loadBrewCraftApp();
     try {
       const { ctx } = app;
@@ -230,31 +287,33 @@ results.push(
           ctx
         ));
 
-      // three_stage: 135 / 150 / 180 / 195, bloom always 40s
-      assert.deepEqual(checkTime('three_stage', 10), { total: 135, bloom: 40, last: 40 });
-      assert.deepEqual(checkTime('three_stage', 11), { total: 135, bloom: 40, last: 40 });
-      assert.deepEqual(checkTime('three_stage', 12), { total: 150, bloom: 40, last: 55 });
-      assert.deepEqual(checkTime('three_stage', 22), { total: 150, bloom: 40, last: 55 });
-      assert.deepEqual(checkTime('three_stage', 23), { total: 180, bloom: 40, last: 85 });
-      assert.deepEqual(checkTime('three_stage', 32), { total: 180, bloom: 40, last: 85 });
-      assert.deepEqual(checkTime('three_stage', 33), { total: 195, bloom: 40, last: 100 });
-      assert.deepEqual(checkTime('three_stage', 50), { total: 195, bloom: 40, last: 100 });
+      // three_stage: small-dose balance (v2.22.1) + large-dose flow scaling (v2.22.0)
+      assert.deepEqual(checkTime('three_stage', 10), { total: 130, bloom: 35, last: 45 });
+      assert.deepEqual(checkTime('three_stage', 11), { total: 130, bloom: 35, last: 45 });
+      assert.deepEqual(checkTime('three_stage', 12), { total: 135, bloom: 35, last: 50 });
+      assert.deepEqual(checkTime('three_stage', 22), { total: 155, bloom: 40, last: 55 });
+      assert.deepEqual(checkTime('three_stage', 23), { total: 160, bloom: 40, last: 60 });
+      assert.deepEqual(checkTime('three_stage', 32), { total: 195, bloom: 40, last: 85 });
+      assert.deepEqual(checkTime('three_stage', 33), { total: 195, bloom: 40, last: 85 });
+      assert.deepEqual(checkTime('three_stage', 50), { total: 235, bloom: 45, last: 100 });
 
-      // single_pour: 125 / 140 / 170 / 185, bloom always 35s
-      assert.deepEqual(checkTime('single_pour', 10), { total: 125, bloom: 35, last: 20 });
+      // single_pour: 115 / 140 / 190 / 240 (v2.22.1 small-dose + v2.22.0 flow scaling)
+      assert.deepEqual(checkTime('single_pour', 10), { total: 115, bloom: 30, last: 20 });
       assert.deepEqual(checkTime('single_pour', 15), { total: 140, bloom: 35, last: 35 });
-      assert.deepEqual(checkTime('single_pour', 30), { total: 170, bloom: 35, last: 65 });
-      assert.deepEqual(checkTime('single_pour', 40), { total: 185, bloom: 35, last: 80 });
+      assert.deepEqual(checkTime('single_pour', 30), { total: 190, bloom: 40, last: 65 });
+      assert.deepEqual(checkTime('single_pour', 40), { total: 240, bloom: 50, last: 80 });
 
-      // hoffmann / matsuya / immersion / four_six schedules stay fixed across doses
+      // hoffmann / matsuya: anchor & below unchanged; large doses scaled
       assert.equal(checkTime('hoffmann', 15).total, 195);
-      assert.equal(checkTime('hoffmann', 45).total, 195);
+      assert.equal(checkTime('hoffmann', 30).total, 195);
+      assert.equal(checkTime('hoffmann', 45).total, 225);
       assert.equal(checkTime('matsuya', 10).total, 285);
-      assert.equal(checkTime('matsuya', 35).total, 285);
+      assert.equal(checkTime('matsuya', 18).total, 285);
+      assert.equal(checkTime('matsuya', 35).total, 360);
       assert.equal(checkTime('four_six', 10).total, 210);
-      assert.equal(checkTime('four_six', 40).total, 210);
+      assert.equal(checkTime('four_six', 40).total, 225);
       assert.equal(checkTime('immersion', 10).total, 150);
-      assert.equal(checkTime('immersion', 40).total, 150);
+      assert.equal(checkTime('immersion', 40).total, 155);
 
       // Hoffmann drawdown window shifts across doses
       const hw15 = vm.runInContext(`selectMethod('hoffmann'); onDoseCommit(15); getMethodAnchor().timeWindowLabel`, ctx);
@@ -293,7 +352,7 @@ results.push(
       assert.equal(vm.runInContext(`state.customTemp`, ctx), 90);
       const barsDark = document.getElementById('honest-range-bars-host')?.innerHTML || '';
       assert.match(barsDark, /自訂 \+5°/, 'must show concise +5° custom status');
-      assert.match(barsDark, /class="honest-out-tag">帶外</, 'out-of-band must use neutral amber 帶外 tag');
+      assert.match(barsDark, /class="honest-out-tag">超出建議</, 'out-of-band must use neutral amber 超出建議 tag');
       assert.doesNotMatch(barsDark, /超出常見範圍|text-red-600/, 'red out-of-range wording must be retired');
       assert.match(barsDark, /onclick="resetCustomTemp\(\)"[^>]*>還原建議</, 'must render one-click restore button for temp');
 
@@ -336,7 +395,7 @@ results.push(
       vm.runInContext(`resetCustomRatio(); resetCustomGrind(); resetCustomTime();`, ctx);
       assert.equal(document.getElementById('param-ratio')?.textContent, '1:15');
       assert.equal(vm.runInContext(`state.effectiveGrind`, ctx), '中粗研磨');
-      assert.equal(vm.runInContext(`totalBrewSeconds`, ctx), 180);
+      assert.equal(vm.runInContext(`totalBrewSeconds`, ctx), 195);
 
       assert.equal(app.errors.length, 0, `unexpected app errors: ${app.errors.join('; ')}`);
     } finally {
@@ -452,15 +511,15 @@ results.push(
 );
 
 // ---------------------------------------------------------------------------
-// 7. 360px layout safety, zero emoji icons, zero new raw hex & version 2.15.0
+// 7. 360px layout safety, zero emoji icons, zero new raw hex & version 2.19.4
 // ---------------------------------------------------------------------------
 results.push(
-  runSuite('7. 360px layout safety, zero emoji in new UI, token compliance & version 2.15.0', () => {
+  runSuite('7. 360px layout safety, zero emoji in new UI, token compliance & version 2.19.4', () => {
     const html = fs.readFileSync(path.join(REPO_ROOT, 'index.html'), 'utf8');
     const pkg = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, 'package.json'), 'utf8'));
 
-    assert.equal(pkg.version, '2.15.0', 'package.json version must stay 2.15.0');
-    assert.match(html, /const APP_VERSION = '2\.15\.0';/, 'APP_VERSION must stay 2.15.0');
+    assert.equal(pkg.version, '2.23.4', 'package.json version must stay 2.21.0');
+    assert.match(html, /const APP_VERSION = '2.23.4';/, 'APP_VERSION must stay 2.20.0');
 
     // Verify 360px wrapping CSS rules for new chip & custom-meta elements
     assert.match(html, /\.finetune-why-chips\s*\{[^}]*flex-wrap:\s*wrap;/);
@@ -503,7 +562,7 @@ results.push(
 );
 
 // ---------------------------------------------------------------------------
-// 8. UI Polish: Legend removed, 0 normal chips, transient chip <=16 chars, basis drawer <=30 chars,
+// 8. UI Polish: Legend removed, 0 normal chips, persistent why line <=40 chars, basis drawer <=30 chars,
 //    no duplicate reset btn, compact bean bar above roast inside card, roast override & timer-lock
 // ---------------------------------------------------------------------------
 results.push(
@@ -516,7 +575,7 @@ results.push(
     assert.equal(html.includes('id="apply-original-config-btn"'), false, 'duplicate apply-original-config-btn must be removed');
     assert.match(html, /還原推薦/, '還原推薦 button must remain');
 
-    // (b) Bean bar exists ONCE, inside "今天喝什麼" card and ABOVE roast-stage, NOT in old spot between finetune & hero
+    // (b) Bean bar exists ONCE, inside "今天喝什麼" card and ABOVE roast-stage; v2.17 C-plan puts Hero at top of L1
     const beanWrapMatches = html.match(/id="l1-bean-bar-wrap"/g) || [];
     assert.equal(beanWrapMatches.length, 1, 'must have exactly one #l1-bean-bar-wrap (no duplicate entry)');
     const cardIdx = html.indexOf('今天喝什麼');
@@ -524,10 +583,9 @@ results.push(
     const roastIdx = html.indexOf('id="roast-stage"');
     const fineTuneIdx = html.indexOf('id="finetune-accordion"');
     const heroIdx = html.indexOf('id="l1-hero-card"');
+    assert.ok(heroIdx > 0 && heroIdx < cardIdx, 'v2.17 Hero must sit at top of L1 above 今天喝什麼 card');
     assert.ok(cardIdx > 0 && beanIdx > cardIdx && beanIdx < roastIdx, 'bean bar must sit inside 今天喝什麼 card above roast-stage');
-    assert.ok(roastIdx < fineTuneIdx && fineTuneIdx < heroIdx, 'order must be bean -> roast -> method/dose -> finetune -> hero');
-    const betweenFineTuneAndHero = html.slice(fineTuneIdx, heroIdx);
-    assert.equal(betweenFineTuneAndHero.includes('l1-bean-bar'), false, 'old bean bar slot between finetune and hero must be gone');
+    assert.ok(roastIdx < fineTuneIdx, 'order must be hero -> bean -> roast -> method/dose -> finetune');
 
     // (c) Bean bar CSS: <=48px height, single-line truncation, floating overlay menu
     assert.match(html, /\.l1-bean-bar\s*\{[^}]*height:\s*44px;[^}]*max-height:\s*48px;/, 'bean bar height must be <=48px');
@@ -542,11 +600,17 @@ results.push(
       const initialChips = document.getElementById('finetune-why-chips')?.querySelectorAll('.finetune-why-chip') || [];
       assert.equal(initialChips.length, 0, 'normal initial state must render 0 why chips');
 
-      // Transient chip on roast change moving band: <=1 chip and <=16 chars
+      // Persistent why line (v2.19.1): always present, <=40 chars, mentions roast name & temp; no transient chip
+      const whyLine = document.getElementById('finetune-why-line');
+      assert.ok(whyLine && whyLine.textContent.length > 0, '#finetune-why-line must exist with text');
       vm.runInContext(`selectMethod('three_stage'); onDoseCommit(15); selectRoast('light');`, ctx);
       const transChips = document.getElementById('finetune-why-chips')?.querySelectorAll('.finetune-why-chip') || [];
-      assert.equal(transChips.length, 1, 'roast change moving temp band must show at most 1 transient chip');
-      assert.ok(transChips[0].textContent.length <= 16, `transient chip "${transChips[0].textContent}" must be <=16 chars`);
+      assert.equal(transChips.length, 0, 'roast change must not create transient chips');
+      const lineText = document.getElementById('finetune-why-line').textContent;
+      assert.match(lineText, /淺焙/, 'why line must name the roast');
+      assert.match(lineText, /\d+°C/, 'why line must state water temp');
+      assert.ok(lineText.length <= 18, `why line "${lineText}" must be <=18 chars`);
+      assert.equal(/setTransientWhyChip|is-transient/.test(html), false, 'transient chip machinery must be gone');
 
       // Basis drawer collapsed by default, every item <=30 chars
       const basisDetails = document.getElementById('finetune-basis-details');
